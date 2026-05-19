@@ -2302,10 +2302,10 @@ font-size: 0.8rem;
     justify-content: center;
 }
 .loyalty-header { font-size: 0.8rem; opacity: 0.7; letter-spacing: 2px; }
-.loyalty-points { font-size: 3rem; font-weight: 800; margin: 1rem 0; color: #ff3366; }
+.loyalty-points { font-size: 3rem; font-weight: 800; margin: 1rem 0; color: var(--accent); }
 .loyalty-points span { font-size: 1rem; color: white; }
 .loyalty-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.2); border-radius: 3px; margin-bottom: 0.5rem; }
-.loyalty-bar .fill { background: #ff3366; height: 100%; border-radius: 3px; }
+.loyalty-bar .fill { background: var(--accent); height: 100%; border-radius: 3px; }
 .loyalty-reward { font-size: 0.8rem; color: #aaa; }
 
 .compliance-ui {
@@ -2667,9 +2667,9 @@ font-size: 0.8rem;
     transition: all 0.3s ease;
 }
 .matrix-box.active {
-    border-color: #ff3366;
-    background: #fff5f7;
-    color: #ff3366;
+    border-color: var(--accent);
+    background: #e6f4f5;
+    color: var(--accent);
 }
 
 /* Multi-Store Map Widget */
@@ -2901,9 +2901,9 @@ font-size: 0.8rem;
 
 /* Smoke Shop customizable matrix active state pulsing */
 @keyframes matrixActivePulse {
-    0% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.4); border-color: #ff3366; }
-    70% { box-shadow: 0 0 0 8px rgba(255, 51, 102, 0); border-color: #ff3366; }
-    100% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0); border-color: #ff3366; }
+    0% { box-shadow: 0 0 0 0 rgba(48, 142, 152, 0.4); border-color: var(--accent); }
+    70% { box-shadow: 0 0 0 8px rgba(48, 142, 152, 0); border-color: var(--accent); }
+    100% { box-shadow: 0 0 0 0 rgba(48, 142, 152, 0); border-color: var(--accent); }
 }
 .matrix-box.active {
     animation: matrixActivePulse 2s infinite;
@@ -2921,7 +2921,7 @@ font-size: 0.8rem;
     bottom: 25%;
     left: 50%;
     width: 2px;
-    background: repeating-linear-gradient(to bottom, transparent, transparent 4px, #ff3366 4px, #ff3366 8px);
+    background: repeating-linear-gradient(to bottom, transparent, transparent 4px, var(--accent) 4px, var(--accent) 8px);
     z-index: 0;
     opacity: 0.3;
 }
@@ -2937,7 +2937,7 @@ font-size: 0.8rem;
     left: calc(50% - 4px);
     width: 8px;
     height: 8px;
-    background: #ff3366;
+    background: var(--accent);
     border-radius: 50%;
     z-index: 0;
     animation: stockFlowDown 3s infinite linear;
@@ -2954,3 +2954,510 @@ font-size: 0.8rem;
 .transfer-arrow i {
     animation: transferBounce 1.5s infinite ease-in-out;
 }
+
+/* ==========================================
+   CUSTOM TESTIMONIALS SECTION FOR INDUSTRIES
+   ========================================== */
+
+/* Industry Testimonials Common Styling */
+.industry-testimonials {
+    padding: 8rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonial-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.testimonial-header h2 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.testimonial-header p {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Card Header Row layout to prevent overlap */
+.card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+/* 1. Supermarket Testimonials Styling (Infinite Marquee) */
+.supermarket-testimonials {
+    background: #fdfdfd;
+    border-top: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.supermarket-testimonials .marquee-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 2rem 0;
+}
+
+.supermarket-testimonials .marquee-container::before,
+.supermarket-testimonials .marquee-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 150px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.supermarket-testimonials .marquee-container::before {
+    left: 0;
+    background: linear-gradient(to right, #fdfdfd, transparent);
+}
+
+.supermarket-testimonials .marquee-container::after {
+    right: 0;
+    background: linear-gradient(to left, #fdfdfd, transparent);
+}
+
+.supermarket-testimonials .marquee-track {
+    display: flex;
+    gap: 2rem;
+    width: calc(340px * 8 + 2rem * 8); /* Adjust width of cards + gaps */
+    animation: supermarketMarquee 30s linear infinite;
+}
+
+.supermarket-testimonials .marquee-container:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes supermarketMarquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc(-340px * 4 - 2rem * 4)); /* Translate half the total track width */
+    }
+}
+
+.testimonial-card-v2 {
+    flex: 0 0 340px;
+    background: white;
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card-v2:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(10, 66, 93, 0.08);
+}
+
+.testimonial-card-v2 .stars {
+    color: #facc15;
+    font-size: 0.9rem;
+}
+
+.testimonial-card-v2 .quote {
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    font-style: italic;
+    flex-grow: 1;
+}
+
+.testimonial-card-v2 .author {
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonial-card-v2 .author strong {
+    font-size: 0.95rem;
+    color: var(--primary);
+}
+
+.testimonial-card-v2 .author span {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.testimonial-card-v2 .tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    background: #e6f7f5;
+    color: var(--secondary);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+}
+
+/* 2. Smoke Shop Testimonials Styling (Teal-Blue Neon Slider) */
+.smokeshop-testimonials {
+    background: #09090b;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.smokeshop-testimonials .testimonial-header h2 {
+    color: white;
+}
+
+.smokeshop-testimonials .testimonial-header p {
+    color: #888;
+}
+
+.smokeshop-slider-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.smokeshop-slider {
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 2rem 0.5rem;
+    scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
+.smokeshop-slider::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for Chrome, Safari and Opera */
+}
+
+.testimonial-card-neon {
+    flex: 0 0 calc(33.333% - 1.333rem);
+    min-width: 300px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 24px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    scroll-snap-align: start;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+@media (max-width: 992px) {
+    .testimonial-card-neon {
+        flex: 0 0 calc(50% - 1rem);
+    }
+}
+
+@media (max-width: 600px) {
+    .testimonial-card-neon {
+        flex: 0 0 100%;
+    }
+}
+
+.testimonial-card-neon .neon-glow-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(48, 142, 152, 0.2) 0%, transparent 60%);
+    opacity: 0.5;
+    transition: opacity 0.4s ease;
+    z-index: 0;
+}
+
+.testimonial-card-neon:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(48, 142, 152, 0.35), inset 0 0 15px rgba(48, 142, 152, 0.1);
+    border-color: rgba(48, 142, 152, 0.5);
+}
+
+.testimonial-card-neon:hover .neon-glow-bg {
+    opacity: 1;
+}
+
+.testimonial-card-neon .card-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.testimonial-card-neon .stars {
+    color: var(--secondary);
+    font-size: 0.9rem;
+    text-shadow: 0 0 8px rgba(48, 142, 152, 0.6);
+}
+
+.testimonial-card-neon .quote {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+}
+
+.testimonial-card-neon .author {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+}
+
+.testimonial-card-neon .author strong {
+    font-size: 1.05rem;
+    color: white;
+}
+
+.testimonial-card-neon .author span {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 0.2rem;
+}
+
+.testimonial-card-neon .tag {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--secondary);
+    border: 1px solid rgba(48, 142, 152, 0.4);
+    background: rgba(48, 142, 152, 0.05);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+    box-shadow: 0 0 10px rgba(48, 142, 152, 0.1);
+}
+
+.slider-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.slider-btn:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    box-shadow: 0 0 15px rgba(48, 142, 152, 0.5);
+    transform: scale(1.1);
+}
+
+/* 3. Restaurant Testimonials Styling (Carousel) */
+.restaurant-testimonials {
+    background: #fffbf5;
+    border-top: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.restaurant-testimonials .testimonial-header h2 {
+    color: #3e2723;
+}
+
+.restaurant-testimonials .testimonial-header p {
+    color: #795548;
+}
+
+.restaurant-carousel-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    padding: 2rem 0;
+}
+
+.restaurant-carousel {
+    position: relative;
+    height: 380px;
+    perspective: 1000px;
+}
+
+@media (max-width: 600px) {
+    .restaurant-carousel {
+        height: 450px;
+    }
+}
+
+.restaurant-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(30px) scale(0.95);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                visibility 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.restaurant-slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    z-index: 2;
+}
+
+.slide-card {
+    background: white;
+    border-radius: 28px;
+    padding: 3.5rem;
+    box-shadow: 0 20px 45px rgba(62, 39, 35, 0.05);
+    border: 1px solid rgba(121, 85, 72, 0.08);
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+@media (max-width: 600px) {
+    .slide-card {
+        padding: 2rem;
+    }
+}
+
+.slide-card .quote-mark {
+    position: absolute;
+    top: 3rem;
+    right: 3.5rem;
+    font-size: 3rem;
+    color: rgba(48, 142, 152, 0.08);
+}
+
+.slide-card .stars {
+    color: var(--accent);
+    font-size: 0.95rem;
+}
+
+.slide-card .quote {
+    font-size: 1.4rem;
+    line-height: 1.5;
+    font-weight: 700;
+    color: #3e2723;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 600px) {
+    .slide-card .quote {
+        font-size: 1.1rem;
+    }
+}
+
+.slide-card .author-details {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.slide-card .avatar {
+    width: 48px;
+    height: 48px;
+    background: #e6f4f5;
+    color: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.slide-card .info {
+    display: flex;
+    flex-direction: column;
+}
+
+.slide-card .info strong {
+    font-size: 1.05rem;
+    color: #3e2723;
+}
+
+.slide-card .info span {
+    font-size: 0.85rem;
+    color: #795548;
+}
+
+.slide-card .tag {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: #e6f4f5;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.carousel-btn {
+    background: white;
+    border: 1px solid rgba(121, 85, 72, 0.15);
+    color: #3e2723;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+}
+
+.carousel-btn:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    box-shadow: 0 6px 15px rgba(48, 142, 152, 0.3);
+    transform: scale(1.05);
+}
+
+.carousel-dots {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.carousel-dots .dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(121, 85, 72, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carousel-dots .dot.active {
+    width: 24px;
+    border-radius: 10px;
+    background: var(--accent);
+}
+
