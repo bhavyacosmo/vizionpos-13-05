@@ -17,91 +17,84 @@
             <div class="nav-left">
                 <img src="Dark Light Logo.png" alt="VizionPOS Logo">
             </div>
-            <div class="nav-middle">
-                <ul class="nav-menu">
-                    <li class="nav-item">
-                        <a href="#">Restaurants</a>
-                        <div class="mega-menu">
-                            <div class="mega-col">
-                                <h5>Quick Service</h5>
-                                <ul>
-                                    <li><a href="#">Coffee Shops</a></li>
-                                    <li><a href="#">Food Trucks</a></li>
-                                    <li><a href="#">Bakeries</a></li>
-                                </ul>
-                            </div>
-                            <div class="mega-col">
-                                <h5>Full Service</h5>
-                                <ul>
-                                    <li><a href="#">Fine Dining</a></li>
-                                    <li><a href="#">Casual Dining</a></li>
-                                    <li><a href="#">Bars & Pubs</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#">Services</a>
-                        <div class="mega-menu">
-                            <div class="mega-col">
-                                <h5>Personal Care</h5>
-                                <ul>
-                                    <li><a href="#">Salons</a></li>
-                                    <li><a href="#">Barbershops</a></li>
-                                    <li><a href="#">Spas</a></li>
-                                </ul>
-                            </div>
-                            <div class="mega-col">
-                                <h5>Professional</h5>
-                                <ul>
-                                    <li><a href="#">Law Firms</a></li>
-                                    <li><a href="#">Accounting</a></li>
-                                    <li><a href="#">Consulting</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#">Retail</a>
-                        <div class="mega-menu">
-                            <div class="mega-col">
-                                <h5>Boutiques</h5>
-                                <ul>
-                                    <li><a href="#">Clothing</a></li>
-                                    <li><a href="#">Jewelry</a></li>
-                                    <li><a href="#">Accessories</a></li>
-                                </ul>
-                            </div>
-                            <div class="mega-col">
-                                <h5>Specialty</h5>
-                                <ul>
-                                    <li><a href="#">Electronics</a></li>
-                                    <li><a href="#">Home Decor</a></li>
-                                    <li><a href="#">Sporting Goods</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
             <div class="nav-right">
-                <button class="cta-btn">Book A Demo</button>
+                <button class="hamburger" id="hamburger-btn" aria-label="Toggle Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
             </div>
         </div>
     </nav>
+
+    <!-- Full Screen Menu Overlay -->
+    <div class="menu-overlay" id="menu-overlay">
+        <div class="menu-reveal-bg">
+            <div class="reveal-col"></div>
+            <div class="reveal-col"></div>
+            <div class="reveal-col"></div>
+            <div class="reveal-col"></div>
+            <div class="reveal-col"></div>
+        </div>
+        <div class="menu-overlay-inner">
+            <div class="menu-overlay-content">
+                <ul class="overlay-menu">
+                    <li class="overlay-item">
+                        <a href="#" class="overlay-link">Restaurants</a>
+                        <div class="overlay-sub-menu">
+                            <a href="#">Coffee Shops</a>
+                            <a href="#">Food Trucks</a>
+                            <a href="#">Bakeries</a>
+                            <a href="#">Fine Dining</a>
+                            <a href="#">Casual Dining</a>
+                            <a href="#">Bars & Pubs</a>
+                        </div>
+                    </li>
+                    <li class="overlay-item">
+                        <a href="#" class="overlay-link">Services</a>
+                        <div class="overlay-sub-menu">
+                            <a href="#">Payment Terminals</a>
+                            <a href="#">POS Systems</a>
+                            <a href="#">Customized Apps</a>
+                            <a href="#">Customized Websites</a>
+                            
+                        </div>
+                    </li>
+                    <li class="overlay-item">
+                        <a href="#" class="overlay-link">Retail</a>
+                        <div class="overlay-sub-menu">
+                            <a href="#">Smoke Shop</a>
+                            <a href="#">Supermarket</a>
+                            <a href="#">Accessories</a>
+                            <a href="#">Store Fixture</a>
+                            <a href="#">Home Decor</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="overlay-cta">
+                    <button class="cta-btn yellow">Book A Demo</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <header class="hero">
         <video autoplay muted loop playsinline preload="auto" id="heroVideo">
             <source src="8657605-uhd_4096_2160_25fps.mp4" type="video/mp4">
         </video>
         <div class="hero-overlay"></div>
-        <div class="container">
-            <div class="hero-content centered">
+        <div class="container hero-container">
+            <div class="hero-main-title">
                 <h1>A VIZION FOR EVERY <br>RETAIL BUSINESS</h1>
-                <p>Do what you do better with the world's smartest retail POS system.</p>
+            </div>
+            <div class="hero-bottom-bar">
+                <div class="hero-bottom-text">
+                    <h3>Your <span>retail transformation</span> partner.</h3>
+                    <p>Do what you do better with the world's smartest retail POS system.</p>
+                </div>
+                <div class="hero-bottom-line"></div>
                 <div class="hero-btns">
-                    <button class="cta-btn dark">GET VIZION &rarr;</button>
-                    <button class="cta-btn yellow">CONTACT SALES &rarr;</button>
+                    <button class="cta-btn white-btn">Start Trial &#x2197;</button>
                 </div>
             </div>
         </div>
@@ -113,23 +106,23 @@
             <div class="sub-nav-wrapper">
                 <div class="sub-nav-left">
                     <span class="label">CUSTOMIZE BY:</span>
-                    <a href="#" class="sub-nav-item active">
-                        <i class="fa-solid fa-shirt"></i>
-                        <span>Boutiques</span>
-                    </a>
-                    <a href="#" class="sub-nav-item">
-                        <i class="fa-solid fa-laptop"></i>
-                        <span>Electronics</span>
-                    </a>
-                    <a href="#" class="sub-nav-item">
+                    <a href="#" class="sub-nav-item" data-target="supermarket">
                         <i class="fa-solid fa-basket-shopping"></i>
-                        <span>Supermarkets</span>
+                        <span>Supermarket</span>
+                    </a>
+                    <a href="#" class="sub-nav-item" data-target="smoke-shop">
+                        <i class="fa-solid fa-smoking"></i>
+                        <span>Smoke Shop</span>
+                    </a>
+                    <a href="#" class="sub-nav-item" data-target="restaurants">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span>Restaurants</span>
                     </a>
                 </div>
                 <div class="sub-nav-right">
                     <a href="#" class="specialist-link">
                         <i class="fa-solid fa-user-tie"></i>
-                        <span>TALK TO A RETAIL SPECIALIST</span>
+                        <span>START TRIAL</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
@@ -137,422 +130,840 @@
         </div>
     </section>
 
-    <section class="retail-features">
-        <div class="container sticky-layout-rev">
-            <!-- Left Side: Scrolling Features -->
-            <div class="scrolling-left">
-                <div class="feature-card">
-                    <div class="card-visual chart">
-                        <div class="bar-group">
-                            <i class="fa-solid fa-arrow-up"></i>
-                            <div class="bar" style="height: 80%; background: var(--secondary);"></div>
-                            <i class="fa-solid fa-shirt"></i>
-                        </div>
-                        <div class="bar-group">
-                            <i class="fa-solid fa-arrow-up"></i>
-                            <div class="bar" style="height: 60%; background: var(--secondary); opacity: 0.7;"></div>
-                            <i class="fa-solid fa-laptop"></i>
-                        </div>
-                        <div class="bar-group">
-                            <i class="fa-solid fa-arrow-up"></i>
-                            <div class="bar" style="height: 95%; background: var(--accent);"></div>
-                            <i class="fa-solid fa-bag-shopping"></i>
-                        </div>
-                        <div class="bar-group">
-                            <i class="fa-solid fa-arrow-down"></i>
-                            <div class="bar" style="height: 40%; background: var(--secondary); opacity: 0.5;"></div>
-                            <i class="fa-solid fa-hat-cowboy"></i>
-                        </div>
-                    </div>
-                    <h4>See top-performing products</h4>
-                </div>
-
-                <div class="feature-card dark">
-                    <div class="card-visual inventory">
-                        <div class="progress-circle">
-                            <div class="circle-inner">
-                                <span class="percent">85%</span>
-                                <span class="label">STOCK</span>
+    <div id="content-default" class="tab-content active">
+        <section class="retail-features">
+            <div class="container sticky-layout-rev">
+                <!-- Left Side: Scrolling Features -->
+                <div class="scrolling-left">
+                    <div class="feature-card">
+                        <div class="card-visual chart">
+                            <div class="bar-group">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                <div class="bar" style="height: 80%; background: var(--secondary);"></div>
+                                <i class="fa-solid fa-shirt"></i>
+                            </div>
+                            <div class="bar-group">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                <div class="bar" style="height: 60%; background: var(--secondary); opacity: 0.7;"></div>
+                                <i class="fa-solid fa-laptop"></i>
+                            </div>
+                            <div class="bar-group">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                <div class="bar" style="height: 95%; background: var(--accent);"></div>
+                                <i class="fa-solid fa-bag-shopping"></i>
+                            </div>
+                            <div class="bar-group">
+                                <i class="fa-solid fa-arrow-down"></i>
+                                <div class="bar" style="height: 40%; background: var(--secondary); opacity: 0.5;"></div>
+                                <i class="fa-solid fa-hat-cowboy"></i>
                             </div>
                         </div>
-                        <div class="vendor-label">Vendor: Global Supply</div>
+                        <h4>See top-performing products</h4>
                     </div>
-                    <h4>Manage stock, vendors, and purchasing</h4>
-                </div>
 
-                <div class="feature-card accent">
-                    <div class="card-visual sync">
-                        <div class="order-item">
-                            <i class="fa-solid fa-tag"></i>
-                            <span>Classic Tee</span>
-                            <div class="status">SYNCED</div>
-                        </div>
-                        <div class="order-item">
-                            <i class="fa-solid fa-tag"></i>
-                            <span>Denim Jacket</span>
-                            <div class="status">SYNCED</div>
-                        </div>
-                        <div class="order-item">
-                            <i class="fa-solid fa-tag"></i>
-                            <span>Silk Scarf</span>
-                            <div class="status">SYNCED</div>
-                        </div>
-                    </div>
-                    <h4>Sync in-store and online inventory</h4>
-                </div>
-
-                <div class="feature-card">
-                    <div class="card-visual loyalty">
-                        <div class="member-card">
-                            <div class="member-header">
-                                <div class="avatar"><i class="fa-solid fa-user"></i></div>
-                                <div class="info">
-                                    <strong>Alex Johnson</strong>
-                                    <span>Member since 2024</span>
+                    <div class="feature-card dark">
+                        <div class="card-visual inventory">
+                            <div class="progress-circle">
+                                <div class="circle-inner">
+                                    <span class="percent">85%</span>
+                                    <span class="label">STOCK</span>
                                 </div>
                             </div>
-                            <div class="member-body">
-                                <span class="pts-label">Points Balance</span>
-                                <div class="points">2,817</div>
+                            <div class="vendor-label">Vendor: Global Supply</div>
+                        </div>
+                        <h4>Manage stock, vendors, and purchasing</h4>
+                    </div>
+
+                    <div class="feature-card accent">
+                        <div class="card-visual sync">
+                            <div class="order-item">
+                                <i class="fa-solid fa-tag"></i>
+                                <span>Classic Tee</span>
+                                <div class="status">SYNCED</div>
+                            </div>
+                            <div class="order-item">
+                                <i class="fa-solid fa-tag"></i>
+                                <span>Denim Jacket</span>
+                                <div class="status">SYNCED</div>
+                            </div>
+                            <div class="order-item">
+                                <i class="fa-solid fa-tag"></i>
+                                <span>Silk Scarf</span>
+                                <div class="status">SYNCED</div>
                             </div>
                         </div>
+                        <h4>Sync in-store and online inventory</h4>
                     </div>
-                    <h4>Turn first-time buyers into regulars</h4>
-                </div>
-            </div>
 
-            <!-- Right Side: Sticky Content -->
-            <div class="sticky-right">
-                <h2>KEEP THINGS FLOWING WITH THE <br>ALL-IN-ONE RETAIL POS</h2>
-                <p>Transform your boutique or specialty store with Vizion's integrated software solution, designed to
-                    streamline inventory, enhance customer experience, and boost profitability through deep insights.
-                </p>
-                <button class="cta-btn yellow">EXPLORE RETAIL & BOUTIQUES &rarr;</button>
-            </div>
-        </div>
-    </section>
-    <section class="kitchen-video-showcase">
-        <div class="sticky-video-wrapper">
-            <video autoplay muted loop playsinline id="kitchenKDSVideo">
-                <source src="kitchen section vdo.mp4" type="video/mp4">
-            </video>
-            <div class="video-gradient-overlay"></div>
-        </div>
-        <div class="container content-overlay">
-            <div class="kitchen-showcase-content">
-                <div class="text-side">
-                    <h6 class="section-subtitle">PRECISION BACK-OF-HOUSE</h6>
-                    <h2>A KITCHEN THAT NEVER <br>MISSES A BEAT</h2>
-                    <p>From online aggregators to in-house dining, Vizion keeps your prep line in perfect harmony with
-                        intelligent order pacing and real-time ticket analytics.</p>
-                    <div class="feature-pills">
-                        <div class="pill"><i class="fa-solid fa-bolt"></i> Instant Aggregator Sync</div>
-                        <div class="pill"><i class="fa-solid fa-clock-rotate-left"></i> Order Pacing</div>
-                        <div class="pill"><i class="fa-solid fa-layer-group"></i> Prep Grouping</div>
-                    </div>
-                    <button class="cta-btn yellow">SEE KDS IN ACTION &rarr;</button>
-                </div>
-                <div class="feature-side">
-                    <div class="feature-mini-card">
-                        <i class="fa-solid fa-mobile-screen"></i>
-                        <h4>Direct Sync</h4>
-                        <p>UberEats & DoorDash orders inject directly to your screens.</p>
-                    </div>
-                    <div class="feature-mini-card">
-                        <i class="fa-solid fa-fire-burner"></i>
-                        <h4>Heat Mapping</h4>
-                        <p>Visual cues for ticket aging ensure every plate is perfect.</p>
-                    </div>
-                    <div class="feature-mini-card">
-                        <i class="fa-solid fa-route"></i>
-                        <h4>Station Routing</h4>
-                        <p>Tickets automatically split between Grill, Prep, and Fry stations.</p>
-                    </div>
-                    <div class="feature-mini-card">
-                        <i class="fa-solid fa-boxes-stacked"></i>
-                        <h4>Inventory Sync</h4>
-                        <p>Ingredients update in real-time as tickets are fulfilled on screen.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="stats">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <h2 class="counter" data-target="50" data-suffix="K+">0K+</h2>
-                    <p>Businesses Powered</p>
-                </div>
-                <div class="stat-item">
-                    <h2 class="counter" data-target="10" data-prefix="$" data-suffix="B+">$0B+</h2>
-                    <p>Processed Annually</p>
-                </div>
-                <div class="stat-item">
-                    <h2 class="counter" data-target="99.9" data-suffix="%" data-decimals="1">0%</h2>
-                    <p>Platform Uptime</p>
-                </div>
-                <div class="stat-item">
-                    <h2 class="counter" data-target="24" data-suffix="/7">0/7</h2>
-                    <p>Premium Support</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="testimonial-section">
-        <video autoplay muted loop playsinline preload="auto" id="testimonialVideo">
-            <source src="3970164-uhd_3840_2160_30fps.mp4" type="video/mp4">
-        </video>
-        <div class="testimonial-overlay"></div>
-        <div class="container testimonial-container">
-            <div class="testimonial-top">
-                <i class="fa-solid fa-quote-left quote-icon"></i>
-                <blockquote>
-                    VIZIONPOS IS LIKE OUR THIRD ARM... <br>
-                    ALLOWING US TO FOCUS ON OUR CUSTOMERS, <br>
-                    NOT THE PAPERWORK.
-                </blockquote>
-            </div>
-            <div class="testimonial-bottom">
-                <div class="profile-card">
-                    <div class="profile-avatar">
-                        <i class="fa-solid fa-user-tie"></i>
-                    </div>
-                    <div class="profile-info">
-                        <strong>Sarah Jenkins</strong>
-                        <span>Owner, The Urban Boutique</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="online-ordering">
-        <div class="container sticky-layout">
-            <!-- Left Side: Sticky Content -->
-            <div class="sticky-left">
-                <h2>ALL OF YOUR ONLINE ORDERS, <br>IN ONE PLACE</h2>
-                <p>Drive revenue and deliver more to retail customers with commission-free online shopping, local
-                    delivery management, and real-time inventory sync.</p>
-                <button class="cta-btn yellow">EXPLORE ONLINE ORDERING &rarr;</button>
-            </div>
-
-            <!-- Right Side: Scrolling Cards -->
-            <div class="scrolling-right">
-                <!-- Card 1: Omnichannel -->
-                <div class="order-card">
-                    <div class="card-ui">
-                        <div class="connection-grid">
-                            <div class="conn-icon"><i class="fa-brands fa-instagram"></i></div>
-                            <div class="conn-icon"><i class="fa-brands fa-google"></i></div>
-                            <div class="conn-icon"><i class="fa-brands fa-facebook"></i></div>
-                            <div class="conn-icon"><i class="fa-brands fa-tiktok"></i></div>
-                            <div class="conn-icon"><i class="fa-brands fa-shopify"></i></div>
-                            <div class="conn-icon"><i class="fa-solid fa-store"></i></div>
-                        </div>
-                    </div>
-                    <div class="card-info">
-                        <h4>Omnichannel Sync</h4>
-                        <p>Sync your entire catalog to Instagram, Google, and TikTok. Manage every sale from a single,
-                            unified retail dashboard.</p>
-                    </div>
-                </div>
-
-                <!-- Card 2: Inventory -->
-                <div class="order-card">
-                    <div class="card-ui">
-                        <div class="dashboard-widget">
-                            <div class="db-row"><span>Leather Goods</span><span>82%</span></div>
-                            <div class="db-line" style="--progress: 82%;"></div>
-                            <div class="db-row"><span>Accessories</span><span>45%</span></div>
-                            <div class="db-line" style="--progress: 45%;"></div>
-                            <div class="db-row"><span>Footwear</span><span>91%</span></div>
-                            <div class="db-line" style="--progress: 91%;"></div>
-                        </div>
-                    </div>
-                    <div class="card-info">
-                        <h4>Intelligent Inventory</h4>
-                        <p>Real-time stock tracking across all channels. Get automated low-stock alerts and purchase
-                            order suggestions.</p>
-                    </div>
-                </div>
-
-                <!-- Card 3: Checkout -->
-                <div class="order-card">
-                    <div class="card-ui">
-                        <div class="receipt-visual">
-                            <div class="receipt-line" style="width: 40%;"></div>
-                            <div class="receipt-line" style="width: 80%;"></div>
-                            <div class="receipt-line" style="width: 60%;"></div>
-                            <div class="receipt-total">
-                                <div class="receipt-line" style="width: 30%; background: var(--secondary);"></div>
-                                <div class="receipt-line" style="width: 20%; background: var(--primary);"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-info">
-                        <h4>Sleek Retail Checkout</h4>
-                        <p>Offer flexible payments including Apple Pay, Google Pay, and Buy Now Pay Later options to
-                            increase conversion.</p>
-                    </div>
-                </div>
-
-                <!-- Card 4: Delivery -->
-                <div class="order-card dark">
-                    <div class="card-ui">
-                        <div class="status-tracker">
-                            <div class="tracker-step">
-                                <div class="step-dot active"></div>
-                                <div class="step-info">
-                                    <strong>Order Received</strong>
-                                    <span>Today, 10:24 AM</span>
+                    <div class="feature-card">
+                        <div class="card-visual loyalty">
+                            <div class="member-card">
+                                <div class="member-header">
+                                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                                    <div class="info">
+                                        <strong>Alex Johnson</strong>
+                                        <span>Member since 2024</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="tracker-step">
-                                <div class="step-dot active"></div>
-                                <div class="step-info">
-                                    <strong>Packed & Ready</strong>
-                                    <span>Today, 11:15 AM</span>
-                                </div>
-                            </div>
-                            <div class="tracker-step">
-                                <div class="step-dot active"></div>
-                                <div class="step-info">
-                                    <strong>Out for Delivery</strong>
-                                    <span>On the way</span>
+                                <div class="member-body">
+                                    <span class="pts-label">Points Balance</span>
+                                    <div class="points">2,817</div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="card-info">
-                        <h4>Smart Logistics</h4>
-                        <p>Streamline local delivery and In-Store Pickup (BOPIS). Keep customers updated with real-time
-                            tracking alerts.</p>
+                        <h4>Turn first-time buyers into regulars</h4>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <section class="product-showcase">
-        <div class="showcase-header">
-            <h2>PAYMENT TERMINALS THAT WORK <br>AS HARD AS YOU DO</h2>
-            <button class="cta-btn yellow">SHOP ALL DEVICES &rarr;</button>
-        </div>
-
-        <div class="hardware-stage">
-            <!-- Sidebar: 30% -->
-            <div class="product-sidebar">
-                <div class="sidebar-item active thumb" data-video="8657605-uhd_4096_2160_25fps.mp4"
-                    data-name="STATION DUO"
-                    data-desc="Our most powerful countertop system, designed to manage high-volume retail with ease.">
-                    <img src="station duo.png" alt="Station Duo">
-                    <div class="item-info">
-                        <h4>STATION DUO</h4>
-                        <p>High-volume countertop power.</p>
-                    </div>
-                </div>
-                <div class="sidebar-item thumb" data-video="mini video.mp4" data-name="VIZION MINI"
-                    data-desc="A compact, efficient system perfect for boutique countertops and limited spaces.">
-                    <img src="mini.png" alt="Vizion Mini">
-                    <div class="item-info">
-                        <h4>VIZION MINI</h4>
-                        <p>Compact & efficient design.</p>
-                    </div>
-                </div>
-                <div class="sidebar-item thumb" data-video="3970164-uhd_3840_2160_30fps.mp4" data-name="VIZION FLEX"
-                    data-desc="The ultimate handheld POS to take payments anywhere in your store.">
-                    <img src="flex.png" alt="Vizion Flex">
-                    <div class="item-info">
-                        <h4>VIZION FLEX</h4>
-                        <p>Ultimate handheld flexibility.</p>
-                    </div>
-                </div>
-                <div class="sidebar-item thumb" data-video="kiosk video.mp4" data-name="VIZION KIOSK"
-                    data-desc="Self-service checkout system to streamline your customer flow.">
-                    <img src="kiosk.png" alt="Vizion Kiosk">
-                    <div class="item-info">
-                        <h4>VIZION KIOSK</h4>
-                        <p>Streamlined self-service.</p>
-                    </div>
-                </div>
-                <div class="sidebar-item thumb" data-video="kds video.mp4" data-name="VIZION KDS"
-                    data-desc="Kitchen and inventory display system to keep your operations organized.">
-                    <img src="kds.png" alt="Vizion KDS">
-                    <div class="item-info">
-                        <h4>VIZION KDS</h4>
-                        <p>Kitchen operations organized.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Main Display: 70% -->
-            <div class="main-video-area">
-                <video autoplay muted loop playsinline id="showcaseVideo">
-                    <source src="8657605-uhd_4096_2160_25fps.mp4" type="video/mp4">
-                </video>
-                <div class="video-label-overlay">
-                    <h5 id="productName">STATION DUO</h5>
-                    <p id="productDesc" style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 5px;">Our
-                        most powerful countertop system, designed to manage high-volume retail with ease.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="solutions" id="solutions">
-        <div class="container">
-            <div class="section-header">
-                <h2>BUILT FOR YOUR INDUSTRY</h2>
-                <p>Tailored solutions designed to meet the unique challenges of your business.</p>
-            </div>
-            <div class="solutions-grid">
-                <div class="solution-card">
-                    <i class="fa-solid fa-tags"></i>
-                    <h3>RETAIL</h3>
-                    <p>From boutiques to big box, manage inventory, loyalty, and multi-channel sales from one dashboard.
+                <!-- Right Side: Sticky Content -->
+                <div class="sticky-right">
+                    <h2>KEEP THINGS FLOWING WITH THE <br>ALL-IN-ONE RETAIL POS</h2>
+                    <p>Transform your boutique or specialty store with Vizion's integrated software solution, designed
+                        to
+                        streamline inventory, enhance customer experience, and boost profitability through deep
+                        insights.
                     </p>
-                </div>
-                <div class="solution-card">
-                    <i class="fa-solid fa-scissors"></i>
-                    <h3>SERVICES</h3>
-                    <p>Booking, client tracking, and automated reminders designed for salons and professional firms.</p>
-                </div>
-                <div class="solution-card">
-                    <i class="fa-solid fa-utensils"></i>
-                    <h3>RESTAURANTS</h3>
-                    <p>Precision table management and kitchen display systems for high-volume dining environments.</p>
+                    <button class="cta-btn yellow">EXPLORE RETAIL & BOUTIQUES &rarr;</button>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+        <section class="kitchen-video-showcase">
+            <div class="sticky-video-wrapper">
+                <video autoplay muted loop playsinline id="kitchenKDSVideo">
+                    <source src="6601984-hd_1920_1080_30fps.mp4" type="video/mp4">
+                </video>
+                <div class="video-gradient-overlay"></div>
+            </div>
+            <div class="container content-overlay">
+                <div class="kitchen-showcase-content">
+                    <div class="text-side">
+                        <h6 class="section-subtitle">PRECISION BACK-OF-HOUSE</h6>
+                        <h2>A KITCHEN THAT NEVER <br>MISSES A BEAT</h2>
+                        <p>From online aggregators to in-house dining, Vizion keeps your prep line in perfect harmony
+                            with
+                            intelligent order pacing and real-time ticket analytics.</p>
+                        <div class="feature-pills">
+                            <div class="pill"><i class="fa-solid fa-bolt"></i> Instant Aggregator Sync</div>
+                            <div class="pill"><i class="fa-solid fa-clock-rotate-left"></i> Order Pacing</div>
+                            <div class="pill"><i class="fa-solid fa-layer-group"></i> Prep Grouping</div>
+                        </div>
+                        <button class="cta-btn yellow">SEE KDS IN ACTION &rarr;</button>
+                    </div>
+                    <div class="feature-side">
+                        <div class="feature-mini-card">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                            <h4>Direct Sync</h4>
+                            <p>UberEats & DoorDash orders inject directly to your screens.</p>
+                        </div>
+                        <div class="feature-mini-card">
+                            <i class="fa-solid fa-fire-burner"></i>
+                            <h4>Heat Mapping</h4>
+                            <p>Visual cues for ticket aging ensure every plate is perfect.</p>
+                        </div>
+                        <div class="feature-mini-card">
+                            <i class="fa-solid fa-route"></i>
+                            <h4>Station Routing</h4>
+                            <p>Tickets automatically split between Grill, Prep, and Fry stations.</p>
+                        </div>
+                        <div class="feature-mini-card">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                            <h4>Inventory Sync</h4>
+                            <p>Ingredients update in real-time as tickets are fulfilled on screen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h2 class="counter" data-target="50" data-suffix="K+">0K+</h2>
+                        <p>Businesses Powered</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2 class="counter" data-target="10" data-prefix="$" data-suffix="B+">$0B+</h2>
+                        <p>Processed Annually</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2 class="counter" data-target="99.9" data-suffix="%" data-decimals="1">0%</h2>
+                        <p>Platform Uptime</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2 class="counter" data-target="24" data-suffix="/7">0/7</h2>
+                        <p>Premium Support</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <section class="partners">
-        <div class="container">
-            <h6 class="section-subtitle">USED BY COMPANIES YOU (AND WE) LOVE</h6>
-            <div class="partners-grid">
-                <div class="partner-logo">
-                    <span class="logo-text">Aside</span>
+        <section class="testimonial-section">
+            <video autoplay muted loop playsinline preload="auto" class="testimonial-video">
+                <source src="3970164-uhd_3840_2160_30fps.mp4" type="video/mp4">
+            </video>
+            <div class="testimonial-overlay"></div>
+            <div class="container testimonial-container">
+                <div class="testimonial-top">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <blockquote>
+                        VIZIONPOS IS LIKE OUR THIRD ARM... <br>
+                        ALLOWING US TO FOCUS ON OUR CUSTOMERS, <br>
+                        NOT THE PAPERWORK.
+                    </blockquote>
                 </div>
-                <div class="partner-logo">
-                    <span class="logo-text bold">ADAPTA</span>
-                </div>
-                <div class="partner-logo">
-                    <span class="logo-text"><i class="fa-solid fa-compass"></i> Cluely</span>
-                </div>
-                <div class="partner-logo">
-                    <span class="logo-text"><i class="fa-solid fa-microchip"></i> Composio</span>
-                </div>
-                <div class="partner-logo">
-                    <span class="logo-text serif">Pocket</span>
-                </div>
-                <div class="partner-logo placeholder">
-                    <span>Your logo here</span>
+                <div class="testimonial-bottom">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div class="profile-info">
+                            <strong>Sarah Jenkins</strong>
+                            <span>Owner, The Urban Boutique</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section class="online-ordering">
+            <div class="container sticky-layout">
+                <!-- Left Side: Sticky Content -->
+                <div class="sticky-left">
+                    <h2>ALL OF YOUR ONLINE ORDERS, <br>IN ONE PLACE</h2>
+                    <p>Drive revenue and deliver more to retail customers with commission-free online shopping, local
+                        delivery management, and real-time inventory sync.</p>
+                    <button class="cta-btn yellow">EXPLORE ONLINE ORDERING &rarr;</button>
+                </div>
+
+                <!-- Right Side: Scrolling Cards -->
+                <div class="scrolling-right">
+                    <!-- Card 1: Omnichannel -->
+                    <div class="order-card">
+                        <div class="card-ui">
+                            <div class="connection-grid">
+                                <div class="conn-icon"><i class="fa-brands fa-instagram"></i></div>
+                                <div class="conn-icon"><i class="fa-brands fa-google"></i></div>
+                                <div class="conn-icon"><i class="fa-brands fa-facebook"></i></div>
+                                <div class="conn-icon"><i class="fa-brands fa-tiktok"></i></div>
+                                <div class="conn-icon"><i class="fa-brands fa-shopify"></i></div>
+                                <div class="conn-icon"><i class="fa-solid fa-store"></i></div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <h4>Omnichannel Sync</h4>
+                            <p>Sync your entire catalog to Instagram, Google, and TikTok. Manage every sale from a
+                                single,
+                                unified retail dashboard.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Inventory -->
+                    <div class="order-card">
+                        <div class="card-ui">
+                            <div class="dashboard-widget">
+                                <div class="db-row"><span>Leather Goods</span><span>82%</span></div>
+                                <div class="db-line" style="--progress: 82%;"></div>
+                                <div class="db-row"><span>Accessories</span><span>45%</span></div>
+                                <div class="db-line" style="--progress: 45%;"></div>
+                                <div class="db-row"><span>Footwear</span><span>91%</span></div>
+                                <div class="db-line" style="--progress: 91%;"></div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <h4>Intelligent Inventory</h4>
+                            <p>Real-time stock tracking across all channels. Get automated low-stock alerts and purchase
+                                order suggestions.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Checkout -->
+                    <div class="order-card">
+                        <div class="card-ui">
+                            <div class="receipt-visual">
+                                <div class="receipt-line" style="width: 40%;"></div>
+                                <div class="receipt-line" style="width: 80%;"></div>
+                                <div class="receipt-line" style="width: 60%;"></div>
+                                <div class="receipt-total">
+                                    <div class="receipt-line" style="width: 30%; background: var(--secondary);"></div>
+                                    <div class="receipt-line" style="width: 20%; background: var(--primary);"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <h4>Sleek Retail Checkout</h4>
+                            <p>Offer flexible payments including Apple Pay, Google Pay, and Buy Now Pay Later options to
+                                increase conversion.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Delivery -->
+                    <div class="order-card dark">
+                        <div class="card-ui">
+                            <div class="status-tracker">
+                                <div class="tracker-step">
+                                    <div class="step-dot active"></div>
+                                    <div class="step-info">
+                                        <strong>Order Received</strong>
+                                        <span>Today, 10:24 AM</span>
+                                    </div>
+                                </div>
+                                <div class="tracker-step">
+                                    <div class="step-dot active"></div>
+                                    <div class="step-info">
+                                        <strong>Packed & Ready</strong>
+                                        <span>Today, 11:15 AM</span>
+                                    </div>
+                                </div>
+                                <div class="tracker-step">
+                                    <div class="step-dot active"></div>
+                                    <div class="step-info">
+                                        <strong>Out for Delivery</strong>
+                                        <span>On the way</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <h4>Smart Logistics</h4>
+                            <p>Streamline local delivery and In-Store Pickup (BOPIS). Keep customers updated with
+                                real-time
+                                tracking alerts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-showcase">
+            <img src="showcase_pos_bg.png" alt="POS Systems background" class="showcase-bg-img">
+            <div class="showcase-banner-overlay"></div>
+            <div class="showcase-glow-effect"></div>
+            <div class="showcase-card premium-layout">
+                <div class="showcase-banner-content split-layout">
+                    <div class="showcase-left">
+                        <div class="showcase-badge">
+                            <span class="badge-dot"></span>
+                            <span>HARDWARE CAPABILITIES</span>
+                        </div>
+                        <h2>Payment Terminals <br>That Work <span class="text-gradient">As Hard As You Do</span></h2>
+                    </div>
+                    <div class="showcase-right">
+                        <p class="showcase-banner-desc primary">Explore our versatile lineup of smart hardware solutions designed to handle high volume, mobility, self-service, and kitchen operations with ease and speed.</p>
+                        <p class="showcase-banner-desc secondary">Built with industrial-grade durability and sleek modern aesthetics, our payment terminals seamlessly integrate with your cloud POS software to keep operations running securely and without interruption.</p>
+                        <div class="showcase-features-row">
+                            <div class="feature-pill">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span>End-to-End Encryption</span>
+                            </div>
+                            <div class="feature-pill">
+                                <i class="fa-solid fa-wifi"></i>
+                                <span>Offline Mode Capable</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="solutions" id="solutions">
+            <div class="container">
+                <div class="section-header">
+                    <h2>BUILT FOR YOUR INDUSTRY</h2>
+                    <p>Tailored solutions designed to meet the unique challenges of your business.</p>
+                </div>
+                <div class="solutions-grid">
+                    <div class="solution-card">
+                        <i class="fa-solid fa-tags"></i>
+                        <h3>RETAIL</h3>
+                        <p>From boutiques to big box, manage inventory, loyalty, and multi-channel sales from one
+                            dashboard.
+                        </p>
+                    </div>
+                    <div class="solution-card">
+                        <i class="fa-solid fa-scissors"></i>
+                        <h3>SERVICES</h3>
+                        <p>Booking, client tracking, and automated reminders designed for salons and professional firms.
+                        </p>
+                    </div>
+                    <div class="solution-card">
+                        <i class="fa-solid fa-utensils"></i>
+                        <h3>RESTAURANTS</h3>
+                        <p>Precision table management and kitchen display systems for high-volume dining environments.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="partners">
+            <div class="container">
+                <h6 class="section-subtitle">USED BY COMPANIES YOU (AND WE) LOVE</h6>
+                <div class="partners-grid">
+                    <div class="partner-logo">
+                        <span class="logo-text">Aside</span>
+                    </div>
+                    <div class="partner-logo">
+                        <span class="logo-text bold">ADAPTA</span>
+                    </div>
+                    <div class="partner-logo">
+                        <span class="logo-text"><i class="fa-solid fa-compass"></i> Cluely</span>
+                    </div>
+                    <div class="partner-logo">
+                        <span class="logo-text"><i class="fa-solid fa-microchip"></i> Composio</span>
+                    </div>
+                    <div class="partner-logo">
+                        <span class="logo-text serif">Pocket</span>
+                    </div>
+                    <div class="partner-logo placeholder">
+                        <span>Your logo here</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    
+    <div id="content-supermarket" class="tab-content">
+        <section class="supermarket-features">
+            <div class="container sticky-layout-rev">
+                <div class="scrolling-left">
+                    <div class="feature-card">
+                        <div class="card-visual scale-widget">
+                            <div class="scale-display">
+                                <span class="weight">1.24 <small>lbs</small></span>
+                                <span class="price">$4.95</span>
+                            </div>
+                            <div class="scale-item">Organic Honeycrisp Apples</div>
+                        </div>
+                        <h4>Integrated Deli & Produce Scales</h4>
+                    </div>
+                    <div class="feature-card dark">
+                        <div class="card-visual aisle-inventory">
+                            <div class="aisle-row"><span>Produce (Aisle 1)</span><div class="stock-bar"><div class="fill" style="width: 90%;"></div></div></div>
+                            <div class="aisle-row"><span>Dairy (Aisle 4)</span><div class="stock-bar"><div class="fill warning" style="width: 40%;"></div></div></div>
+                            <div class="aisle-row"><span>Bakery (Aisle 2)</span><div class="stock-bar"><div class="fill danger" style="width: 15%;"></div></div></div>
+                        </div>
+                        <h4>Aisle-Level Inventory Tracking</h4>
+                    </div>
+                    <div class="feature-card accent">
+                        <div class="card-visual barcode-scan">
+                            <div class="scanner-beam"></div>
+                            <div class="barcode-lines"></div>
+                            <div class="scan-result">ITEM SCANNED</div>
+                        </div>
+                        <h4>Lightning-Fast Checkout Scanning</h4>
+                    </div>
+                </div>
+                <div class="sticky-right">
+                    <h2>KEEP CHECKOUT LINES MOVING FAST</h2>
+                    <p>Designed for high-volume grocers. Vizion connects your scales, barcode scanners, and inventory into one seamless supermarket ecosystem.</p>
+                    <button class="cta-btn yellow">EXPLORE SUPERMARKET POS &rarr;</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="stats" style="background: #f4fbf9;">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h2 class="counter" data-target="10000" data-suffix="+">10K+</h2>
+                        <p>Items Managed</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2 class="counter" data-target="3" data-suffix="s">3s</h2>
+                        <p>Avg. Scan Time</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2 class="counter" data-target="99" data-suffix="%">99%</h2>
+                        <p>Stock Accuracy</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="testimonial-section supermarket-bg">
+            <div class="testimonial-overlay" style="background: rgba(10, 66, 93, 0.85);"></div>
+            <div class="container testimonial-container">
+                <div class="testimonial-top">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <blockquote>
+                        VIZIONPOS HANDLES OUR 15,000+ SKU INVENTORY FLAWLESSLY. <br>
+                        OUR CHECKOUT TIMES HAVE DROPPED BY 40%.
+                    </blockquote>
+                </div>
+                <div class="testimonial-bottom">
+                    <div class="profile-card">
+                        <div class="profile-avatar"><i class="fa-solid fa-basket-shopping"></i></div>
+                        <div class="profile-info">
+                            <strong>Mark Davis</strong>
+                            <span>Manager, FreshMart Supermarket</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="supermarket-kiosk">
+            <div class="container two-col-grid">
+                <div class="grid-left">
+                    <h2>SECURE SELF-CHECKOUT INTEGRATIONS</h2>
+                    <p>Provide a frictionless shopping experience. Vizion integrates seamlessly with cash/coin recyclers, weight-security bases, and age-verification alerts for a fully automated self-checkout lane.</p>
+                    <ul class="feature-bullets">
+                        <li><i class="fa-solid fa-circle-check"></i> Weight mismatch validation</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Cash and coin recycler support</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Remote supervisor approval dashboard</li>
+                    </ul>
+                </div>
+                <div class="grid-right">
+                    <div class="card-visual kiosk-screen">
+                        <div class="kiosk-header">VizionSelf Check</div>
+                        <div class="kiosk-body">
+                            <div class="kiosk-item"><span>1x Honeycrisp Apples</span><strong>$4.95</strong></div>
+                            <div class="kiosk-item"><span>2x Whole Milk 1gal</span><strong>$7.50</strong></div>
+                            <div class="kiosk-total"><span>Total</span><strong>$12.45</strong></div>
+                        </div>
+                        <div class="kiosk-footer">
+                            <span class="pay-btn green">PAY NOW</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="supermarket-supply-chain">
+            <div class="container two-col-grid reverse">
+                <div class="grid-left">
+                    <div class="card-visual po-sheet">
+                        <div class="po-header">PURCHASE ORDER #9482</div>
+                        <div class="po-row"><span>Vendor: Organic Farms Inc.</span></div>
+                        <div class="po-row border-top"><span>Honeycrisp Apples (Case)</span><strong>Qty: 50</strong></div>
+                        <div class="po-row"><span>Organic Bananas (Case)</span><strong>Qty: 30</strong></div>
+                        <div class="po-status pending">PENDING RECEIVING</div>
+                    </div>
+                </div>
+                <div class="grid-right">
+                    <h2>REAL-TIME VENDOR & PURCHASE ORDERS</h2>
+                    <p>Automate your replenishment cycle. Auto-generate purchase orders based on custom par levels, track inbound shipments, and print barcode shelf tags instantly upon receiving.</p>
+                    <ul class="feature-bullets">
+                        <li><i class="fa-solid fa-circle-check"></i> Automated reorder points</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Direct catalog integration</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Batch shelf-tag printing</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="content-smoke-shop" class="tab-content">
+        <section class="smokeshop-features">
+            <div class="container sticky-layout-rev">
+                <div class="scrolling-left">
+                    <div class="feature-card">
+                        <div class="card-visual age-gate">
+                            <div class="id-card"><i class="fa-regular fa-id-card"></i></div>
+                            <div class="verification-spinner"></div>
+                            <div class="verification-success"><i class="fa-solid fa-check"></i> <span>21+ VERIFIED</span></div>
+                        </div>
+                        <h4>Instant Age Verification</h4>
+                    </div>
+                    <div class="feature-card dark">
+                        <div class="card-visual loyalty-card-ui">
+                            <div class="loyalty-header">VIP SMOKER CLUB</div>
+                            <div class="loyalty-points">450 <span>PTS</span></div>
+                            <div class="loyalty-bar"><div class="fill" style="width: 75%;"></div></div>
+                            <div class="loyalty-reward">Next Reward: Free House Vape</div>
+                        </div>
+                        <h4>Built-In Customer Loyalty</h4>
+                    </div>
+                    <div class="feature-card accent">
+                        <div class="card-visual compliance-ui">
+                            <div class="comp-row"><i class="fa-solid fa-file-invoice"></i> PACT Act Reporting</div>
+                            <div class="comp-row"><i class="fa-solid fa-boxes-stacked"></i> Carton/Pack Tracking</div>
+                            <div class="comp-row"><i class="fa-solid fa-triangle-exclamation"></i> Low Stock Alerts</div>
+                        </div>
+                        <h4>Automated Compliance & Tracking</h4>
+                    </div>
+                </div>
+                <div class="sticky-right">
+                    <h2>PROTECT YOUR BUSINESS, REWARD YOUR CUSTOMERS</h2>
+                    <p>Built specifically for smoke shops and vape stores. Integrated ID scanning keeps you compliant, while robust loyalty programs keep customers coming back.</p>
+                    <button class="cta-btn yellow">EXPLORE SMOKE SHOP POS &rarr;</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="stats" style="background: #111; color: white;">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h2 class="counter" data-target="100" data-suffix="%">100%</h2>
+                        <p>Age Compliance</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2 class="counter" data-target="2.5" data-prefix="x">2.5x</h2>
+                        <p>Repeat Visits</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2 class="counter" data-target="50" data-suffix="%">50%</h2>
+                        <p>Less Shrinkage</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="testimonial-section smokeshop-bg">
+            <div class="testimonial-overlay" style="background: rgba(0, 0, 0, 0.9);"></div>
+            <div class="container testimonial-container">
+                <div class="testimonial-top">
+                    <i class="fa-solid fa-quote-left quote-icon" style="color: #ff3366;"></i>
+                    <blockquote>
+                        THE ID SCANNER GIVES ME PEACE OF MIND, <br>
+                        AND THE LOYALTY PROGRAM DOUBLED OUR VAPE SALES.
+                    </blockquote>
+                </div>
+                <div class="testimonial-bottom">
+                    <div class="profile-card">
+                        <div class="profile-avatar" style="background: #ff3366; color: white;"><i class="fa-solid fa-smoking"></i></div>
+                        <div class="profile-info">
+                            <strong>Jason Miller</strong>
+                            <span>Owner, Cloud 9 Smoke Shop</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="smoke-catalog">
+            <div class="container two-col-grid">
+                <div class="grid-left">
+                    <h2>CUSTOMIZABLE CATALOG MATRIX</h2>
+                    <p>Manage thousands of items with ease. Set up parent-child relationships for vape flavors, nicotine levels, and pack/carton counts. Print custom barcode tags for unbranded glassware.</p>
+                    <ul class="feature-bullets">
+                        <li><i class="fa-solid fa-circle-check"></i> Product attributes & modifiers</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Serialized high-value item tracking</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Bulk CSV catalog imports</li>
+                    </ul>
+                </div>
+
+                <!-- Animated Connection Arrow -->
+                <div class="connection-arrow smoke-catalog-arrow">
+                    <svg width="150" height="60" viewBox="0 0 150 60" fill="none">
+                        <path class="arrow-path" d="M10,30 Q75,50 140,30" stroke="#308e98" stroke-width="2.5" stroke-dasharray="6,6"/>
+                        <polygon points="135,22 145,30 135,38" fill="#308e98"/>
+                        <circle cx="0" cy="0" r="5" fill="#ff3366">
+                            <animateMotion dur="2.5s" repeatCount="indefinite" path="M10,30 Q75,50 140,30" />
+                        </circle>
+                    </svg>
+                </div>
+
+                <div class="grid-right">
+                    <div class="card-visual catalog-matrix">
+                        <div class="matrix-title">VAPE PEN X2</div>
+                        <div class="matrix-grid">
+                            <div class="matrix-box active">Mint / 5%</div>
+                            <div class="matrix-box">Blue Raz / 5%</div>
+                            <div class="matrix-box">Mango / 3%</div>
+                            <div class="matrix-box">Grape / 0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="smoke-multi-store">
+            <div class="container two-col-grid reverse">
+                <div class="grid-left">
+                    <div class="card-visual multi-store-map">
+                        <div class="store-node"><span>Downtown Store</span><strong>120 in Stock</strong></div>
+                        <div class="transfer-arrow"><i class="fa-solid fa-right-left"></i> Transfer</div>
+                        <div class="store-node"><span>Uptown Store</span><strong>12 in Stock</strong></div>
+                    </div>
+                </div>
+
+                <!-- Animated Connection Arrow -->
+                <div class="connection-arrow smoke-transfer-arrow">
+                    <svg width="150" height="60" viewBox="0 0 150 60" fill="none">
+                        <path class="arrow-path" d="M10,30 Q75,50 140,30" stroke="#308e98" stroke-width="2.5" stroke-dasharray="6,6"/>
+                        <polygon points="135,22 145,30 135,38" fill="#308e98"/>
+                        <circle cx="0" cy="0" r="5" fill="#ff3366">
+                            <animateMotion dur="2.5s" repeatCount="indefinite" path="M10,30 Q75,50 140,30" />
+                        </circle>
+                    </svg>
+                </div>
+
+                <div class="grid-right">
+                    <h2>MULTI-STORE INVENTORY SYNC</h2>
+                    <p>Manage all your retail locations from a single cloud back-office. Check stock levels at neighboring stores instantly and create store-to-store transfer requests in seconds.</p>
+                    <ul class="feature-bullets">
+                        <li><i class="fa-solid fa-circle-check"></i> Centralized catalog management</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Store-to-store transfer manifests</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Unified multi-store loyalty accounts</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="content-restaurants" class="tab-content">
+        <section class="restaurant-features">
+            <div class="container sticky-layout-rev">
+                <div class="scrolling-left">
+                    <div class="feature-card">
+                        <div class="card-visual floorplan">
+                            <div class="table round occupied">T1</div>
+                            <div class="table square free">T2</div>
+                            <div class="table rect occupied">T3</div>
+                            <div class="table round warning">T4</div>
+                        </div>
+                        <h4>Visual Table Management</h4>
+                    </div>
+                    <div class="feature-card dark">
+                        <div class="card-visual kds-ticket">
+                            <div class="ticket-header">TABLE 3 <span>04:12</span></div>
+                            <div class="ticket-item">1x Wagyu Burger <br><small class="mod">- No Onions</small><br><small class="mod">- Med Rare</small></div>
+                            <div class="ticket-item">2x Truffle Fries</div>
+                        </div>
+                        <h4>Intelligent Kitchen Display (KDS)</h4>
+                    </div>
+                    <div class="feature-card accent">
+                        <div class="card-visual split-bill">
+                            <div class="bill-half">
+                                <strong>Guest 1</strong>
+                                <span>$45.20</span>
+                                <div class="paid-stamp">PAID</div>
+                            </div>
+                            <div class="bill-half">
+                                <strong>Guest 2</strong>
+                                <span>$32.50</span>
+                                <button class="pay-btn">PAY NOW</button>
+                            </div>
+                        </div>
+                        <h4>Effortless Split Tenders</h4>
+                    </div>
+                </div>
+                <div class="sticky-right">
+                    <h2>TURN TABLES FASTER THAN EVER</h2>
+                    <p>From table-side ordering to kitchen routing and split payments, Vizion synchronizes your Front of House and Back of House seamlessly.</p>
+                    <button class="cta-btn yellow">EXPLORE RESTAURANT POS &rarr;</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="stats" style="background: #fff8eb;">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h2 class="counter" data-target="15" data-suffix="m">15m</h2>
+                        <p>Faster Table Turns</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2 class="counter" data-target="0" data-suffix="%">0%</h2>
+                        <p>Lost Tickets</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2 class="counter" data-target="30" data-suffix="%">30%</h2>
+                        <p>Higher Tip Averages</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="testimonial-section">
+            <video autoplay muted loop playsinline preload="auto" class="testimonial-video">
+                <source src="6601984-hd_1920_1080_30fps.mp4" type="video/mp4">
+            </video>
+            <div class="testimonial-overlay"></div>
+            <div class="container testimonial-container">
+                <div class="testimonial-top">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <blockquote>
+                        VIZION KEEPS OUR KITCHEN ORGANIZED AND <br>
+                        OUR TABLES TURNING FASTER THAN EVER.
+                    </blockquote>
+                </div>
+                <div class="testimonial-bottom">
+                    <div class="profile-card">
+                        <div class="profile-avatar" style="background: var(--accent); color: white;"><i class="fa-solid fa-utensils"></i></div>
+                        <div class="profile-info">
+                            <strong>Maria Garcia</strong>
+                            <span>Head Chef, Bella Roma</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="restaurant-qr-ordering">
+            <div class="container two-col-grid">
+                <div class="grid-left">
+                    <h2>CONTACTLESS QR CODE ORDERING</h2>
+                    <p>Reduce front-of-house labor costs. Guests simply scan a QR code at their table to view the menu, place orders, and pay directly from their phones. Orders route straight to the kitchen.</p>
+                    <ul class="feature-bullets">
+                        <li><i class="fa-solid fa-circle-check"></i> Table-specific QR codes</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Apple Pay & Google Pay supported</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Instantly update out-of-stock items</li>
+                    </ul>
+                </div>
+                
+                <!-- Animated Connection Arrow -->
+                <div class="connection-arrow qr-arrow">
+                    <svg width="150" height="60" viewBox="0 0 150 60" fill="none">
+                        <path class="arrow-path" d="M10,30 Q75,50 140,30" stroke="#308e98" stroke-width="2.5" stroke-dasharray="6,6"/>
+                        <polygon points="135,22 145,30 135,38" fill="#308e98"/>
+                        <circle cx="0" cy="0" r="5" fill="#f97316">
+                            <animateMotion dur="2.5s" repeatCount="indefinite" path="M10,30 Q75,50 140,30" />
+                        </circle>
+                    </svg>
+                </div>
+
+                <div class="grid-right">
+                    <div class="card-visual qr-phone">
+                        <div class="phone-screen">
+                            <div class="phone-header"><i class="fa-solid fa-qrcode"></i> Table 12</div>
+                            <div class="phone-menu">
+                                <div class="menu-item-row"><span>Pepperoni Pizza</span><strong>$14.00</strong></div>
+                                <div class="menu-item-row"><span>Craft IPA Beer</span><strong>$7.50</strong></div>
+                            </div>
+                            <button class="pay-btn orange">ORDER & PAY WITH PHONE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="restaurant-delivery">
+            <div class="container two-col-grid reverse">
+                <div class="grid-left">
+                    <div class="card-visual delivery-hub">
+                        <div class="delivery-status uber"><span>UberEats</span><strong><span class="pulse-dot green"></span>Preparing (T#4)</strong></div>
+                        <div class="delivery-status doordash"><span>DoorDash</span><strong><span class="pulse-dot orange"></span>Ready for Pickup</strong></div>
+                    </div>
+                </div>
+
+                <!-- Animated Connection Arrow -->
+                <div class="connection-arrow delivery-arrow">
+                    <svg width="150" height="60" viewBox="0 0 150 60" fill="none">
+                        <path class="arrow-path" d="M10,30 Q75,50 140,30" stroke="#308e98" stroke-width="2.5" stroke-dasharray="6,6"/>
+                        <polygon points="135,22 145,30 135,38" fill="#308e98"/>
+                        <circle cx="0" cy="0" r="5" fill="#4ade80">
+                            <animateMotion dur="2.5s" repeatCount="indefinite" path="M10,30 Q75,50 140,30" />
+                        </circle>
+                    </svg>
+                </div>
+
+                <div class="grid-right">
+                    <h2>UNIFIED THIRD-PARTY DELIVERY</h2>
+                    <p>Stop managing multiple tablets. Vizion integrates DoorDash, UberEats, and Grubhub directly into your POS. Order data and pricing route to the KDS, reducing order errors.</p>
+                    <ul class="feature-bullets">
+                        <li><i class="fa-solid fa-circle-check"></i> Single menu management for all apps</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Consolidated financial reporting</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Auto-throttling delivery times during rushes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
 
     <footer class="main-footer">
         <div class="container">
@@ -707,6 +1118,30 @@
             }
         });
 
+        // Hamburger Menu Logic
+        const hamburgerBtns = document.querySelectorAll('.hamburger');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const body = document.body;
+        const nav = document.querySelector('nav');
+        const subNav = document.querySelector('.sub-nav');
+
+        hamburgerBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                hamburgerBtns.forEach(b => b.classList.toggle('active'));
+                menuOverlay.classList.toggle('active');
+
+                if (menuOverlay.classList.contains('active')) {
+                    body.style.overflow = 'hidden'; // Prevent scrolling
+                    nav.classList.add('menu-open');
+                    if (subNav) subNav.classList.add('menu-open');
+                } else {
+                    body.style.overflow = ''; // Restore scrolling
+                    nav.classList.remove('menu-open');
+                    if (subNav) subNav.classList.remove('menu-open');
+                }
+            });
+        });
+
         // Pause Animations Logic
         const pauseBtn = document.getElementById('pauseVideos');
         let videosPaused = false;
@@ -735,54 +1170,45 @@
             }
         });
 
-        // Product Showcase Logic
+        // Product Showcase Logic (only runs if interactive thumbs exist)
         const thumbs = document.querySelectorAll('.thumb');
         const video = document.getElementById('showcaseVideo');
         const nameText = document.getElementById('productName');
         const descText = document.getElementById('productDesc');
 
-        thumbs.forEach(thumb => {
-            thumb.addEventListener('click', () => {
-                // Update active state
-                thumbs.forEach(t => t.classList.remove('active'));
-                thumb.classList.add('active');
-
-                // Update content with fade effect
-                const newVideo = thumb.getAttribute('data-video');
-                const newName = thumb.getAttribute('data-name');
-                const newDesc = thumb.getAttribute('data-desc');
-
-                // Simple video swap
-                video.src = newVideo;
-                video.play();
-
-                nameText.innerText = newName;
-                descText.innerText = newDesc;
+        if (thumbs.length > 0 && video) {
+            thumbs.forEach(thumb => {
+                thumb.addEventListener('click', () => {
+                    thumbs.forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                    const newVideo = thumb.getAttribute('data-video');
+                    const newName = thumb.getAttribute('data-name');
+                    const newDesc = thumb.getAttribute('data-desc');
+                    video.src = newVideo;
+                    video.play();
+                    if (nameText) nameText.innerText = newName;
+                    if (descText) descText.innerText = newDesc;
+                });
             });
-        });
+        }
 
         // Intersection Observer for staggered animation
         const showcase = document.querySelector('.product-showcase');
-        const sidebar = document.querySelector('.product-sidebar');
-        const sidebarItems = document.querySelectorAll('.sidebar-item');
 
-        const observerOptions = {
-            threshold: 0.3
-        };
-
-        const showcaseObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    sidebar.classList.add('animate-in');
-                    sidebarItems.forEach((item, index) => {
-                        item.style.transitionDelay = `${index * 0.1}s`;
-                    });
-                    showcaseObserver.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        showcaseObserver.observe(showcase);
+        if (showcase) {
+            const observerOptions = {
+                threshold: 0.15
+            };
+            const showcaseObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        showcase.classList.add('animate-in');
+                        showcaseObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            showcaseObserver.observe(showcase);
+        }
         // Counter Animation Logic
         const counters = document.querySelectorAll('.counter');
         const counterOptions = {
@@ -820,6 +1246,39 @@
         }, counterOptions);
 
         counters.forEach(counter => counterObserver.observe(counter));
+
+        // Sub-Navigation Tab Switching Logic
+        const subNavItems = document.querySelectorAll('.sub-nav-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const contentDefault = document.getElementById('content-default');
+
+        subNavItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                const targetId = 'content-' + item.getAttribute('data-target');
+                const targetContent = document.getElementById(targetId);
+                
+                // If clicked item is already active, deselect it and show default
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    tabContents.forEach(tab => tab.classList.remove('active'));
+                    contentDefault.classList.add('active');
+                    return;
+                }
+                
+                // Otherwise, select the clicked item and show its content
+                subNavItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                
+                tabContents.forEach(tab => tab.classList.remove('active'));
+                if (targetContent) {
+                    targetContent.classList.add('active');
+                } else {
+                    contentDefault.classList.add('active');
+                }
+            });
+        });
     </script>
 </body>
 
