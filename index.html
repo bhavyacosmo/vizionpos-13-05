@@ -80,8 +80,8 @@
     </div>
 
     <header class="hero">
-        <video autoplay muted loop playsinline preload="none" id="heroVideo">
-            <source data-src="8657605-uhd_4096_2160_25fps.mp4" type="video/mp4">
+        <video autoplay muted loop playsinline preload="auto" id="heroVideo">
+            <source src="8657605-uhd_4096_2160_25fps.mp4" type="video/mp4">
         </video>
         <div class="hero-overlay"></div>
         <div class="container hero-container">
@@ -863,8 +863,8 @@
         </section>
 
         <section class="testimonial-section">
-            <video autoplay muted loop playsinline preload="none" class="testimonial-video">
-                <source data-src="2340433-hd_1920_1080_30fps (1).mp4" type="video/mp4">
+            <video autoplay muted loop playsinline preload="auto" class="testimonial-video">
+                <source src="2340433-hd_1920_1080_30fps (1).mp4" type="video/mp4">
             </video>
             <div class="testimonial-overlay" style="background: rgba(0, 0, 0, 0.85);"></div>
             <div class="container testimonial-container">
@@ -1469,21 +1469,6 @@
     </footer>
 
     <script>
-        // Lazy load heavy background videos after page resources are loaded to optimize initial speed
-        window.addEventListener('load', () => {
-            const lazyVideos = document.querySelectorAll('video[preload="none"]');
-            lazyVideos.forEach(video => {
-                const source = video.querySelector('source');
-                if (source && source.dataset.src) {
-                    source.src = source.dataset.src;
-                    video.load();
-                    video.play().catch(err => {
-                        console.log("Video autoplay prevented:", err);
-                    });
-                }
-            });
-        });
-
         window.addEventListener('scroll', () => {
             const nav = document.querySelector('nav');
             if (window.scrollY > 50) {
