@@ -108,7 +108,7 @@
         <div class="container">
             <div class="sub-nav-wrapper">
                 <div class="sub-nav-left">
-                    <span class="label">CUSTOMIZE BY:</span>
+                    <span class="label">CUSTOMIZE FOR:</span>
                     <a href="#" class="sub-nav-item" data-target="supermarket">
                         <i class="fa-solid fa-basket-shopping"></i>
                         <span>Supermarket</span>
@@ -537,33 +537,56 @@
                 <div class="scrolling-left">
                     <div class="feature-card">
                         <div class="card-visual scale-widget">
-                            <div class="scale-display">
-                                <span class="weight">1.24 <small>lbs</small></span>
-                                <span class="price">$4.95</span>
+                            <div class="scale-screen">
+                                <div class="scale-screen-left">
+                                    <span class="scale-weight">1.24</span>
+                                    <span class="scale-unit">lbs</span>
+                                </div>
+                                <div class="scale-screen-right">
+                                    <span class="scale-rate">$3.99 / lb</span>
+                                    <span class="scale-total">$4.95</span>
+                                </div>
                             </div>
-                            <div class="scale-item">Organic Honeycrisp Apples</div>
+                            <div class="scale-platter">
+                                <i class="fa-solid fa-apple-whole scale-item-icon"></i>
+                            </div>
+                            <div class="scale-label">Organic Honeycrisp Apples</div>
                         </div>
                         <h4>Integrated Deli & Produce Scales</h4>
+                        <p>Connect your smart scale hardware to print barcode labels and update item weights instantly on the register display.</p>
                     </div>
                     <div class="feature-card dark">
                         <div class="card-visual aisle-inventory">
-                            <div class="aisle-row"><span>Produce (Aisle 1)</span>
+                            <div class="aisle-row">
+                                <div class="aisle-header">
+                                    <span class="aisle-name">Produce (Aisle 1)</span>
+                                    <span class="aisle-pct pct-green">90%</span>
+                                </div>
                                 <div class="stock-bar">
-                                    <div class="fill" style="width: 90%;"></div>
+                                    <div class="fill bg-green" style="width: 90%;"></div>
                                 </div>
                             </div>
-                            <div class="aisle-row"><span>Dairy (Aisle 4)</span>
+                            <div class="aisle-row">
+                                <div class="aisle-header">
+                                    <span class="aisle-name">Dairy (Aisle 4)</span>
+                                    <span class="aisle-pct pct-yellow">40%</span>
+                                </div>
                                 <div class="stock-bar">
-                                    <div class="fill warning" style="width: 40%;"></div>
+                                    <div class="fill bg-yellow" style="width: 40%;"></div>
                                 </div>
                             </div>
-                            <div class="aisle-row"><span>Bakery (Aisle 2)</span>
+                            <div class="aisle-row">
+                                <div class="aisle-header">
+                                    <span class="aisle-name">Bakery (Aisle 2)</span>
+                                    <span class="aisle-pct pct-red">15%</span>
+                                </div>
                                 <div class="stock-bar">
-                                    <div class="fill danger" style="width: 15%;"></div>
+                                    <div class="fill bg-red" style="width: 15%;"></div>
                                 </div>
                             </div>
                         </div>
                         <h4>Aisle-Level Inventory Tracking</h4>
+                        <p>Track real-time stock levels of your fresh items aisle-by-aisle, preventing stockouts and keeping shelves full.</p>
                     </div>
                     <div class="feature-card accent">
                         <div class="card-visual barcode-scan">
@@ -572,6 +595,7 @@
                             <div class="scan-result">ITEM SCANNED</div>
                         </div>
                         <h4>Lightning-Fast Checkout Scanning</h4>
+                        <p>Speed up scanning with high-precision checkout laser line readers that capture barcodes instantly from any angle.</p>
                     </div>
                 </div>
                 <div class="sticky-right">
@@ -799,6 +823,54 @@
                 </div>
             </div>
         </section>
+
+        <!-- Supermarket FAQ Section -->
+        <section class="supermarket-faq-sec">
+            <div class="container">
+                <div class="faq-header-blue">
+                    <h2>FREQUENTLY ASKED QUESTIONS</h2>
+                    <p>Quick answers about scale integration, SKU management, and grocery workflows.</p>
+                </div>
+                <div class="faq-accordion-container">
+                    <div class="faq-accordion-item">
+                        <button class="faq-accordion-trigger">
+                            <span>Can VizionPOS sync with our existing deli and checkout scales?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-accordion-content">
+                            <p>Yes, VizionPOS supports direct integration with all major NTEP-certified scale brands. It syncs unit prices instantly and calculates totals on weight-based items automatically.</p>
+                        </div>
+                    </div>
+                    <div class="faq-accordion-item">
+                        <button class="faq-accordion-trigger">
+                            <span>How does the system handle high-volume SKU databases?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-accordion-content">
+                            <p>Our database is optimized for heavy retail. VizionPOS can store and search over 100,000+ SKUs with zero performance lag, matching scan times of less than 0.5 seconds.</p>
+                        </div>
+                    </div>
+                    <div class="faq-accordion-item">
+                        <button class="faq-accordion-trigger">
+                            <span>Does it support offline checkout if our internet goes down?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-accordion-content">
+                            <p>Yes, VizionPOS features an offline mode that allows cashiers to continue scanning barcodes and processing cash payments without interruption. Data auto-syncs when online.</p>
+                        </div>
+                    </div>
+                    <div class="faq-accordion-item">
+                        <button class="faq-accordion-trigger">
+                            <span>Is the self-checkout layout customizable?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-accordion-content">
+                            <p>Absolutely. The self-checkout user interface can be branded with your supermarket's logo, custom quick-lookup keys, and voice-guided instructions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 
 
@@ -810,30 +882,75 @@
                         <div class="card-visual age-gate">
                             <div class="id-card"><i class="fa-regular fa-id-card"></i></div>
                             <div class="verification-spinner"></div>
-                            <div class="verification-success"><i class="fa-solid fa-check"></i> <span>21+
-                                    VERIFIED</span></div>
+                            <div class="verification-success">
+                                <i class="fa-solid fa-circle-check"></i> <span>21+ VERIFIED</span>
+                            </div>
                         </div>
                         <h4>Instant Age Verification</h4>
+                        <p>Integrate ID scanning directly at the point of sale to instantly verify customer ages and prevent underage compliance violations.</p>
+                        <div class="hover-features">
+                            <span class="hover-tag"><i class="fa-solid fa-id-badge"></i> ID Scanner Integration</span>
+                            <span class="hover-tag"><i class="fa-solid fa-calculator"></i> DOB Calculation</span>
+                            <span class="hover-tag"><i class="fa-solid fa-shield-halved"></i> Audit Logging</span>
+                        </div>
                     </div>
                     <div class="feature-card dark">
                         <div class="card-visual loyalty-card-ui">
                             <div class="loyalty-header">VIP SMOKER CLUB</div>
-                            <div class="loyalty-points">450 <span>PTS</span></div>
-                            <div class="loyalty-bar">
-                                <div class="fill" style="width: 75%;"></div>
+                            <div class="smoke-vapor-container">
+                                <div class="vapor-line"></div>
+                                <div class="vapor-line"></div>
+                                <div class="vapor-line"></div>
+                                <i class="fa-solid fa-smoking vapor-icon"></i>
                             </div>
-                            <div class="loyalty-reward">Next Reward: Free House Vape</div>
+                            <div class="loyalty-points">450 <span>/ 600 PTS</span></div>
+                            <div class="loyalty-bar-container">
+                                <div class="loyalty-bar">
+                                    <div class="fill"></div>
+                                </div>
+                                <div class="loyalty-reward">
+                                    <span>Next Reward: Free E-Liquid</span>
+                                    <span>75%</span>
+                                </div>
+                            </div>
                         </div>
                         <h4>Built-In Customer Loyalty</h4>
+                        <p>Reward your regulars with custom points programs, tiers, and automated promo campaigns built specifically for vape and smoke shops.</p>
+                        <div class="hover-features">
+                            <span class="hover-tag"><i class="fa-solid fa-award"></i> Tiered Points</span>
+                            <span class="hover-tag"><i class="fa-solid fa-gift"></i> Custom Rewards</span>
+                            <span class="hover-tag"><i class="fa-solid fa-message"></i> SMS Marketing</span>
+                        </div>
                     </div>
                     <div class="feature-card accent">
                         <div class="card-visual compliance-ui">
-                            <div class="comp-row"><i class="fa-solid fa-file-invoice"></i> PACT Act Reporting</div>
-                            <div class="comp-row"><i class="fa-solid fa-boxes-stacked"></i> Carton/Pack Tracking</div>
-                            <div class="comp-row"><i class="fa-solid fa-triangle-exclamation"></i> Low Stock Alerts
+                            <div class="compliance-radar"></div>
+                            <div class="comp-row">
+                                <div class="comp-row-left">
+                                    <i class="fa-solid fa-file-invoice"></i> PACT Act Reporting
+                                </div>
+                                <span class="comp-status active">SUBMITTED</span>
+                            </div>
+                            <div class="comp-row">
+                                <div class="comp-row-left">
+                                    <i class="fa-solid fa-arrows-rotate sync-icon-spin"></i> Carton/Pack Tracking
+                                </div>
+                                <span class="comp-status sync">SYNCING</span>
+                            </div>
+                            <div class="comp-row">
+                                <div class="comp-row-left">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Low Stock Alerts
+                                </div>
+                                <span class="comp-status alert">2 ITEMS</span>
                             </div>
                         </div>
                         <h4>Automated Compliance & Tracking</h4>
+                        <p>Auto-generate reports for PACT Act compliance, track stock down to individual cartons, and manage state vape excise taxes.</p>
+                        <div class="hover-features">
+                            <span class="hover-tag"><i class="fa-solid fa-receipt"></i> PACT Act Reports</span>
+                            <span class="hover-tag"><i class="fa-solid fa-percent"></i> Excise Tax Engine</span>
+                            <span class="hover-tag"><i class="fa-solid fa-box-open"></i> Split-Carton Sync</span>
+                        </div>
                     </div>
                 </div>
                 <div class="sticky-right">
@@ -845,18 +962,21 @@
             </div>
         </section>
 
-        <section class="stats" style="background: #111; color: white;">
+        <section class="stats smokeshop-stats" style="background: #111; color: white;">
             <div class="container">
                 <div class="stats-grid">
                     <div class="stat-item">
+                        <i class="fa-solid fa-user-shield"></i>
                         <h2 class="counter" data-target="100" data-suffix="%">100%</h2>
                         <p>Age Compliance</p>
                     </div>
                     <div class="stat-item">
+                        <i class="fa-solid fa-arrows-spin"></i>
                         <h2 class="counter" data-target="2.5" data-prefix="x">2.5x</h2>
                         <p>Repeat Visits</p>
                     </div>
                     <div class="stat-item">
+                        <i class="fa-solid fa-lock"></i>
                         <h2 class="counter" data-target="50" data-suffix="%">50%</h2>
                         <p>Less Shrinkage</p>
                     </div>
@@ -868,11 +988,11 @@
             <video autoplay muted loop playsinline preload="auto" class="testimonial-video">
                 <source src="2340433-hd_1920_1080_30fps (1).mp4" type="video/mp4">
             </video>
-            <div class="testimonial-overlay" style="background: rgba(0, 0, 0, 0.85);"></div>
+            <div class="testimonial-overlay" style="background: rgba(0, 0, 0, 0.55);"></div>
             <div class="container testimonial-container">
                 <div class="testimonial-top">
                     <i class="fa-solid fa-quote-left quote-icon" style="color: var(--accent);"></i>
-                    <blockquote>
+                    <blockquote style="text-shadow: 0 4px 15px rgba(0, 0, 0, 0.65);">
                         THE MSA REPORTING KEEPS US COMPLIANT, <br>
                         AND THE LOYALTY PROGRAM DOUBLED OUR VAPE SALES.
                     </blockquote>
@@ -1049,6 +1169,54 @@
                 </div>
             </div>
         </section>
+
+        <!-- Smoke Shop FAQ Section -->
+        <section class="smokeshop-faq-sec">
+            <div class="container">
+                <div class="faq-header-blue dark-theme">
+                    <h2>COMPLIANCE & SYSTEM FAQ</h2>
+                    <p>Everything you need to know about age verification, tobacco regulations, and multi-store management.</p>
+                </div>
+                <div class="faq-smoke-split">
+                    <div class="faq-smoke-questions">
+                        <div class="smoke-q-item active" data-index="0">
+                            <span class="q-num">01</span>
+                            <span class="q-text">Does the ID scanner work for out-of-state driver's licenses?</span>
+                        </div>
+                        <div class="smoke-q-item" data-index="1">
+                            <span class="q-num">02</span>
+                            <span class="q-text">How does the system handle carton and pack conversions?</span>
+                        </div>
+                        <div class="smoke-q-item" data-index="2">
+                            <span class="q-num">03</span>
+                            <span class="q-text">Is MSA reporting fully automated?</span>
+                        </div>
+                        <div class="smoke-q-item" data-index="3">
+                            <span class="q-num">04</span>
+                            <span class="q-text">Can we run custom loyalty tiers for frequent customers?</span>
+                        </div>
+                    </div>
+                    <div class="faq-smoke-answers">
+                        <div class="smoke-a-box active" id="smoke-ans-0">
+                            <h3>ID Scan Compliance</h3>
+                            <p>Yes, our integrated ID scanners automatically read and verify barcodes from all 50 US states, Canadian provinces, and military IDs, instantly flagging expired or underage IDs.</p>
+                        </div>
+                        <div class="smoke-a-box" id="smoke-ans-1">
+                            <h3>Carton & Pack Breakdown</h3>
+                            <p>VizionPOS features automated inventory break-downs. Scanning a carton automatically decrements carton inventory or splits it into individual packs without manual entry.</p>
+                        </div>
+                        <div class="smoke-a-box" id="smoke-ans-2">
+                            <h3>MSA Compliance Reports</h3>
+                            <p>Yes, VizionPOS compiles and exports MSA-compliant reporting files with a single click, ensuring your tobacco manufacture rebate eligibility and compliance are met.</p>
+                        </div>
+                        <div class="smoke-a-box" id="smoke-ans-3">
+                            <h3>VIP Loyalty Programs</h3>
+                            <p>Yes, you can configure point-multiplier events, VIP levels, and customized reward tiers specifically tailored for accessories, vaporizers, and glassware purchases.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 
 
@@ -1058,36 +1226,110 @@
                 <div class="scrolling-left">
                     <div class="feature-card">
                         <div class="card-visual floorplan">
-                            <div class="table round occupied">T1</div>
-                            <div class="table square free">T2</div>
-                            <div class="table rect occupied">T3</div>
-                            <div class="table round warning">T4</div>
+                            <div class="floorplan-grid">
+                                <div class="floorplan-table occupied">
+                                    <span class="table-id">T1</span>
+                                    <div class="table-status">
+                                        <i class="fa-solid fa-users"></i> 4/4
+                                    </div>
+                                    <div class="table-timer">45m</div>
+                                </div>
+                                <div class="floorplan-table available">
+                                    <span class="table-id">T2</span>
+                                    <div class="table-status">
+                                        <i class="fa-solid fa-circle-check"></i> FREE
+                                    </div>
+                                </div>
+                                <div class="floorplan-table service-requested">
+                                    <span class="table-id">T3</span>
+                                    <div class="table-status">
+                                        <i class="fa-solid fa-bell"></i> SERVICE
+                                    </div>
+                                    <div class="pulse-indicator"></div>
+                                </div>
+                                <div class="floorplan-table reserved">
+                                    <span class="table-id">T4</span>
+                                    <div class="table-status">
+                                        <i class="fa-solid fa-clock"></i> 7:30 PM
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <h4>Visual Table Management</h4>
+                        <p>Optimize seating arrangements and monitor table statuses in real-time with an interactive floor plan simulator.</p>
+                        <div class="hover-features">
+                            <span class="hover-tag"><i class="fa-solid fa-layer-group"></i> Custom Zones</span>
+                            <span class="hover-tag"><i class="fa-solid fa-shuffle"></i> Auto-Merge</span>
+                            <span class="hover-tag"><i class="fa-solid fa-user-tag"></i> Server Assignment</span>
+                        </div>
                     </div>
                     <div class="feature-card dark">
                         <div class="card-visual kds-ticket">
-                            <div class="ticket-header">TABLE 3 <span>04:12</span></div>
-                            <div class="ticket-item">1x Wagyu Burger <br><small class="mod">- No
-                                    Onions</small><br><small class="mod">- Med Rare</small></div>
-                            <div class="ticket-item">2x Truffle Fries</div>
+                            <div class="kds-header">
+                                <span class="kds-table">TABLE 3</span>
+                                <span class="kds-timer timer-warning"><i class="fa-solid fa-circle-exclamation"></i> 04:12</span>
+                            </div>
+                            <div class="kds-items">
+                                <div class="kds-item done">
+                                    <i class="fa-regular fa-square-check kds-check"></i>
+                                    <div class="kds-item-details">
+                                        <span class="item-name">1x Wagyu Burger</span>
+                                        <span class="item-mods">- No Onions, Med Rare</span>
+                                    </div>
+                                </div>
+                                <div class="kds-item cooking">
+                                    <i class="fa-solid fa-fire kds-fire-icon"></i>
+                                    <div class="kds-item-details">
+                                        <span class="item-name">2x Truffle Fries</span>
+                                        <span class="item-status">In Fryer</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kds-footer">
+                                <span class="kds-priority">VIP ORDER</span>
+                                <span class="kds-action">BUMP</span>
+                            </div>
                         </div>
                         <h4>Intelligent Kitchen Display (KDS)</h4>
+                        <p>Route orders instantly to the kitchen KDS screen, tracking cooking timers and order item updates dynamically.</p>
+                        <div class="hover-features">
+                            <span class="hover-tag"><i class="fa-solid fa-list-check"></i> Multi-Station Routing</span>
+                            <span class="hover-tag"><i class="fa-solid fa-print"></i> Auto-Print Ticket</span>
+                            <span class="hover-tag"><i class="fa-solid fa-rotate-left"></i> Order Recalls</span>
+                        </div>
                     </div>
                     <div class="feature-card accent">
                         <div class="card-visual split-bill">
-                            <div class="bill-half">
-                                <strong>Guest 1</strong>
-                                <span>$45.20</span>
-                                <div class="paid-stamp">PAID</div>
+                            <div class="split-progress-container">
+                                <div class="split-progress-bar"></div>
+                                <span class="split-progress-text">Split Progress: 58% Paid</span>
                             </div>
-                            <div class="bill-half">
-                                <strong>Guest 2</strong>
-                                <span>$32.50</span>
-                                <button class="pay-btn">PAY NOW</button>
+                            <div class="split-cards">
+                                <div class="split-card paid">
+                                    <div class="split-card-header">
+                                        <span class="guest-name">Guest 1</span>
+                                        <span class="guest-status status-paid">PAID</span>
+                                    </div>
+                                    <span class="guest-amount">$45.20</span>
+                                    <div class="guest-items">Burger, Soda</div>
+                                </div>
+                                <div class="split-card pending">
+                                    <div class="split-card-header">
+                                        <span class="guest-name">Guest 2</span>
+                                        <span class="guest-status status-pending">UNPAID</span>
+                                    </div>
+                                    <span class="guest-amount">$32.50</span>
+                                    <button class="split-pay-btn">PAY SHARE</button>
+                                </div>
                             </div>
                         </div>
                         <h4>Effortless Split Tenders</h4>
+                        <p>Let customers split tickets by item or guest shares seamlessly, boosting transaction speeds and guest experiences.</p>
+                        <div class="hover-features">
+                            <span class="hover-tag"><i class="fa-solid fa-percent"></i> Custom Splits</span>
+                            <span class="hover-tag"><i class="fa-solid fa-qrcode"></i> Scan-to-Pay QR</span>
+                            <span class="hover-tag"><i class="fa-solid fa-wallet"></i> Split-by-Seat</span>
+                        </div>
                     </div>
                 </div>
                 <div class="sticky-right">
@@ -1324,6 +1566,62 @@
                 </div>
             </div>
         </section>
+
+        <!-- Restaurant FAQ Section -->
+        <section class="restaurant-faq-sec">
+            <div class="container">
+                <div class="faq-header-blue">
+                    <h2>HOSPITALITY & DINING FAQ</h2>
+                    <p>Common questions about KDS integrations, custom floorplans, and mobile bill splitting.</p>
+                </div>
+                <div class="faq-restaurant-grid">
+                    <div class="restaurant-faq-card">
+                        <div class="card-inner">
+                            <div class="faq-card-title">
+                                <i class="fa-solid fa-circle-question"></i>
+                                <h3>Does the KDS sync with online delivery orders?</h3>
+                            </div>
+                            <div class="faq-card-answer">
+                                <p>Yes, all orders from tables (QR codes), servers (handhelds), and third-party delivery apps (UberEats, DoorDash, etc.) route directly to the same unified KDS in real-time.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="restaurant-faq-card">
+                        <div class="card-inner">
+                            <div class="faq-card-title">
+                                <i class="fa-solid fa-circle-question"></i>
+                                <h3>How does the floorplan editor handle custom events?</h3>
+                            </div>
+                            <div class="faq-card-answer">
+                                <p>The floorplan editor allows managers to modify, merge, or rearrange tables in real-time. You can save multiple layouts for regular service, weekend rushes, or private parties.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="restaurant-faq-card">
+                        <div class="card-inner">
+                            <div class="faq-card-title">
+                                <i class="fa-solid fa-circle-question"></i>
+                                <h3>Can guests split bills themselves via the QR code?</h3>
+                            </div>
+                            <div class="faq-card-answer">
+                                <p>Yes, when guests scan their table's QR code to pay, they can split the bill equally, pay for specific items, or cover individual seat totals directly from their mobile device.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="restaurant-faq-card">
+                        <div class="card-inner">
+                            <div class="faq-card-title">
+                                <i class="fa-solid fa-circle-question"></i>
+                                <h3>Does VizionPOS support offline kitchen printing?</h3>
+                            </div>
+                            <div class="faq-card-answer">
+                                <p>Yes. The system uses local network routing to print tickets or push orders to KDS displays, meaning kitchen communications remain 100% functional even if external internet drops.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 
 
@@ -1376,20 +1674,13 @@
 
             <!-- Bottom Footer Grid -->
             <div class="footer-grid-bottom">
-                <div class="footer-col">
-                    <h5>Hardware devices</h5>
+               <div class="footer-col">
+                    <h5>Integrations</h5>
                     <ul>
-                        <li><a href="#">Go</a></li>
-                        <li><a href="#">Compact</a></li>
-                        <li><a href="#">Flex Pocket</a></li>
-                        <li><a href="#">Flex</a></li>
-                        <li><a href="#">Mini</a></li>
-                        <li><a href="#">Station Solo</a></li>
-                        <li><a href="#">Station Duo</a></li>
-                        <li><a href="#">Kiosk</a></li>
-                        <li><a href="#">Kitchen Display System</a></li>
-                        <li><a href="#">Accessories</a></li>
-                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Developers</a></li>
+                        <li><a href="#">App market</a></li>
+                        <li><a href="#">Vizion Connect</a></li>
+                        <li><a href="#">Integration services</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -1398,8 +1689,6 @@
                         <li><a href="#">Help center</a></li>
                         <li><a href="#">FAQ</a></li>
                         <li><a href="#">Contact us</a></li>
-                        <li><a href="#">Vizion Care</a></li>
-                        <li><a href="#">Contact sales</a></li>
                         <li><a href="#">Small Business Resources</a></li>
                     </ul>
                 </div>
@@ -1409,27 +1698,23 @@
                         <li><a href="#">Blog</a></li>
                         <li><a href="#">Case studies</a></li>
                         <li><a href="#">Careers</a></li>
-                        <li><a href="#">Intellectual property</a></li>
                         <li><a href="#">Referrals</a></li>
                     </ul>
                 </div>
-                <div class="footer-col">
-                    <h5>Integrations</h5>
+                 <div class="footer-col">
                     <ul>
-                        <li><a href="#">Developers</a></li>
-                        <li><a href="#">App market</a></li>
-                        <li><a href="#">Vizion Connect</a></li>
-                        <li><a href="#">Integration services</a></li>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                        <li><a href="#">Do Not Sell My Information</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-bottom-bar">
-                <div class="footer-control">
-                    <button id="pauseVideos" class="control-btn">
-                        <i class="fa-solid fa-circle-pause"></i>
-                        <span>Pause Animations</span>
-                    </button>
+                 <div class="disclaimer-left">
+                    <p>&copy; 2026 VizionPOS Network, LLC</p>
+                    
                 </div>
                 <div class="footer-country">
                     <i class="fa-solid fa-globe"></i>
@@ -1445,28 +1730,7 @@
                 </div>
             </div>
 
-            <div class="footer-legal-disclaimer">
-                <div class="disclaimer-left">
-                    <p>&copy; 2026 VizionPOS Network, LLC</p>
-                    <p class="small-text">
-                        *VizionPOS Hardware Promotion available for new VizionPOS Business Solutions merchants who have
-                        not previously had a VizionPOS account... (Rest of disclaimer text as per reference)
-                    </p>
-                    <p class="small-text">
-                        The VizionPOS name and logo are registered trademarks owned by VizionPOS Network, LLC. All other
-                        trademarks, service marks, and trade names referenced in this material are the property of their
-                        respective owners.
-                    </p>
-                </div>
-                <div class="disclaimer-right">
-                    <ul>
-                        <li><a href="#">Terms</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Accessibility</a></li>
-                        <li><a href="#">Do Not Sell My Information</a></li>
-                    </ul>
-                </div>
-            </div>
+           
         </div>
     </footer>
 
@@ -1508,29 +1772,31 @@
         const pauseBtn = document.getElementById('pauseVideos');
         let videosPaused = false;
 
-        pauseBtn.addEventListener('click', () => {
-            const allVideos = document.querySelectorAll('video');
-            videosPaused = !videosPaused;
+        if (pauseBtn) {
+            pauseBtn.addEventListener('click', () => {
+                const allVideos = document.querySelectorAll('video');
+                videosPaused = !videosPaused;
 
-            allVideos.forEach(v => {
+                allVideos.forEach(v => {
+                    if (videosPaused) {
+                        v.pause();
+                    } else {
+                        v.play();
+                    }
+                });
+
+                // Update button UI
+                const icon = pauseBtn.querySelector('i');
+                const span = pauseBtn.querySelector('span');
                 if (videosPaused) {
-                    v.pause();
+                    icon.classList.replace('fa-circle-pause', 'fa-circle-play');
+                    span.textContent = 'Resume Animations';
                 } else {
-                    v.play();
+                    icon.classList.replace('fa-circle-play', 'fa-circle-pause');
+                    span.textContent = 'Pause Animations';
                 }
             });
-
-            // Update button UI
-            const icon = pauseBtn.querySelector('i');
-            const span = pauseBtn.querySelector('span');
-            if (videosPaused) {
-                icon.classList.replace('fa-circle-pause', 'fa-circle-play');
-                span.textContent = 'Resume Animations';
-            } else {
-                icon.classList.replace('fa-circle-play', 'fa-circle-pause');
-                span.textContent = 'Pause Animations';
-            }
-        });
+        }
 
         // Product Showcase Logic (only runs if interactive thumbs exist)
         const thumbs = document.querySelectorAll('.thumb');
@@ -1650,7 +1916,7 @@
         let restaurantActiveIndex = 0;
         let restaurantInterval;
 
-        if (restaurantSlides.length > 0) {
+        if (restaurantSlides.length > 0 && dotsContainer && restaurantNext && restaurantPrev) {
             // Generate dots
             restaurantSlides.forEach((slide, idx) => {
                 const dot = document.createElement('div');
@@ -1667,10 +1933,10 @@
 
             function goToRestaurantSlide(idx) {
                 restaurantSlides[restaurantActiveIndex].classList.remove('active');
-                dots[restaurantActiveIndex].classList.remove('active');
+                if (dots[restaurantActiveIndex]) dots[restaurantActiveIndex].classList.remove('active');
                 restaurantActiveIndex = (idx + restaurantSlides.length) % restaurantSlides.length;
                 restaurantSlides[restaurantActiveIndex].classList.add('active');
-                dots[restaurantActiveIndex].classList.add('active');
+                if (dots[restaurantActiveIndex]) dots[restaurantActiveIndex].classList.add('active');
             }
 
             function nextRestaurantSlide() {
@@ -1732,6 +1998,48 @@
                 }
             });
         }
+
+        // Supermarket FAQ Accordion Toggle Logic
+        const accordionTriggers = document.querySelectorAll('.faq-accordion-trigger');
+        accordionTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.parentElement;
+                const content = item.querySelector('.faq-accordion-content');
+                const isActive = item.classList.contains('active');
+                
+                // Close other items in the accordion
+                document.querySelectorAll('.faq-accordion-item').forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('.faq-accordion-content').style.maxHeight = null;
+                });
+                
+                if (!isActive) {
+                    item.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + "px";
+                }
+            });
+        });
+
+        // Smoke Shop FAQ Interactive Tab Logic
+        const smokeQItems = document.querySelectorAll('.smoke-q-item');
+        const smokeABoxes = document.querySelectorAll('.smoke-a-box');
+        
+        smokeQItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const index = item.getAttribute('data-index');
+                
+                // Deactivate all questions and answers
+                smokeQItems.forEach(q => q.classList.remove('active'));
+                smokeABoxes.forEach(a => a.classList.remove('active'));
+                
+                // Activate clicked question and its corresponding answer box
+                item.classList.add('active');
+                const targetAns = document.getElementById(`smoke-ans-${index}`);
+                if (targetAns) {
+                    targetAns.classList.add('active');
+                }
+            });
+        });
     </script>
 </body>
 
