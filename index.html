@@ -2040,6 +2040,63 @@
                 }
             });
         });
+
+        // Kitchen Showcase Auto-Scroll Loop on Mobile only
+        const kitchenSlider = document.querySelector('.kitchen-video-showcase .feature-side');
+        if (kitchenSlider) {
+            let scrollSpeed = 1; // Pixels to scroll each step
+            let scrollInterval = null;
+            let isUserInteracting = false;
+            let resumeTimeout = null;
+
+            function startAutoScroll() {
+                if (window.innerWidth > 992) return; // Mobile/Tablet only
+                if (scrollInterval) clearInterval(scrollInterval);
+                scrollInterval = setInterval(() => {
+                    if (isUserInteracting) return;
+                    
+                    kitchenSlider.scrollLeft += scrollSpeed;
+                    
+                    // Loop check: If reached the end, reset scrollLeft to 0
+                    if (kitchenSlider.scrollLeft >= (kitchenSlider.scrollWidth - kitchenSlider.clientWidth - 1)) {
+                        kitchenSlider.scrollLeft = 0;
+                    }
+                }, 30); // 30ms step
+            }
+
+            function stopAutoScroll() {
+                if (scrollInterval) {
+                    clearInterval(scrollInterval);
+                    scrollInterval = null;
+                }
+            }
+
+            function handleUserInteraction() {
+                isUserInteracting = true;
+                if (resumeTimeout) clearTimeout(resumeTimeout);
+                resumeTimeout = setTimeout(() => {
+                    isUserInteracting = false;
+                }, 3000); // Resume auto-scrolling after 3 seconds of inactivity
+            }
+
+            // Swipe/Touch events (pause auto scroll on interaction)
+            kitchenSlider.addEventListener('touchstart', handleUserInteraction, { passive: true });
+            kitchenSlider.addEventListener('touchmove', handleUserInteraction, { passive: true });
+
+            // Start auto scroll on page load/resize
+            window.addEventListener('resize', () => {
+                if (window.innerWidth <= 992) {
+                    startAutoScroll();
+                } else {
+                    stopAutoScroll();
+                    kitchenSlider.scrollLeft = 0;
+                }
+            });
+
+            if (window.innerWidth <= 992) {
+                startAutoScroll();
+            }
+        }
     </script>
 </body>
 
