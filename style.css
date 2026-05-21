@@ -693,6 +693,15 @@ nav.menu-open .hamburger .bar:nth-child(3),
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
 }
 
+/* Purchase / order card breathing room: keep this narrow to only explicit purchase/order classes */
+.purchase-order-card,
+.order-card,
+.po-card {
+    margin: 1.5rem 0;
+    padding: 1.5rem 2rem;
+    box-sizing: border-box;
+}
+
 /* Stats Section */
 .hero {
     position: relative;
@@ -755,11 +764,15 @@ nav.menu-open .hamburger .bar:nth-child(3),
 
 .hero-main-title h1 {
     font-family: 'Geist', sans-serif;
-    font-size: 6.5rem;
+    font-size: 5.5rem;
     line-height: 1;
     color: white;
     margin: 0;
     font-weight: 800;
+}
+
+.hero-main-title h1 .hero-highlight {
+    color: var(--secondary);
 }
 
 /* Bottom Bar */
