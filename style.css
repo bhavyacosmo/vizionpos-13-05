@@ -5603,22 +5603,36 @@ font-size: 0.8rem;
         }
     }
 
-    /* Receipt Print transition */
+    /* Receipt Print transition replaced with slide-from-left */
     .restaurant-features .feature-card.accent {
         position: sticky !important;
         overflow: hidden !important;
     }
 
-    .restaurant-features .feature-card.accent.reveal-element {
-        transform: translateY(-80px) scaleY(0) !important;
-        transform-origin: top !important;
+    /* Slide from Left and Right transitions for Restaurant Section */
+    .reveal-element.slide-from-left {
+        transform: translateX(-100px) !important;
         opacity: 0 !important;
-        transition: opacity 1.2s ease !important, transform 1.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1) !important, 
+                    transform 1s cubic-bezier(0.25, 1, 0.5, 1) !important;
         will-change: transform, opacity;
     }
 
-    .restaurant-features .feature-card.accent.reveal-visible {
-        transform: translateY(0) scaleY(1) !important;
+    .reveal-element.slide-from-left.reveal-visible {
+        transform: translateX(0) !important;
+        opacity: 1 !important;
+    }
+
+    .reveal-element.slide-from-right {
+        transform: translateX(100px) !important;
+        opacity: 0 !important;
+        transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1) !important, 
+                    transform 1s cubic-bezier(0.25, 1, 0.5, 1) !important;
+        will-change: transform, opacity;
+    }
+
+    .reveal-element.slide-from-right.reveal-visible {
+        transform: translateX(0) !important;
         opacity: 1 !important;
     }
 }
