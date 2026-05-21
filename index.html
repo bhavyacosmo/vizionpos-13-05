@@ -23,6 +23,14 @@
     <div class="restaurant-scroll-progress-line-wrapper">
         <div class="restaurant-scroll-progress-line"></div>
     </div>
+    <!-- Scroll progress line for Supermarket section only (Mobile only) -->
+    <div class="supermarket-scroll-progress-line-wrapper">
+        <div class="supermarket-scroll-progress-line"></div>
+    </div>
+    <!-- Scroll progress line for Smoke Shop section only (Mobile only) -->
+    <div class="smokeshop-scroll-progress-line-wrapper">
+        <div class="smokeshop-scroll-progress-line"></div>
+    </div>
     <nav>
         <div class="nav-wrapper">
             <div class="nav-left">
@@ -2234,15 +2242,105 @@
             }
         }
 
+        // --- Supermarket Section Scroll Progress Indicator (Mobile Only) ---
+        function updateSupermarketScrollProgress() {
+            const tab = document.getElementById('content-supermarket');
+            const section = document.querySelector('.supermarket-features');
+            const wrapper = document.querySelector('.supermarket-scroll-progress-line-wrapper');
+            const progressLine = document.querySelector('.supermarket-scroll-progress-line');
+            
+            if (!tab || !section || !wrapper || !progressLine) return;
+            
+            const isMobile = window.innerWidth <= 768;
+            const isActive = tab.classList.contains('active');
+            
+            if (!isActive || !isMobile) {
+                wrapper.classList.remove('visible');
+                return;
+            }
+            
+            const rect = section.getBoundingClientRect();
+            const scrollTop = window.pageYOffset || window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+            
+            const sectionTop = rect.top + scrollTop;
+            const sectionHeight = rect.height;
+            const viewportHeight = window.innerHeight;
+            
+            const startScroll = sectionTop - viewportHeight * 0.5;
+            const endScroll = sectionTop + sectionHeight - viewportHeight * 0.5;
+            const scrollRange = endScroll - startScroll;
+            
+            if (scrollRange > 0) {
+                let progress = (scrollTop - startScroll) / scrollRange;
+                progress = Math.min(1, Math.max(0, progress));
+                progressLine.style.height = (progress * 100) + '%';
+                
+                if (scrollTop >= sectionTop - viewportHeight * 0.55 && scrollTop <= sectionTop + sectionHeight - viewportHeight * 0.45) {
+                    wrapper.classList.add('visible');
+                } else {
+                    wrapper.classList.remove('visible');
+                }
+            } else {
+                wrapper.classList.remove('visible');
+            }
+        }
+
+        // --- Smoke Shop Section Scroll Progress Indicator (Mobile Only) ---
+        function updateSmokeShopScrollProgress() {
+            const tab = document.getElementById('content-smoke-shop');
+            const section = document.querySelector('.smokeshop-features');
+            const wrapper = document.querySelector('.smokeshop-scroll-progress-line-wrapper');
+            const progressLine = document.querySelector('.smokeshop-scroll-progress-line');
+            
+            if (!tab || !section || !wrapper || !progressLine) return;
+            
+            const isMobile = window.innerWidth <= 768;
+            const isActive = tab.classList.contains('active');
+            
+            if (!isActive || !isMobile) {
+                wrapper.classList.remove('visible');
+                return;
+            }
+            
+            const rect = section.getBoundingClientRect();
+            const scrollTop = window.pageYOffset || window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+            
+            const sectionTop = rect.top + scrollTop;
+            const sectionHeight = rect.height;
+            const viewportHeight = window.innerHeight;
+            
+            const startScroll = sectionTop - viewportHeight * 0.5;
+            const endScroll = sectionTop + sectionHeight - viewportHeight * 0.5;
+            const scrollRange = endScroll - startScroll;
+            
+            if (scrollRange > 0) {
+                let progress = (scrollTop - startScroll) / scrollRange;
+                progress = Math.min(1, Math.max(0, progress));
+                progressLine.style.height = (progress * 100) + '%';
+                
+                if (scrollTop >= sectionTop - viewportHeight * 0.55 && scrollTop <= sectionTop + sectionHeight - viewportHeight * 0.45) {
+                    wrapper.classList.add('visible');
+                } else {
+                    wrapper.classList.remove('visible');
+                }
+            } else {
+                wrapper.classList.remove('visible');
+            }
+        }
+
         // Initialize listeners
         window.addEventListener('scroll', () => {
             updateRestaurantScrollProgress();
             updateRetailScrollProgress();
+            updateSupermarketScrollProgress();
+            updateSmokeShopScrollProgress();
         }, { passive: true });
         
         window.addEventListener('resize', () => {
             updateRestaurantScrollProgress();
             updateRetailScrollProgress();
+            updateSupermarketScrollProgress();
+            updateSmokeShopScrollProgress();
         }, { passive: true });
         
         // Listen to tab selections to refresh progress
@@ -2251,6 +2349,8 @@
                 setTimeout(() => {
                     updateRestaurantScrollProgress();
                     updateRetailScrollProgress();
+                    updateSupermarketScrollProgress();
+                    updateSmokeShopScrollProgress();
                 }, 100);
             });
         });
@@ -2272,9 +2372,27 @@
             tabMutationObserver.observe(retailTabEl, { attributes: true, attributeFilter: ['class'] });
         }
 
+        const supermarketTabEl = document.getElementById('content-supermarket');
+        if (supermarketTabEl) {
+            const tabMutationObserver = new MutationObserver(() => {
+                updateSupermarketScrollProgress();
+            });
+            tabMutationObserver.observe(supermarketTabEl, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        const smokeshopTabEl = document.getElementById('content-smoke-shop');
+        if (smokeshopTabEl) {
+            const tabMutationObserver = new MutationObserver(() => {
+                updateSmokeShopScrollProgress();
+            });
+            tabMutationObserver.observe(smokeshopTabEl, { attributes: true, attributeFilter: ['class'] });
+        }
+
         // Run initial check on page load
         updateRestaurantScrollProgress();
         updateRetailScrollProgress();
+        updateSupermarketScrollProgress();
+        updateSmokeShopScrollProgress();
     </script>
 </body>
 

@@ -4952,6 +4952,38 @@ font-size: 0.8rem;
         width: 100% !important;
         max-width: 100% !important;
         box-sizing: border-box !important;
+        padding: 1.5rem !important;
+        border-radius: 20px !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .card-visual {
+        height: 160px !important;
+        margin-bottom: 1.5rem !important;
+        border-radius: 12px !important;
+    }
+
+    .feature-card h4 {
+        font-size: 1.25rem !important;
+        margin-top: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .feature-card p {
+        font-size: 0.85rem !important;
+        margin-top: 0.5rem !important;
+        line-height: 1.4 !important;
+    }
+
+    .hover-features {
+        gap: 0.35rem !important;
+        margin-top: 0.5rem !important;
+    }
+
+    .hover-features .hover-tag {
+        padding: 0.25rem 0.6rem !important;
+        font-size: 0.7rem !important;
+        border-radius: 6px !important;
     }
 
     /* Force interactive FAQs to collapse on tablets */
@@ -5130,87 +5162,282 @@ font-size: 0.8rem;
         right: 1.8rem !important;
     }
     
-    /* Digital LCD Weight Scale Widget (Supermarket) */
-    .scale-screen {
-        padding: 0.75rem !important;
-    }
+    /* --- Interactive UI Widgets Scale Overrides (Mobile Only) --- */
     
-    .scale-weight {
-        font-size: 2rem !important;
+    /* Retail: Chart Visual */
+    .card-visual.chart .bar-group {
+        gap: 0.25rem !important;
     }
-    
-    .scale-label {
-        font-size: 0.75rem !important;
+    .card-visual.chart .bar {
+        width: 35px !important;
     }
-    
-    .scale-price {
+    .card-visual.chart i {
+        font-size: 0.85rem !important;
+    }
+
+    /* Retail: Inventory Progress Circle */
+    .card-visual.inventory .progress-circle {
+        width: 110px !important;
+        height: 110px !important;
+    }
+    .card-visual.inventory .circle-inner {
+        width: 90px !important;
+        height: 90px !important;
+    }
+    .card-visual.inventory .percent {
         font-size: 1.4rem !important;
     }
-    
-    /* Loyalty Card Widget (Smoke Shop) */
-    .loyalty-card-ui {
-        height: 220px !important;
-        padding: 1.25rem !important;
+    .card-visual.inventory .label {
+        font-size: 0.55rem !important;
     }
-    
-    .loyalty-points {
-        font-size: 2.2rem !important;
+    .card-visual.inventory .vendor-label {
+        font-size: 0.7rem !important;
     }
-    
-    .smoke-vapor-container {
-        bottom: 85px !important;
-        right: 15px !important;
+
+    /* Retail: Sync In-store & Online Inventory */
+    .card-visual.sync {
+        padding: 0.5rem !important;
+        gap: 0.4rem !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
     }
-    
-    /* Compliance Widget (Smoke Shop) */
-    .compliance-ui {
-        height: auto !important;
-        min-height: 220px !important;
-        padding: 1rem !important;
-        gap: 0.5rem !important;
-    }
-    
-    .comp-row {
-        padding: 0.5rem 0.65rem !important;
+    .card-visual.sync .order-item {
+        width: 90% !important;
+        padding: 0.35rem 0.6rem !important;
         font-size: 0.75rem !important;
     }
-    
-    /* Floorplan (Restaurant) */
-    .floorplan {
-        height: auto !important;
-        min-height: 220px !important;
+    .card-visual.sync .status {
+        font-size: 0.55rem !important;
+        padding: 0.1rem 0.3rem !important;
+    }
+
+    /* Retail: Loyalty Card */
+    .card-visual.loyalty .member-card {
+        padding: 0.75rem !important;
+        width: 90% !important;
+        border-radius: 12px !important;
+    }
+    .card-visual.loyalty .avatar {
+        width: 25px !important;
+        height: 25px !important;
+        font-size: 0.75rem !important;
+    }
+    .card-visual.loyalty .info strong {
+        font-size: 0.75rem !important;
+    }
+    .card-visual.loyalty .info span {
+        font-size: 0.6rem !important;
+    }
+    .card-visual.loyalty .pts-label {
+        font-size: 0.6rem !important;
+    }
+    .card-visual.loyalty .points {
+        font-size: 1.25rem !important;
+    }
+
+    /* Supermarket: Digital LCD Weight Scale Widget */
+    .scale-widget {
+        height: 160px !important;
         padding: 0.75rem !important;
     }
-    
-    .floorplan-grid {
-        gap: 0.5rem !important;
+    .scale-screen {
+        padding: 0.4rem 0.75rem !important;
     }
-    
-    .floorplan-table {
-        padding: 0.4rem !important;
+    .scale-weight, .scale-total {
+        font-size: 1.25rem !important;
+    }
+    .scale-unit, .scale-rate {
+        font-size: 0.65rem !important;
+    }
+    .scale-platter {
+        height: 35px !important;
+        margin: 0.1rem 0 !important;
+    }
+    .scale-item-icon {
+        font-size: 1.6rem !important;
+    }
+    .scale-label {
+        padding: 0.25rem 0.75rem !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* Supermarket: Aisle-Level Inventory Tracking */
+    .aisle-inventory {
+        height: 160px !important;
+        padding: 0.75rem 1rem !important;
+        gap: 0.6rem !important;
+    }
+    .aisle-row {
+        gap: 0.2rem !important;
+    }
+    .aisle-name {
         font-size: 0.75rem !important;
     }
-    
-    /* KDS Ticket (Restaurant) */
+    .aisle-pct {
+        font-size: 0.68rem !important;
+        padding: 0.1rem 0.35rem !important;
+    }
+    .stock-bar {
+        height: 6px !important;
+    }
+
+    /* Supermarket: Barcode Scan Checkout */
+    .barcode-scan {
+        height: 160px !important;
+    }
+    .barcode-lines {
+        width: 80px !important;
+        height: 45px !important;
+    }
+    .scan-result {
+        bottom: 10px !important;
+        padding: 0.3rem 0.75rem !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* Smoke Shop: Age Gate Verification Widget */
+    .age-gate {
+        height: 160px !important;
+        gap: 0.75rem !important;
+    }
+    .id-card {
+        font-size: 2.2rem !important;
+    }
+    .verification-success {
+        padding: 0.3rem 0.75rem !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* Smoke Shop: Loyalty Card Widget */
+    .loyalty-card-ui {
+        height: 160px !important;
+        padding: 0.75rem 1rem !important;
+    }
+    .loyalty-points {
+        font-size: 1.8rem !important;
+    }
+    .loyalty-points span {
+        font-size: 0.75rem !important;
+    }
+    .loyalty-bar {
+        height: 6px !important;
+        margin-bottom: 0.2rem !important;
+    }
+    .loyalty-reward {
+        font-size: 0.65rem !important;
+    }
+    .smoke-vapor-container {
+        bottom: 50px !important;
+        right: 10px !important;
+    }
+
+    /* Smoke Shop: Compliance Widget */
+    .compliance-ui {
+        height: 160px !important;
+        min-height: 160px !important;
+        padding: 0.75rem !important;
+        gap: 0.4rem !important;
+    }
+    .comp-row {
+        padding: 0.35rem 0.5rem !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* Restaurant: Floorplan */
+    .floorplan {
+        height: 160px !important;
+        min-height: 160px !important;
+        padding: 0.5rem !important;
+    }
+    .floorplan-grid {
+        gap: 0.4rem !important;
+    }
+    .floorplan-table {
+        padding: 0.3rem !important;
+    }
+    .floorplan-table .table-id {
+        font-size: 0.75rem !important;
+    }
+    .floorplan-table .table-status {
+        font-size: 0.65rem !important;
+    }
+    .floorplan-table .table-timer {
+        font-size: 0.6rem !important;
+    }
+
+    /* Restaurant: KDS Ticket */
     .kds-ticket {
-        height: auto !important;
-        min-height: 220px !important;
-        padding: 1rem !important;
-    }
-    
-    /* Split Bill (Restaurant) */
-    .split-bill {
-        height: auto !important;
-        min-height: 220px !important;
-        padding: 1rem !important;
-    }
-    
-    .split-cards {
-        gap: 0.5rem !important;
-    }
-    
-    .split-card {
+        height: 160px !important;
+        min-height: 160px !important;
         padding: 0.5rem 0.75rem !important;
+    }
+    .kds-header {
+        padding-bottom: 0.25rem !important;
+    }
+    .kds-table {
+        font-size: 0.8rem !important;
+    }
+    .kds-timer {
+        font-size: 0.65rem !important;
+        padding: 0.1rem 0.3rem !important;
+    }
+    .kds-items {
+        gap: 0.3rem !important;
+        margin: 0.25rem 0 !important;
+    }
+    .kds-item-details .item-name {
+        font-size: 0.75rem !important;
+    }
+    .kds-item-details .item-mods,
+    .kds-item-details .item-status {
+        font-size: 0.65rem !important;
+    }
+    .kds-footer {
+        padding-top: 0.25rem !important;
+    }
+    .kds-priority {
+        font-size: 0.6rem !important;
+    }
+    .kds-action {
+        font-size: 0.65rem !important;
+    }
+
+    /* Restaurant: Split Bill */
+    .split-bill {
+        height: 160px !important;
+        min-height: 160px !important;
+        padding: 0.5rem 0.75rem !important;
+    }
+    .split-progress-container {
+        gap: 0.15rem !important;
+    }
+    .split-progress-text {
+        font-size: 0.65rem !important;
+    }
+    .split-cards {
+        gap: 0.4rem !important;
+        margin-top: 0.15rem !important;
+    }
+    .split-card {
+        padding: 0.4rem 0.5rem !important;
+        border-radius: 6px !important;
+    }
+    .guest-name {
+        font-size: 0.65rem !important;
+    }
+    .guest-status {
+        font-size: 0.55rem !important;
+    }
+    .guest-amount {
+        font-size: 0.9rem !important;
+    }
+    .guest-items {
+        display: none !important;
+    }
+    .split-pay-btn {
+        padding: 0.2rem 0.3rem !important;
+        font-size: 0.6rem !important;
     }
 
     /* Footer layout overrides for mobiles */
@@ -5386,9 +5613,11 @@ font-size: 0.8rem;
     }
 }
 
-/* Restaurant & Retail Scroll Progress Lines (Desktop Default: Hidden) */
+/* Scroll Progress Lines (Desktop Default: Hidden) */
 .restaurant-scroll-progress-line-wrapper,
-.retail-scroll-progress-line-wrapper {
+.retail-scroll-progress-line-wrapper,
+.supermarket-scroll-progress-line-wrapper,
+.smokeshop-scroll-progress-line-wrapper {
     display: none !important;
 }
 
@@ -5478,7 +5707,7 @@ font-size: 0.8rem;
 
     /* --- 2. Supermarket Animation (Scanning laser sweep overlay) --- */
     .supermarket-features .feature-card {
-        position: relative !important;
+        position: sticky !important;
         overflow: hidden !important;
     }
 
@@ -5631,14 +5860,16 @@ font-size: 0.8rem;
 
     /* --- Scroll Progress Indicators (Mobile Only) --- */
     .restaurant-scroll-progress-line-wrapper,
-    .retail-scroll-progress-line-wrapper {
+    .retail-scroll-progress-line-wrapper,
+    .supermarket-scroll-progress-line-wrapper,
+    .smokeshop-scroll-progress-line-wrapper {
         display: block !important;
         position: fixed;
         left: 10px;
         top: 15vh;
-        height: 35vh; /* Ends exactly at 50vh (middle of the screen) */
+        height: 35vh;
         width: 4px;
-        background: rgba(48, 142, 152, 0.15); /* Light primary track */
+        background: rgba(48, 142, 152, 0.15);
         border-radius: 4px;
         z-index: 1000;
         pointer-events: none;
@@ -5647,23 +5878,29 @@ font-size: 0.8rem;
     }
 
     .restaurant-scroll-progress-line-wrapper.visible,
-    .retail-scroll-progress-line-wrapper.visible {
+    .retail-scroll-progress-line-wrapper.visible,
+    .supermarket-scroll-progress-line-wrapper.visible,
+    .smokeshop-scroll-progress-line-wrapper.visible {
         opacity: 1;
     }
 
     .restaurant-scroll-progress-line,
-    .retail-scroll-progress-line {
+    .retail-scroll-progress-line,
+    .supermarket-scroll-progress-line,
+    .smokeshop-scroll-progress-line {
         width: 100%;
-        height: 0%; /* Updated dynamically by JavaScript */
+        height: 0%;
         background: linear-gradient(to bottom, var(--accent) 0%, var(--secondary) 100%);
         border-radius: 4px;
         position: relative;
         box-shadow: 0 0 8px rgba(48, 142, 152, 0.4);
-        transition: height 0.05s linear; /* extremely fast and fluid responsiveness */
+        transition: height 0.05s linear;
     }
 
     .restaurant-scroll-progress-line::after,
-    .retail-scroll-progress-line::after {
+    .retail-scroll-progress-line::after,
+    .supermarket-scroll-progress-line::after,
+    .smokeshop-scroll-progress-line::after {
         content: '';
         position: absolute;
         bottom: -6px;
@@ -5680,7 +5917,9 @@ font-size: 0.8rem;
     }
 
     .restaurant-scroll-progress-line-wrapper.visible .restaurant-scroll-progress-line::after,
-    .retail-scroll-progress-line-wrapper.visible .retail-scroll-progress-line::after {
+    .retail-scroll-progress-line-wrapper.visible .retail-scroll-progress-line::after,
+    .supermarket-scroll-progress-line-wrapper.visible .supermarket-scroll-progress-line::after,
+    .smokeshop-scroll-progress-line-wrapper.visible .smokeshop-scroll-progress-line::after {
         opacity: 1;
     }
 }
