@@ -5399,6 +5399,11 @@ font-size: 0.8rem;
     }
 }
 
+/* Restaurant Scroll Progress Line (Desktop Default: Hidden) */
+.restaurant-scroll-progress-line-wrapper {
+    display: none !important;
+}
+
 /* Mobile Thematic Industry Animations (Smoke Shop, Supermarket, Restaurant) */
 @media (max-width: 768px) {
     /* --- 1. Smoke Shop Animation (Drifting background smoke) --- */
@@ -5634,5 +5639,55 @@ font-size: 0.8rem;
     .reveal-element.slide-from-right.reveal-visible {
         transform: translateX(0) !important;
         opacity: 1 !important;
+    }
+
+    /* --- Restaurant Section Scroll Progress Indicator (Mobile Only) --- */
+    .restaurant-scroll-progress-line-wrapper {
+        display: block !important;
+        position: fixed;
+        left: 10px;
+        top: 15vh;
+        height: 35vh; /* Ends exactly at 50vh (middle of the screen) */
+        width: 4px;
+        background: rgba(48, 142, 152, 0.15); /* Light primary track */
+        border-radius: 4px;
+        z-index: 1000;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .restaurant-scroll-progress-line-wrapper.visible {
+        opacity: 1;
+    }
+
+    .restaurant-scroll-progress-line {
+        width: 100%;
+        height: 0%; /* Updated dynamically by JavaScript */
+        background: linear-gradient(to bottom, var(--accent) 0%, var(--secondary) 100%);
+        border-radius: 4px;
+        position: relative;
+        box-shadow: 0 0 8px rgba(48, 142, 152, 0.4);
+        transition: height 0.05s linear; /* extremely fast and fluid responsiveness */
+    }
+
+    .restaurant-scroll-progress-line::after {
+        content: '';
+        position: absolute;
+        bottom: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 10px var(--accent), 0 0 3px #fff;
+        border: 2px solid #fff;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .restaurant-scroll-progress-line-wrapper.visible .restaurant-scroll-progress-line::after {
+        opacity: 1;
     }
 }

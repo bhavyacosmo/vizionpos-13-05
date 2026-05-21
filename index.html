@@ -15,6 +15,10 @@
 </head>
 
 <body>
+    <!-- Scroll progress line for Restaurant section only (Mobile only) -->
+    <div class="restaurant-scroll-progress-line-wrapper">
+        <div class="restaurant-scroll-progress-line"></div>
+    </div>
     <nav>
         <div class="nav-wrapper">
             <div class="nav-left">
@@ -2135,6 +2139,78 @@
                 revealObserver.observe(el);
             });
         }
+
+        // --- Restaurant Section Scroll Progress Indicator (Mobile Only) ---
+        function updateRestaurantScrollProgress() {
+            const tab = document.getElementById('content-restaurants');
+            const section = document.querySelector('.restaurant-features');
+            const wrapper = document.querySelector('.restaurant-scroll-progress-line-wrapper');
+            const progressLine = document.querySelector('.restaurant-scroll-progress-line');
+            
+            if (!tab || !section || !wrapper || !progressLine) return;
+            
+            const isMobile = window.innerWidth <= 768;
+            const isActive = tab.classList.contains('active');
+            
+            if (!isActive || !isMobile) {
+                wrapper.classList.remove('visible');
+                return;
+            }
+            
+            const rect = section.getBoundingClientRect();
+            const scrollTop = window.pageYOffset || window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+            
+            const sectionTop = rect.top + scrollTop;
+            const sectionHeight = rect.height;
+            const viewportHeight = window.innerHeight;
+            
+            // Progress starts when the section's top crosses the middle of the viewport and ends when the section's bottom crosses the middle of the viewport
+            const startScroll = sectionTop - viewportHeight * 0.5;
+            const endScroll = sectionTop + sectionHeight - viewportHeight * 0.5;
+            const scrollRange = endScroll - startScroll;
+            
+            if (scrollRange > 0) {
+                let progress = (scrollTop - startScroll) / scrollRange;
+                progress = Math.min(1, Math.max(0, progress));
+                progressLine.style.height = (progress * 100) + '%';
+                
+                // Show indicator while the restaurant features section is crossing the middle of the screen
+                if (scrollTop >= sectionTop - viewportHeight * 0.55 && scrollTop <= sectionTop + sectionHeight - viewportHeight * 0.45) {
+                    wrapper.classList.add('visible');
+                } else {
+                    wrapper.classList.remove('visible');
+                }
+            } else {
+                wrapper.classList.remove('visible');
+            }
+        }
+
+        // Initialize listeners
+        window.addEventListener('scroll', updateRestaurantScrollProgress, { passive: true });
+        window.addEventListener('resize', updateRestaurantScrollProgress, { passive: true });
+        
+        // Listen to tab selections to refresh progress
+        document.querySelectorAll('.sub-nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                setTimeout(updateRestaurantScrollProgress, 100);
+            });
+        });
+
+        // Use MutationObserver for class changes (active tab toggles)
+        const restaurantTabEl = document.getElementById('content-restaurants');
+        if (restaurantTabEl) {
+            const tabMutationObserver = new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    if (mutation.attributeName === 'class') {
+                        updateRestaurantScrollProgress();
+                    }
+                });
+            });
+            tabMutationObserver.observe(restaurantTabEl, { attributes: true });
+        }
+
+        // Run initial check on page load
+        updateRestaurantScrollProgress();
     </script>
 </body>
 
