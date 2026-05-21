@@ -3414,7 +3414,7 @@ font-size: 0.8rem;
 .po-header {
     font-weight: bold;
     color: #666;
-    margin-bottom: 1rem;
+    margin-bottom: 0.3rem;
 }
 
 .po-row {
@@ -4971,7 +4971,8 @@ font-size: 0.8rem;
     }
 
     .card-visual {
-        height: 160px !important;
+        min-height: 160px !important;
+        height: auto !important;
         margin-bottom: 1.5rem !important;
         border-radius: 12px !important;
     }
