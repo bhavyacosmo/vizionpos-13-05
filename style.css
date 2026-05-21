@@ -3617,6 +3617,10 @@ font-size: 0.8rem;
         display: flex !important;
         flex-direction: column-reverse !important;
     }
+
+    .qr-phone {
+        margin: 0 auto !important;
+    }
 }
 
 @media (max-width: 600px) {
@@ -5392,5 +5396,229 @@ font-size: 0.8rem;
     
     .stats .stat-item p {
         font-size: 0.68rem !important;
+    }
+}
+
+/* Mobile Thematic Industry Animations (Smoke Shop, Supermarket, Restaurant) */
+@media (max-width: 768px) {
+    /* --- 1. Smoke Shop Animation (Drifting background smoke) --- */
+    .smokeshop-features {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .mobile-smoke-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .smoke-particle {
+        position: absolute;
+        bottom: -150px;
+        background: radial-gradient(circle, rgba(48, 142, 152, 0.12) 0%, rgba(255, 255, 255, 0.03) 60%, transparent 80%);
+        border-radius: 50%;
+        filter: blur(15px);
+        pointer-events: none;
+        opacity: 0;
+        will-change: transform, opacity;
+        animation: mobileSmokeDrift 8s infinite linear;
+    }
+
+    .smoke-particle.particle-1 {
+        left: 10%;
+        width: 150px;
+        height: 150px;
+        animation-delay: 0s;
+        animation-duration: 9s;
+    }
+
+    .smoke-particle.particle-2 {
+        left: 45%;
+        width: 200px;
+        height: 200px;
+        animation-delay: 2s;
+        animation-duration: 11s;
+    }
+
+    .smoke-particle.particle-3 {
+        left: 75%;
+        width: 130px;
+        height: 130px;
+        animation-delay: 4.5s;
+        animation-duration: 8s;
+    }
+
+    .smoke-particle.particle-4 {
+        left: 25%;
+        width: 170px;
+        height: 170px;
+        animation-delay: 6s;
+        animation-duration: 10s;
+    }
+
+    @keyframes mobileSmokeDrift {
+        0% {
+            transform: translateY(0) scale(1) rotate(0deg);
+            opacity: 0;
+        }
+        15% {
+            opacity: 0.7;
+        }
+        50% {
+            opacity: 0.4;
+            transform: translateY(-45vh) scale(1.3) rotate(45deg);
+        }
+        85% {
+            opacity: 0.15;
+        }
+        100% {
+            transform: translateY(-90vh) scale(1.6) rotate(90deg);
+            opacity: 0;
+        }
+    }
+
+    /* --- 2. Supermarket Animation (Scanning laser sweep overlay) --- */
+    .supermarket-features .feature-card {
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    .supermarket-features .feature-card::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, transparent 0%, #ef4444 35%, #ef4444 65%, transparent 100%);
+        box-shadow: 0 0 10px #ef4444, 0 0 18px #ef4444;
+        opacity: 0;
+        z-index: 10;
+        pointer-events: none;
+        will-change: top, opacity;
+    }
+
+    .supermarket-features .feature-card.reveal-visible::after {
+        animation: mobileScanSweep 3.2s infinite ease-in-out;
+    }
+
+    @keyframes mobileScanSweep {
+        0% {
+            top: 0%;
+            opacity: 0;
+        }
+        15% {
+            opacity: 0.9;
+        }
+        85% {
+            opacity: 0.9;
+        }
+        100% {
+            top: 100%;
+            opacity: 0;
+        }
+    }
+
+    /* --- 3. Restaurant Animations (Fire, Steam, and Receipt Print) --- */
+    .restaurant-features .kds-item.cooking {
+        position: relative !important;
+    }
+
+    /* Cooking Fire Pulse/Glow */
+    .restaurant-features .kds-fire-icon {
+        animation: mobileFireGlow 1.2s infinite alternate ease-in-out !important;
+    }
+
+    @keyframes mobileFireGlow {
+        0% {
+            color: #ef4444 !important;
+            transform: scale(1);
+            filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0.4));
+        }
+        100% {
+            color: #f97316 !important;
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.8));
+        }
+    }
+
+    /* Steam Rise Animation */
+    .mobile-steam-container {
+        position: absolute;
+        top: -12px;
+        right: 15px;
+        display: flex;
+        gap: 5px;
+        pointer-events: none;
+        z-index: 5;
+    }
+
+    .steam-line {
+        width: 3px;
+        height: 16px;
+        background: linear-gradient(to top, rgba(200, 200, 200, 0.4), transparent);
+        border-radius: 3px;
+        animation: mobileSteamRise 2.2s infinite ease-in-out;
+        opacity: 0;
+        will-change: transform, opacity;
+    }
+
+    .steam-line.line-1 {
+        animation-delay: 0.2s;
+        animation-duration: 2.1s;
+    }
+
+    .steam-line.line-2 {
+        animation-delay: 0.9s;
+        animation-duration: 2.5s;
+    }
+
+    .steam-line.line-3 {
+        animation-delay: 1.5s;
+        animation-duration: 1.8s;
+    }
+
+    @keyframes mobileSteamRise {
+        0% {
+            transform: translateY(12px) scaleX(0.7) skewX(0deg);
+            opacity: 0;
+        }
+        25% {
+            opacity: 0.6;
+            transform: translateY(3px) scaleX(1.1) skewX(4deg);
+        }
+        70% {
+            opacity: 0.3;
+            transform: translateY(-8px) scaleX(0.9) skewX(-4deg);
+        }
+        100% {
+            transform: translateY(-18px) scaleX(0.5) skewX(0deg);
+            opacity: 0;
+        }
+    }
+
+    /* Receipt Print transition */
+    .restaurant-features .feature-card.accent {
+        position: sticky !important;
+        overflow: hidden !important;
+    }
+
+    .restaurant-features .feature-card.accent.reveal-element {
+        transform: translateY(-80px) scaleY(0) !important;
+        transform-origin: top !important;
+        opacity: 0 !important;
+        transition: opacity 1.2s ease !important, transform 1.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        will-change: transform, opacity;
+    }
+
+    .restaurant-features .feature-card.accent.reveal-visible {
+        transform: translateY(0) scaleY(1) !important;
+        opacity: 1 !important;
     }
 }
