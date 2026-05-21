@@ -5302,6 +5302,68 @@ font-size: 0.8rem;
         flex: 0 0 275px !important;
         margin: 0 auto !important;
     }
+
+    /* Mobile scroll reveal animation base rules */
+    .reveal-element {
+        opacity: 0 !important;
+        transform: translateY(35px) !important;
+        transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1) !important, 
+                    transform 0.8s cubic-bezier(0.25, 1, 0.5, 1) !important;
+        will-change: opacity, transform;
+    }
+
+    .reveal-element.reveal-visible {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+
+    /* Staggered delay for adjacent text/card elements inside layout sections */
+    .reveal-element:nth-child(1) { transition-delay: 0s !important; }
+    .reveal-element:nth-child(2) { transition-delay: 0.1s !important; }
+    .reveal-element:nth-child(3) { transition-delay: 0.2s !important; }
+    .reveal-element:nth-child(4) { transition-delay: 0.3s !important; }
+    .reveal-element:nth-child(5) { transition-delay: 0.4s !important; }
+    .reveal-element:nth-child(6) { transition-delay: 0.5s !important; }
+
+    /* Sticky Stacking Cards in Feature Sections */
+    .scrolling-left {
+        display: contents !important; /* Allow direct children (feature-cards) to stack within section container */
+    }
+
+    .feature-card {
+        position: sticky !important;
+        top: 80px !important;
+        box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.08) !important;
+        margin-bottom: 2rem !important;
+        z-index: 2 !important;
+    }
+
+    .feature-card:nth-child(1) { top: 80px !important; z-index: 2 !important; }
+    .feature-card:nth-child(2) { top: 100px !important; z-index: 3 !important; }
+    .feature-card:nth-child(3) { top: 120px !important; z-index: 4 !important; }
+    .feature-card:nth-child(4) { top: 140px !important; z-index: 5 !important; }
+
+    /* Sticky Stacking Sections in all 3 Industries */
+    .supermarket-kiosk,
+    .supermarket-supply-chain,
+    .smoke-catalog,
+    .smoke-multi-store,
+    .restaurant-qr-ordering,
+    .restaurant-delivery {
+        position: sticky !important;
+        top: 70px !important;
+        z-index: 5 !important;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .supermarket-kiosk { z-index: 5 !important; background: #fff !important; }
+    .supermarket-supply-chain { z-index: 6 !important; background: #fff !important; top: 90px !important; }
+
+    .smoke-catalog { z-index: 5 !important; background: #0f1c24 !important; }
+    .smoke-multi-store { z-index: 6 !important; background: #0f1c24 !important; top: 90px !important; }
+
+    .restaurant-qr-ordering { z-index: 5 !important; background: #fffbf5 !important; }
+    .restaurant-delivery { z-index: 6 !important; background: #fffbf5 !important; top: 90px !important; }
 }
 
 @media (max-width: 480px) {

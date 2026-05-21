@@ -2097,6 +2097,31 @@
                 startAutoScroll();
             }
         }
+
+        // Mobile scroll reveal animation
+        const revealElements = document.querySelectorAll(
+            'section h2, section h3, section h4, section p, section .feature-card, section .card-visual, section .testimonial-card-v2, section .testimonial-card-neon'
+        );
+
+        if (window.innerWidth <= 768 && revealElements.length > 0) {
+            const revealOptions = {
+                threshold: 0.05,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                el.classList.add('reveal-element');
+                revealObserver.observe(el);
+            });
+        }
     </script>
 </body>
 
