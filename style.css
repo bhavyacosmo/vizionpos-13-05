@@ -2228,12 +2228,10 @@ font-size: 0.8rem;
 @keyframes fadeInTab {
     0% {
         opacity: 0;
-        transform: translateY(10px);
     }
 
     100% {
         opacity: 1;
-        transform: translateY(0);
     }
 }
 
@@ -5318,7 +5316,7 @@ font-size: 0.8rem;
 
     .reveal-element.reveal-visible {
         opacity: 1 !important;
-        transform: translateY(0) !important;
+        transform: none !important;
     }
 
     /* Staggered delay for adjacent text/card elements inside layout sections */
@@ -5331,7 +5329,9 @@ font-size: 0.8rem;
 
     /* Sticky Stacking Cards in Feature Sections */
     .scrolling-left {
-        display: contents !important; /* Allow direct children (feature-cards) to stack within section container */
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 2.5rem !important;
     }
 
     .feature-card {
@@ -5340,6 +5340,10 @@ font-size: 0.8rem;
         box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.08) !important;
         margin-bottom: 2rem !important;
         z-index: 2 !important;
+    }
+
+    .feature-card:hover {
+        transform: none !important;
     }
 
     .feature-card:nth-child(1) { top: 80px !important; z-index: 2 !important; }
@@ -5399,8 +5403,9 @@ font-size: 0.8rem;
     }
 }
 
-/* Restaurant Scroll Progress Line (Desktop Default: Hidden) */
-.restaurant-scroll-progress-line-wrapper {
+/* Restaurant & Retail Scroll Progress Lines (Desktop Default: Hidden) */
+.restaurant-scroll-progress-line-wrapper,
+.retail-scroll-progress-line-wrapper {
     display: none !important;
 }
 
@@ -5624,7 +5629,7 @@ font-size: 0.8rem;
     }
 
     .reveal-element.slide-from-left.reveal-visible {
-        transform: translateX(0) !important;
+        transform: none !important;
         opacity: 1 !important;
     }
 
@@ -5637,12 +5642,13 @@ font-size: 0.8rem;
     }
 
     .reveal-element.slide-from-right.reveal-visible {
-        transform: translateX(0) !important;
+        transform: none !important;
         opacity: 1 !important;
     }
 
-    /* --- Restaurant Section Scroll Progress Indicator (Mobile Only) --- */
-    .restaurant-scroll-progress-line-wrapper {
+    /* --- Scroll Progress Indicators (Mobile Only) --- */
+    .restaurant-scroll-progress-line-wrapper,
+    .retail-scroll-progress-line-wrapper {
         display: block !important;
         position: fixed;
         left: 10px;
@@ -5657,11 +5663,13 @@ font-size: 0.8rem;
         transition: opacity 0.3s ease;
     }
 
-    .restaurant-scroll-progress-line-wrapper.visible {
+    .restaurant-scroll-progress-line-wrapper.visible,
+    .retail-scroll-progress-line-wrapper.visible {
         opacity: 1;
     }
 
-    .restaurant-scroll-progress-line {
+    .restaurant-scroll-progress-line,
+    .retail-scroll-progress-line {
         width: 100%;
         height: 0%; /* Updated dynamically by JavaScript */
         background: linear-gradient(to bottom, var(--accent) 0%, var(--secondary) 100%);
@@ -5671,7 +5679,8 @@ font-size: 0.8rem;
         transition: height 0.05s linear; /* extremely fast and fluid responsiveness */
     }
 
-    .restaurant-scroll-progress-line::after {
+    .restaurant-scroll-progress-line::after,
+    .retail-scroll-progress-line::after {
         content: '';
         position: absolute;
         bottom: -6px;
@@ -5687,7 +5696,8 @@ font-size: 0.8rem;
         transition: opacity 0.2s ease;
     }
 
-    .restaurant-scroll-progress-line-wrapper.visible .restaurant-scroll-progress-line::after {
+    .restaurant-scroll-progress-line-wrapper.visible .restaurant-scroll-progress-line::after,
+    .retail-scroll-progress-line-wrapper.visible .retail-scroll-progress-line::after {
         opacity: 1;
     }
 }
