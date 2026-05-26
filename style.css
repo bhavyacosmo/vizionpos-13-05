@@ -6383,7 +6383,7 @@ font-size: 0.8rem;
         flex-direction: column !important;
         justify-content: space-between !important;
         align-items: center !important;
-        padding: 7.5rem 1.5rem 3rem !important;
+        padding: 4.5rem 1.5rem 1.5rem !important; /* Reduced top/bottom padding to shift layout upwards */
         background: transparent !important;
         z-index: 2 !important;
         box-sizing: border-box !important;
@@ -6395,7 +6395,8 @@ font-size: 0.8rem;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        margin: 0 !important;
+        margin-top: -2.5rem !important; /* Shifts the header text line upwards */
+        margin-bottom: 0 !important;
         text-align: center !important;
         position: static !important;
     }
@@ -6416,6 +6417,7 @@ font-size: 0.8rem;
         width: 100% !important;
         margin-top: auto !important;
         padding: 0 !important;
+        transform: translateY(-5.5rem) !important; /* Shift bottom text and CTA button further upwards */
     }
 
     /* Minimize features and online-ordering sections padding on mobile to eliminate excessive white space */
