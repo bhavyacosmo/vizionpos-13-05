@@ -4908,8 +4908,10 @@ font-size: 0.8rem;
     .sticky-right h2,
     .sticky-left h2 {
         text-align: center !important;
+        margin-top: 0 !important;
         margin-bottom: 1rem !important;
         font-size: 2.2rem !important;
+        line-height: 1.1 !important;
     }
 
     .sticky-right p,
@@ -5016,15 +5018,7 @@ font-size: 0.8rem;
     }
 
     .sub-nav-left .label {
-        display: block !important;
-        /* Make visible on mobile */
-        text-align: center !important;
-        margin: 0 !important;
-        font-size: 0.75rem !important;
-        font-weight: 800 !important;
-        color: white !important;
-        white-space: nowrap !important;
-        letter-spacing: 0.05em !important;
+        display: none !important;
     }
 
     .sub-nav-right {
@@ -6380,4 +6374,12 @@ font-size: 0.8rem;
         padding: 0 !important;
     }
 
-   
+    /* Minimize features and online-ordering sections padding on mobile to eliminate excessive white space */
+    .retail-features,
+    .supermarket-features,
+    .smokeshop-features,
+    .restaurant-features,
+    .online-ordering {
+        padding: 2.5rem 0 !important;
+    }
+}
