@@ -8,8 +8,9 @@
     <meta name="description"
         content="VizionPOS provides all-in-one payment processing and business management tools inspired by modern efficiency.">
     <link rel="icon" type="image/png" href="Primary Favicon.png">
-    <!-- Preload Hero Video for instant playback -->
-    <link rel="preload" href="8657605-uhd_4096_2160_25fps (1) (1).mp4" as="video" type="video/mp4">
+    <!-- Preload Hero Video selectively based on viewport width -->
+    <link rel="preload" href="8657605-uhd_4096_2160_25fps (1) (1).mp4" as="video" type="video/mp4" media="(min-width: 769px)">
+    <link rel="preload" href="8657611-uhd_2160_4096_25fps (1) (1).mp4" as="video" type="video/mp4" media="(max-width: 768px)">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -30,6 +31,10 @@
     <!-- Scroll progress line for Smoke Shop section only (Mobile only) -->
     <div class="smokeshop-scroll-progress-line-wrapper">
         <div class="smokeshop-scroll-progress-line"></div>
+    </div>
+    <!-- Scroll progress line for Online Ordering section only (Mobile only) -->
+    <div class="online-ordering-scroll-progress-line-wrapper">
+        <div class="online-ordering-scroll-progress-line"></div>
     </div>
     <nav>
         <div class="nav-wrapper">
@@ -99,6 +104,7 @@
 
     <header class="hero">
         <video autoplay muted loop playsinline preload="auto" id="heroVideo">
+            <source src="8657611-uhd_2160_4096_25fps (1) (1).mp4" type="video/mp4" media="(max-width: 768px)">
             <source src="8657605-uhd_4096_2160_25fps (1) (1).mp4" type="video/mp4">
         </video>
         <div class="hero-overlay"></div>
@@ -120,23 +126,26 @@
     </header>
 
 
+    <div id="sub-nav-anchor"></div>
     <section class="sub-nav">
         <div class="container">
             <div class="sub-nav-wrapper">
                 <div class="sub-nav-left">
                     <span class="label">CUSTOMIZE FOR:</span>
-                    <a href="#" class="sub-nav-item" data-target="supermarket">
-                        <i class="fa-solid fa-basket-shopping"></i>
-                        <span>Supermarket</span>
-                    </a>
-                    <a href="#" class="sub-nav-item" data-target="smoke-shop">
-                        <i class="fa-solid fa-smoking"></i>
-                        <span>Smoke Shop</span>
-                    </a>
-                    <a href="#" class="sub-nav-item" data-target="restaurants">
-                        <i class="fa-solid fa-utensils"></i>
-                        <span>Restaurants</span>
-                    </a>
+                    <div class="sub-nav-items-wrapper">
+                        <a href="#" class="sub-nav-item" data-target="supermarket">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                            <span>Supermarket</span>
+                        </a>
+                        <a href="#" class="sub-nav-item" data-target="smoke-shop">
+                            <i class="fa-solid fa-smoking"></i>
+                            <span>Smoke Shop</span>
+                        </a>
+                        <a href="#" class="sub-nav-item" data-target="restaurants">
+                            <i class="fa-solid fa-utensils"></i>
+                            <span>Restaurants</span>
+                        </a>
+                    </div>
                 </div>
                 <div class="sub-nav-right">
                     <a href="#" class="specialist-link">
@@ -569,7 +578,8 @@
                             <div class="scale-label">Organic Honeycrisp Apples</div>
                         </div>
                         <h4>Integrated Deli & Produce Scales</h4>
-                        <p>Connect your smart scale hardware to print barcode labels and update item weights instantly on the register display.</p>
+                        <p>Connect your smart scale hardware to print barcode labels and update item weights instantly
+                            on the register display.</p>
                     </div>
                     <div class="feature-card dark">
                         <div class="card-visual aisle-inventory">
@@ -602,7 +612,8 @@
                             </div>
                         </div>
                         <h4>Aisle-Level Inventory Tracking</h4>
-                        <p>Track real-time stock levels of your fresh items aisle-by-aisle, preventing stockouts and keeping shelves full.</p>
+                        <p>Track real-time stock levels of your fresh items aisle-by-aisle, preventing stockouts and
+                            keeping shelves full.</p>
                     </div>
                     <div class="feature-card accent">
                         <div class="card-visual barcode-scan">
@@ -611,7 +622,8 @@
                             <div class="scan-result">ITEM SCANNED</div>
                         </div>
                         <h4>Lightning-Fast Checkout Scanning</h4>
-                        <p>Speed up scanning with high-precision checkout laser line readers that capture barcodes instantly from any angle.</p>
+                        <p>Speed up scanning with high-precision checkout laser line readers that capture barcodes
+                            instantly from any angle.</p>
                     </div>
                 </div>
                 <div class="sticky-right">
@@ -854,7 +866,9 @@
                             <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <div class="faq-accordion-content">
-                            <p>Yes, VizionPOS supports direct integration with all major NTEP-certified scale brands. It syncs unit prices instantly and calculates totals on weight-based items automatically.</p>
+                            <p>Yes, VizionPOS supports direct integration with all major NTEP-certified scale brands. It
+                                syncs unit prices instantly and calculates totals on weight-based items automatically.
+                            </p>
                         </div>
                     </div>
                     <div class="faq-accordion-item">
@@ -863,7 +877,8 @@
                             <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <div class="faq-accordion-content">
-                            <p>Our database is optimized for heavy retail. VizionPOS can store and search over 100,000+ SKUs with zero performance lag, matching scan times of less than 0.5 seconds.</p>
+                            <p>Our database is optimized for heavy retail. VizionPOS can store and search over 100,000+
+                                SKUs with zero performance lag, matching scan times of less than 0.5 seconds.</p>
                         </div>
                     </div>
                     <div class="faq-accordion-item">
@@ -872,7 +887,9 @@
                             <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <div class="faq-accordion-content">
-                            <p>Yes, VizionPOS features an offline mode that allows cashiers to continue scanning barcodes and processing cash payments without interruption. Data auto-syncs when online.</p>
+                            <p>Yes, VizionPOS features an offline mode that allows cashiers to continue scanning
+                                barcodes and processing cash payments without interruption. Data auto-syncs when online.
+                            </p>
                         </div>
                     </div>
                     <div class="faq-accordion-item">
@@ -881,7 +898,8 @@
                             <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <div class="faq-accordion-content">
-                            <p>Absolutely. The self-checkout user interface can be branded with your supermarket's logo, custom quick-lookup keys, and voice-guided instructions.</p>
+                            <p>Absolutely. The self-checkout user interface can be branded with your supermarket's logo,
+                                custom quick-lookup keys, and voice-guided instructions.</p>
                         </div>
                     </div>
                 </div>
@@ -910,7 +928,8 @@
                             </div>
                         </div>
                         <h4>Instant Age Verification</h4>
-                        <p>Integrate ID scanning directly at the point of sale to instantly verify customer ages and prevent underage compliance violations.</p>
+                        <p>Integrate ID scanning directly at the point of sale to instantly verify customer ages and
+                            prevent underage compliance violations.</p>
                         <div class="hover-features">
                             <span class="hover-tag"><i class="fa-solid fa-id-badge"></i> ID Scanner Integration</span>
                             <span class="hover-tag"><i class="fa-solid fa-calculator"></i> DOB Calculation</span>
@@ -938,7 +957,8 @@
                             </div>
                         </div>
                         <h4>Built-In Customer Loyalty</h4>
-                        <p>Reward your regulars with custom points programs, tiers, and automated promo campaigns built specifically for vape and smoke shops.</p>
+                        <p>Reward your regulars with custom points programs, tiers, and automated promo campaigns built
+                            specifically for vape and smoke shops.</p>
                         <div class="hover-features">
                             <span class="hover-tag"><i class="fa-solid fa-award"></i> Tiered Points</span>
                             <span class="hover-tag"><i class="fa-solid fa-gift"></i> Custom Rewards</span>
@@ -968,7 +988,8 @@
                             </div>
                         </div>
                         <h4>Automated Compliance & Tracking</h4>
-                        <p>Auto-generate reports for MSA compliance, track stock down to individual cartons, and manage state vape excise taxes.</p>
+                        <p>Auto-generate reports for MSA compliance, track stock down to individual cartons, and manage
+                            state vape excise taxes.</p>
                         <div class="hover-features">
                             <span class="hover-tag"><i class="fa-solid fa-receipt"></i> MSA Reports</span>
                             <span class="hover-tag"><i class="fa-solid fa-percent"></i> Excise Tax Engine</span>
@@ -1198,7 +1219,8 @@
             <div class="container">
                 <div class="faq-header-blue dark-theme">
                     <h2>COMPLIANCE & SYSTEM FAQ</h2>
-                    <p>Everything you need to know about age verification, tobacco regulations, and multi-store management.</p>
+                    <p>Everything you need to know about age verification, tobacco regulations, and multi-store
+                        management.</p>
                 </div>
                 <div class="faq-smoke-split">
                     <div class="faq-smoke-questions">
@@ -1222,19 +1244,24 @@
                     <div class="faq-smoke-answers">
                         <div class="smoke-a-box active" id="smoke-ans-0">
                             <h3>ID Scan Compliance</h3>
-                            <p>Yes, our integrated ID scanners automatically read and verify barcodes from all 50 US states, Canadian provinces, and military IDs, instantly flagging expired or underage IDs.</p>
+                            <p>Yes, our integrated ID scanners automatically read and verify barcodes from all 50 US
+                                states, Canadian provinces, and military IDs, instantly flagging expired or underage
+                                IDs.</p>
                         </div>
                         <div class="smoke-a-box" id="smoke-ans-1">
                             <h3>Carton & Pack Breakdown</h3>
-                            <p>VizionPOS features automated inventory break-downs. Scanning a carton automatically decrements carton inventory or splits it into individual packs without manual entry.</p>
+                            <p>VizionPOS features automated inventory break-downs. Scanning a carton automatically
+                                decrements carton inventory or splits it into individual packs without manual entry.</p>
                         </div>
                         <div class="smoke-a-box" id="smoke-ans-2">
                             <h3>MSA Compliance Reports</h3>
-                            <p>Yes, VizionPOS compiles and exports MSA-compliant reporting files with a single click, ensuring your tobacco manufacture rebate eligibility and compliance are met.</p>
+                            <p>Yes, VizionPOS compiles and exports MSA-compliant reporting files with a single click,
+                                ensuring your tobacco manufacture rebate eligibility and compliance are met.</p>
                         </div>
                         <div class="smoke-a-box" id="smoke-ans-3">
                             <h3>VIP Loyalty Programs</h3>
-                            <p>Yes, you can configure point-multiplier events, VIP levels, and customized reward tiers specifically tailored for accessories, vaporizers, and glassware purchases.</p>
+                            <p>Yes, you can configure point-multiplier events, VIP levels, and customized reward tiers
+                                specifically tailored for accessories, vaporizers, and glassware purchases.</p>
                         </div>
                     </div>
                 </div>
@@ -1279,7 +1306,8 @@
                             </div>
                         </div>
                         <h4>Visual Table Management</h4>
-                        <p>Optimize seating arrangements and monitor table statuses in real-time with an interactive floor plan simulator.</p>
+                        <p>Optimize seating arrangements and monitor table statuses in real-time with an interactive
+                            floor plan simulator.</p>
                         <div class="hover-features">
                             <span class="hover-tag"><i class="fa-solid fa-layer-group"></i> Custom Zones</span>
                             <span class="hover-tag"><i class="fa-solid fa-shuffle"></i> Auto-Merge</span>
@@ -1290,7 +1318,8 @@
                         <div class="card-visual kds-ticket">
                             <div class="kds-header">
                                 <span class="kds-table">TABLE 3</span>
-                                <span class="kds-timer timer-warning"><i class="fa-solid fa-circle-exclamation"></i> 04:12</span>
+                                <span class="kds-timer timer-warning"><i class="fa-solid fa-circle-exclamation"></i>
+                                    04:12</span>
                             </div>
                             <div class="kds-items">
                                 <div class="kds-item done">
@@ -1320,7 +1349,8 @@
                             </div>
                         </div>
                         <h4>Intelligent Kitchen Display (KDS)</h4>
-                        <p>Route orders instantly to the kitchen KDS screen, tracking cooking timers and order item updates dynamically.</p>
+                        <p>Route orders instantly to the kitchen KDS screen, tracking cooking timers and order item
+                            updates dynamically.</p>
                         <div class="hover-features">
                             <span class="hover-tag"><i class="fa-solid fa-list-check"></i> Multi-Station Routing</span>
                             <span class="hover-tag"><i class="fa-solid fa-print"></i> Auto-Print Ticket</span>
@@ -1353,7 +1383,8 @@
                             </div>
                         </div>
                         <h4>Effortless Split Tenders</h4>
-                        <p>Let customers split tickets by item or guest shares seamlessly, boosting transaction speeds and guest experiences.</p>
+                        <p>Let customers split tickets by item or guest shares seamlessly, boosting transaction speeds
+                            and guest experiences.</p>
                         <div class="hover-features">
                             <span class="hover-tag"><i class="fa-solid fa-percent"></i> Custom Splits</span>
                             <span class="hover-tag"><i class="fa-solid fa-qrcode"></i> Scan-to-Pay QR</span>
@@ -1611,7 +1642,9 @@
                                 <h3>Does the KDS sync with online delivery orders?</h3>
                             </div>
                             <div class="faq-card-answer">
-                                <p>Yes, all orders from tables (QR codes), servers (handhelds), and third-party delivery apps (UberEats, DoorDash, etc.) route directly to the same unified KDS in real-time.</p>
+                                <p>Yes, all orders from tables (QR codes), servers (handhelds), and third-party delivery
+                                    apps (UberEats, DoorDash, etc.) route directly to the same unified KDS in real-time.
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -1622,7 +1655,9 @@
                                 <h3>How does the floorplan editor handle custom events?</h3>
                             </div>
                             <div class="faq-card-answer">
-                                <p>The floorplan editor allows managers to modify, merge, or rearrange tables in real-time. You can save multiple layouts for regular service, weekend rushes, or private parties.</p>
+                                <p>The floorplan editor allows managers to modify, merge, or rearrange tables in
+                                    real-time. You can save multiple layouts for regular service, weekend rushes, or
+                                    private parties.</p>
                             </div>
                         </div>
                     </div>
@@ -1633,7 +1668,9 @@
                                 <h3>Can guests split bills themselves via the QR code?</h3>
                             </div>
                             <div class="faq-card-answer">
-                                <p>Yes, when guests scan their table's QR code to pay, they can split the bill equally, pay for specific items, or cover individual seat totals directly from their mobile device.</p>
+                                <p>Yes, when guests scan their table's QR code to pay, they can split the bill equally,
+                                    pay for specific items, or cover individual seat totals directly from their mobile
+                                    device.</p>
                             </div>
                         </div>
                     </div>
@@ -1644,7 +1681,9 @@
                                 <h3>Does VizionPOS support offline kitchen printing?</h3>
                             </div>
                             <div class="faq-card-answer">
-                                <p>Yes. The system uses local network routing to print tickets or push orders to KDS displays, meaning kitchen communications remain 100% functional even if external internet drops.</p>
+                                <p>Yes. The system uses local network routing to print tickets or push orders to KDS
+                                    displays, meaning kitchen communications remain 100% functional even if external
+                                    internet drops.</p>
                             </div>
                         </div>
                     </div>
@@ -1703,7 +1742,7 @@
 
             <!-- Bottom Footer Grid -->
             <div class="footer-grid-bottom">
-               <div class="footer-col">
+                <div class="footer-col">
                     <h5>Integrations</h5>
                     <ul>
                         <li><a href="#">Developers</a></li>
@@ -1730,7 +1769,7 @@
                         <li><a href="#">Referrals</a></li>
                     </ul>
                 </div>
-                 <div class="footer-col">
+                <div class="footer-col">
                     <ul>
                         <li><a href="#">Terms</a></li>
                         <li><a href="#">Privacy Policy</a></li>
@@ -1741,9 +1780,9 @@
             </div>
 
             <div class="footer-bottom-bar">
-                 <div class="disclaimer-left">
+                <div class="disclaimer-left">
                     <p>&copy; 2026 VizionPOS Network, LLC</p>
-                    
+
                 </div>
                 <div class="footer-country">
                     <i class="fa-solid fa-globe"></i>
@@ -1759,7 +1798,7 @@
                 </div>
             </div>
 
-           
+
         </div>
     </footer>
 
@@ -1921,6 +1960,16 @@
                     item.classList.remove('active');
                     tabContents.forEach(tab => tab.classList.remove('active'));
                     contentDefault.classList.add('active');
+
+                    setTimeout(() => {
+                        const anchor = document.getElementById('sub-nav-anchor');
+                        if (anchor) {
+                            window.scrollTo({
+                                top: anchor.offsetTop,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }, 100);
                     return;
                 }
 
@@ -1934,6 +1983,16 @@
                 } else {
                     contentDefault.classList.add('active');
                 }
+
+                setTimeout(() => {
+                    const anchor = document.getElementById('sub-nav-anchor');
+                    if (anchor) {
+                        window.scrollTo({
+                            top: anchor.offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                }, 100);
             });
         });
 
@@ -2035,13 +2094,13 @@
                 const item = trigger.parentElement;
                 const content = item.querySelector('.faq-accordion-content');
                 const isActive = item.classList.contains('active');
-                
+
                 // Close other items in the accordion
                 document.querySelectorAll('.faq-accordion-item').forEach(i => {
                     i.classList.remove('active');
                     i.querySelector('.faq-accordion-content').style.maxHeight = null;
                 });
-                
+
                 if (!isActive) {
                     item.classList.add('active');
                     content.style.maxHeight = content.scrollHeight + "px";
@@ -2052,15 +2111,15 @@
         // Smoke Shop FAQ Interactive Tab Logic
         const smokeQItems = document.querySelectorAll('.smoke-q-item');
         const smokeABoxes = document.querySelectorAll('.smoke-a-box');
-        
+
         smokeQItems.forEach(item => {
             item.addEventListener('click', () => {
                 const index = item.getAttribute('data-index');
-                
+
                 // Deactivate all questions and answers
                 smokeQItems.forEach(q => q.classList.remove('active'));
                 smokeABoxes.forEach(a => a.classList.remove('active'));
-                
+
                 // Activate clicked question and its corresponding answer box
                 item.classList.add('active');
                 const targetAns = document.getElementById(`smoke-ans-${index}`);
@@ -2083,9 +2142,9 @@
                 if (scrollInterval) clearInterval(scrollInterval);
                 scrollInterval = setInterval(() => {
                     if (isUserInteracting) return;
-                    
+
                     kitchenSlider.scrollLeft += scrollSpeed;
-                    
+
                     // Loop check: If reached the end, reset scrollLeft to 0
                     if (kitchenSlider.scrollLeft >= (kitchenSlider.scrollWidth - kitchenSlider.clientWidth - 1)) {
                         kitchenSlider.scrollLeft = 0;
@@ -2158,34 +2217,34 @@
             const section = document.querySelector('.restaurant-features');
             const wrapper = document.querySelector('.restaurant-scroll-progress-line-wrapper');
             const progressLine = document.querySelector('.restaurant-scroll-progress-line');
-            
+
             if (!tab || !section || !wrapper || !progressLine) return;
-            
+
             const isMobile = window.innerWidth <= 768;
             const isActive = tab.classList.contains('active');
-            
+
             if (!isActive || !isMobile) {
                 wrapper.classList.remove('visible');
                 return;
             }
-            
+
             const rect = section.getBoundingClientRect();
             const scrollTop = window.pageYOffset || window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-            
+
             const sectionTop = rect.top + scrollTop;
             const sectionHeight = rect.height;
             const viewportHeight = window.innerHeight;
-            
+
             // Progress starts when the section's top crosses the middle of the viewport and ends when the section's bottom crosses the middle of the viewport
             const startScroll = sectionTop - viewportHeight * 0.5;
             const endScroll = sectionTop + sectionHeight - viewportHeight * 0.5;
             const scrollRange = endScroll - startScroll;
-            
+
             if (scrollRange > 0) {
                 let progress = (scrollTop - startScroll) / scrollRange;
                 progress = Math.min(1, Math.max(0, progress));
                 progressLine.style.height = (progress * 100) + '%';
-                
+
                 // Show indicator while the restaurant features section is crossing the middle of the screen
                 if (scrollTop >= sectionTop - viewportHeight * 0.55 && scrollTop <= sectionTop + sectionHeight - viewportHeight * 0.45) {
                     wrapper.classList.add('visible');
@@ -2203,34 +2262,34 @@
             const section = document.querySelector('.retail-features');
             const wrapper = document.querySelector('.retail-scroll-progress-line-wrapper');
             const progressLine = document.querySelector('.retail-scroll-progress-line');
-            
+
             if (!tab || !section || !wrapper || !progressLine) return;
-            
+
             const isMobile = window.innerWidth <= 768;
             const isActive = tab.classList.contains('active');
-            
+
             if (!isActive || !isMobile) {
                 wrapper.classList.remove('visible');
                 return;
             }
-            
+
             const rect = section.getBoundingClientRect();
             const scrollTop = window.pageYOffset || window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-            
+
             const sectionTop = rect.top + scrollTop;
             const sectionHeight = rect.height;
             const viewportHeight = window.innerHeight;
-            
+
             // Progress starts when the section's top crosses the middle of the viewport and ends when the section's bottom crosses the middle of the viewport
             const startScroll = sectionTop - viewportHeight * 0.5;
             const endScroll = sectionTop + sectionHeight - viewportHeight * 0.5;
             const scrollRange = endScroll - startScroll;
-            
+
             if (scrollRange > 0) {
                 let progress = (scrollTop - startScroll) / scrollRange;
                 progress = Math.min(1, Math.max(0, progress));
                 progressLine.style.height = (progress * 100) + '%';
-                
+
                 // Show indicator while the retail features section is crossing the middle of the screen
                 if (scrollTop >= sectionTop - viewportHeight * 0.55 && scrollTop <= sectionTop + sectionHeight - viewportHeight * 0.45) {
                     wrapper.classList.add('visible');
@@ -2248,33 +2307,33 @@
             const section = document.querySelector('.supermarket-features');
             const wrapper = document.querySelector('.supermarket-scroll-progress-line-wrapper');
             const progressLine = document.querySelector('.supermarket-scroll-progress-line');
-            
+
             if (!tab || !section || !wrapper || !progressLine) return;
-            
+
             const isMobile = window.innerWidth <= 768;
             const isActive = tab.classList.contains('active');
-            
+
             if (!isActive || !isMobile) {
                 wrapper.classList.remove('visible');
                 return;
             }
-            
+
             const rect = section.getBoundingClientRect();
             const scrollTop = window.pageYOffset || window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-            
+
             const sectionTop = rect.top + scrollTop;
             const sectionHeight = rect.height;
             const viewportHeight = window.innerHeight;
-            
+
             const startScroll = sectionTop - viewportHeight * 0.5;
             const endScroll = sectionTop + sectionHeight - viewportHeight * 0.5;
             const scrollRange = endScroll - startScroll;
-            
+
             if (scrollRange > 0) {
                 let progress = (scrollTop - startScroll) / scrollRange;
                 progress = Math.min(1, Math.max(0, progress));
                 progressLine.style.height = (progress * 100) + '%';
-                
+
                 if (scrollTop >= sectionTop - viewportHeight * 0.55 && scrollTop <= sectionTop + sectionHeight - viewportHeight * 0.45) {
                     wrapper.classList.add('visible');
                 } else {
@@ -2291,33 +2350,76 @@
             const section = document.querySelector('.smokeshop-features');
             const wrapper = document.querySelector('.smokeshop-scroll-progress-line-wrapper');
             const progressLine = document.querySelector('.smokeshop-scroll-progress-line');
-            
+
             if (!tab || !section || !wrapper || !progressLine) return;
-            
+
             const isMobile = window.innerWidth <= 768;
             const isActive = tab.classList.contains('active');
-            
+
             if (!isActive || !isMobile) {
                 wrapper.classList.remove('visible');
                 return;
             }
-            
+
             const rect = section.getBoundingClientRect();
             const scrollTop = window.pageYOffset || window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-            
+
             const sectionTop = rect.top + scrollTop;
             const sectionHeight = rect.height;
             const viewportHeight = window.innerHeight;
-            
+
             const startScroll = sectionTop - viewportHeight * 0.5;
             const endScroll = sectionTop + sectionHeight - viewportHeight * 0.5;
             const scrollRange = endScroll - startScroll;
-            
+
             if (scrollRange > 0) {
                 let progress = (scrollTop - startScroll) / scrollRange;
                 progress = Math.min(1, Math.max(0, progress));
                 progressLine.style.height = (progress * 100) + '%';
-                
+
+                if (scrollTop >= sectionTop - viewportHeight * 0.55 && scrollTop <= sectionTop + sectionHeight - viewportHeight * 0.45) {
+                    wrapper.classList.add('visible');
+                } else {
+                    wrapper.classList.remove('visible');
+                }
+            } else {
+                wrapper.classList.remove('visible');
+            }
+        }
+
+        // --- Online Ordering Section Scroll Progress Indicator (Mobile Only) ---
+        function updateOnlineOrderingScrollProgress() {
+            const tab = document.getElementById('content-default');
+            const section = document.querySelector('.online-ordering');
+            const wrapper = document.querySelector('.online-ordering-scroll-progress-line-wrapper');
+            const progressLine = document.querySelector('.online-ordering-scroll-progress-line');
+
+            if (!tab || !section || !wrapper || !progressLine) return;
+
+            const isMobile = window.innerWidth <= 768;
+            const isActive = tab.classList.contains('active');
+
+            if (!isActive || !isMobile) {
+                wrapper.classList.remove('visible');
+                return;
+            }
+
+            const rect = section.getBoundingClientRect();
+            const scrollTop = window.pageYOffset || window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+
+            const sectionTop = rect.top + scrollTop;
+            const sectionHeight = rect.height;
+            const viewportHeight = window.innerHeight;
+
+            const startScroll = sectionTop - viewportHeight * 0.5;
+            const endScroll = sectionTop + sectionHeight - viewportHeight * 0.5;
+            const scrollRange = endScroll - startScroll;
+
+            if (scrollRange > 0) {
+                let progress = (scrollTop - startScroll) / scrollRange;
+                progress = Math.min(1, Math.max(0, progress));
+                progressLine.style.height = (progress * 100) + '%';
+
                 if (scrollTop >= sectionTop - viewportHeight * 0.55 && scrollTop <= sectionTop + sectionHeight - viewportHeight * 0.45) {
                     wrapper.classList.add('visible');
                 } else {
@@ -2334,15 +2436,17 @@
             updateRetailScrollProgress();
             updateSupermarketScrollProgress();
             updateSmokeShopScrollProgress();
+            updateOnlineOrderingScrollProgress();
         }, { passive: true });
-        
+
         window.addEventListener('resize', () => {
             updateRestaurantScrollProgress();
             updateRetailScrollProgress();
             updateSupermarketScrollProgress();
             updateSmokeShopScrollProgress();
+            updateOnlineOrderingScrollProgress();
         }, { passive: true });
-        
+
         // Listen to tab selections to refresh progress
         document.querySelectorAll('.sub-nav-item').forEach(item => {
             item.addEventListener('click', () => {
@@ -2351,6 +2455,7 @@
                     updateRetailScrollProgress();
                     updateSupermarketScrollProgress();
                     updateSmokeShopScrollProgress();
+                    updateOnlineOrderingScrollProgress();
                 }, 100);
             });
         });
@@ -2368,6 +2473,7 @@
         if (retailTabEl) {
             const tabMutationObserver = new MutationObserver(() => {
                 updateRetailScrollProgress();
+                updateOnlineOrderingScrollProgress();
             });
             tabMutationObserver.observe(retailTabEl, { attributes: true, attributeFilter: ['class'] });
         }
@@ -2393,6 +2499,70 @@
         updateRetailScrollProgress();
         updateSupermarketScrollProgress();
         updateSmokeShopScrollProgress();
+        updateOnlineOrderingScrollProgress();
+    </script>
+
+    <!-- Cal.com Embed JavaScript -->
+    <script type="text/javascript">
+        (function (C, A, L) {
+            let p = function (a, ar) { a.q.push(ar); };
+            let d = C.document;
+            C.Cal = C.Cal || function () {
+                let cal = C.Cal;
+                let ar = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    d.head.appendChild(d.createElement("script")).src = A;
+                    cal.loaded = true;
+                }
+                if (ar[0] === L) {
+                    const api = function () { p(api, arguments); };
+                    const namespace = ar[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = cal.ns[namespace] || api;
+                        p(cal.ns[namespace], ar);
+                        p(cal, ["initNamespace", namespace]);
+                    } else p(cal, ar);
+                    return;
+                }
+                p(cal, ar);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+
+        // Initialize Cal
+        Cal("init", { origin: "https://cal.com" });
+
+        // Cal UI customization
+        Cal("ui", {
+            styles: {
+                branding: {
+                    brandColor: "#0a425d"
+                }
+            },
+            hideEventTypeDetails: false,
+            layout: "month_view"
+        });
+
+        // Bind all CTA buttons programmatically
+        (function () {
+            const bindCalButtons = () => {
+                const ctas = document.querySelectorAll('.cta-btn, .specialist-link');
+                ctas.forEach(cta => {
+                    cta.addEventListener('click', (e) => {
+                        e.preventDefault();
+                    });
+                    cta.setAttribute('data-cal-link', 'piyushchandak/30min');
+                    cta.setAttribute('data-cal-config', '{"layout":"month_view"}');
+                });
+            };
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", bindCalButtons);
+            } else {
+                bindCalButtons();
+            }
+        })();
     </script>
 </body>
 
