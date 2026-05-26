@@ -1709,7 +1709,7 @@
             <!-- Top Footer Grid -->
             <div class="footer-grid-top">
                 <div class="footer-col">
-                    <h5>Take payments</h5>
+                    <h5>Take payments <i class="fa-solid fa-chevron-down footer-toggle-icon"></i></h5>
                     <ul>
                         <li><a href="#">Card readers and POS devices</a></li>
                         <li><a href="#">Point of sale system</a></li>
@@ -1720,17 +1720,14 @@
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h5>Run your business</h5>
+                    <h5>Run your business <i class="fa-solid fa-chevron-down footer-toggle-icon"></i></h5>
                     <ul>
                         <li><a href="#">Tracking and reporting</a></li>
                         <li><a href="#">Inventory management</a></li>
-                        <li><a href="#">Vizion Capital</a></li>
-                        <li><a href="#">Rapid Deposit</a></li>
-                        <li><a href="#">Employee management</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h5>Sell more</h5>
+                    <h5>Sell more <i class="fa-solid fa-chevron-down footer-toggle-icon"></i></h5>
                     <ul>
                         <li><a href="#">Customer engagement</a></li>
                         <li><a href="#">Gift cards</a></li>
@@ -1738,7 +1735,7 @@
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h5>Business types</h5>
+                    <h5>Business types <i class="fa-solid fa-chevron-down footer-toggle-icon"></i></h5>
                     <ul>
                         <li><a href="#">Restaurants</a></li>
                         <li><a href="#">Retail stores</a></li>
@@ -1750,25 +1747,23 @@
             <!-- Bottom Footer Grid -->
             <div class="footer-grid-bottom">
                 <div class="footer-col">
-                    <h5>Integrations</h5>
+                    <h5>Integrations <i class="fa-solid fa-chevron-down footer-toggle-icon"></i></h5>
                     <ul>
                         <li><a href="#">Developers</a></li>
                         <li><a href="#">App market</a></li>
-                        <li><a href="#">Vizion Connect</a></li>
                         <li><a href="#">Integration services</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h5>Help</h5>
+                    <h5>Help <i class="fa-solid fa-chevron-down footer-toggle-icon"></i></h5>
                     <ul>
                         <li><a href="#">Help center</a></li>
                         <li><a href="#">FAQ</a></li>
                         <li><a href="#">Contact us</a></li>
-                        <li><a href="#">Small Business Resources</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h5>About</h5>
+                    <h5>About <i class="fa-solid fa-chevron-down footer-toggle-icon"></i></h5>
                     <ul>
                         <li><a href="#">Blog</a></li>
                         <li><a href="#">Case studies</a></li>
@@ -1777,11 +1772,11 @@
                     </ul>
                 </div>
                 <div class="footer-col">
+                    <h5>Legal <i class="fa-solid fa-chevron-down footer-toggle-icon"></i></h5>
                     <ul>
                         <li><a href="#">Terms</a></li>
                         <li><a href="#">Privacy Policy</a></li>
                         <li><a href="#">Accessibility</a></li>
-                        <li><a href="#">Do Not Sell My Information</a></li>
                     </ul>
                 </div>
             </div>
@@ -2507,6 +2502,36 @@
         updateSupermarketScrollProgress();
         updateSmokeShopScrollProgress();
         updateOnlineOrderingScrollProgress();
+
+        // Mobile Footer Accordion Toggle Logic
+        const footerColHeaders = document.querySelectorAll('.footer-col h5');
+        footerColHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                if (window.innerWidth > 768) return;
+
+                const col = header.parentElement;
+                const list = col.querySelector('ul');
+                const isActive = col.classList.contains('active');
+
+                // Close other columns to keep it clean (accordion style)
+                document.querySelectorAll('.footer-col').forEach(c => {
+                    if (c !== col) {
+                        c.classList.remove('active');
+                        const otherList = c.querySelector('ul');
+                        if (otherList) otherList.style.maxHeight = null;
+                    }
+                });
+
+                col.classList.toggle('active');
+                if (list) {
+                    if (!isActive) {
+                        list.style.maxHeight = list.scrollHeight + "px";
+                    } else {
+                        list.style.maxHeight = null;
+                    }
+                }
+            });
+        });
     </script>
 
     <!-- Cal.com Embed JavaScript -->
