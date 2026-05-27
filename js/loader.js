@@ -109,7 +109,7 @@
         // Load navbar
         const navPlaceholder = document.getElementById('navbar-placeholder');
         if (navPlaceholder) {
-            const loaded = await loadComponent('navbar-placeholder', 'components/navbar.html');
+            const loaded = await loadComponent('navbar-placeholder', '/components/navbar.html');
             if (loaded) {
                 initNavbar();
                 
@@ -128,7 +128,7 @@
         // Load footer
         const footerPlaceholder = document.getElementById('footer-placeholder');
         if (footerPlaceholder) {
-            const loaded = await loadComponent('footer-placeholder', 'components/footer.html');
+            const loaded = await loadComponent('footer-placeholder', '/components/footer.html');
             if (loaded) {
                 initFooter();
             }
