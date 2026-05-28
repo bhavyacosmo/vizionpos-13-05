@@ -17,14 +17,8 @@
 </head>
 
 <body class="contact-page-body">
-    <!-- ─── TOP BAR ─── -->
-    <header class="top-bar">
-        <a href="/" class="top-bar__back" aria-label="Go back">
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
-        <h1 class="top-bar__title">Merchant Application</h1>
-        <div class="top-bar__spacer"></div>
-    </header>
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
 
     <!-- ===================== APPLICATION LAYOUT ===================== -->
     <main class="app-layout">
@@ -38,279 +32,230 @@
 
                 <div class="step-nav">
                     <button class="step-nav__item active" data-step="1">
-                        <span class="step-nav__icon"><i class="fa-solid fa-building"></i></span>
-                        <span class="step-nav__label">Business Info</span>
+                        <span class="step-nav__icon"><i class="fa-solid fa-address-book"></i></span>
+                        <span class="step-nav__label">Contact Details</span>
                         <span class="step-nav__check"><i class="fa-solid fa-circle-check"></i></span>
                     </button>
                     <button class="step-nav__item" data-step="2">
-                        <span class="step-nav__icon"><i class="fa-solid fa-user-tie"></i></span>
-                        <span class="step-nav__label">Owner Details</span>
+                        <span class="step-nav__icon"><i class="fa-solid fa-credit-card"></i></span>
+                        <span class="step-nav__label">Payment & Tax</span>
                         <span class="step-nav__check"><i class="fa-solid fa-circle-check"></i></span>
                     </button>
                     <button class="step-nav__item" data-step="3">
-                        <span class="step-nav__icon"><i class="fa-solid fa-landmark"></i></span>
-                        <span class="step-nav__label">Bank Details</span>
+                        <span class="step-nav__icon"><i class="fa-solid fa-file-invoice"></i></span>
+                        <span class="step-nav__label">Business Registry</span>
                         <span class="step-nav__check"><i class="fa-solid fa-circle-check"></i></span>
                     </button>
                     <button class="step-nav__item" data-step="4">
-                        <span class="step-nav__icon"><i class="fa-solid fa-file-arrow-up"></i></span>
-                        <span class="step-nav__label">Document Upload</span>
+                        <span class="step-nav__icon"><i class="fa-solid fa-id-card"></i></span>
+                        <span class="step-nav__label">Identity & Banking</span>
                         <span class="step-nav__check"><i class="fa-solid fa-circle-check"></i></span>
                     </button>
                     <button class="step-nav__item" data-step="5">
-                        <span class="step-nav__icon"><i class="fa-solid fa-clipboard-check"></i></span>
-                        <span class="step-nav__label">Final Review</span>
+                        <span class="step-nav__icon"><i class="fa-solid fa-images"></i></span>
+                        <span class="step-nav__label">Visuals & Review</span>
                         <span class="step-nav__check"><i class="fa-solid fa-circle-check"></i></span>
                     </button>
                 </div>
 
-                <!-- Trust Badges -->
-                <div class="sidebar-trust">
-                    <div class="trust-badge">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <span>PCI Compliant</span>
-                    </div>
-                    <div class="trust-badge">
-                        <i class="fa-solid fa-lock"></i>
-                        <span>SSL Secure</span>
-                    </div>
-                </div>
+               
             </div>
         </aside>
 
         <!-- RIGHT MAIN — Form Steps -->
         <section class="app-main">
-            <!-- ─── STEP 1: Business Info ─── -->
+            <!-- ─── STEP 1: Contact Details ─── -->
             <div class="form-step active" id="step-1">
                 <div class="form-card">
-                    <h1 class="form-card__title">Business Information</h1>
-                    <p class="form-card__subtitle">Tell us about your business so we can set up your VizionPOS account.</p>
+                    <h1 class="form-card__title">Contact Details</h1>
+                    <p class="form-card__subtitle">Provide your primary email and phone numbers for communication.</p>
 
                     <form class="wizard-form" id="form-step-1">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="business-name">Legal Business Name</label>
-                                <input type="text" id="business-name" placeholder="e.g., Sunrise Café LLC" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="dba-name">DBA Name <span class="optional">(if different)</span></label>
-                                <input type="text" id="dba-name" placeholder="e.g., Sunrise Café">
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="business-type">Business Type</label>
-                                <select id="business-type" required>
-                                    <option value="" disabled selected>Select business type</option>
-                                    <option>Restaurant</option>
-                                    <option>Retail Store</option>
-                                    <option>Coffee Shop</option>
-                                    <option>Food Truck</option>
-                                    <option>Bar & Pub</option>
-                                    <option>Salon / Spa</option>
-                                    <option>Other</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="ein">EIN / Tax ID</label>
-                                <input type="text" id="ein" placeholder="XX-XXXXXXX" required>
-                            </div>
-                        </div>
                         <div class="form-group">
-                            <label for="business-address">Business Address</label>
-                            <input type="text" id="business-address" placeholder="123 Main St, Suite 100" required>
+                            <label for="owner-email">Owner Email <span class="required">*</span></label>
+                            <input type="email" id="owner-email" placeholder="e.g., owner@yourbusiness.com" required>
                         </div>
-                        <div class="form-row form-row--three">
+                        <div class="form-row">
                             <div class="form-group">
-                                <label for="city">City</label>
-                                <input type="text" id="city" placeholder="New York" required>
+                                <label for="owner-phone">Owner Contact Number <span class="required">*</span></label>
+                                <input type="tel" id="owner-phone" placeholder="e.g., (555) 123-4567" required>
                             </div>
                             <div class="form-group">
-                                <label for="state">State</label>
-                                <select id="state" required>
-                                    <option value="" disabled selected>State</option>
-                                    <option>California</option>
-                                    <option>New York</option>
-                                    <option>Texas</option>
-                                    <option>Florida</option>
-                                    <option>Illinois</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="zip">ZIP Code</label>
-                                <input type="text" id="zip" placeholder="10001" required>
+                                <label for="business-phone">Business Phone Number <span class="optional">(Optional)</span></label>
+                                <input type="tel" id="business-phone" placeholder="e.g., (555) 987-6543">
                             </div>
                         </div>
                     </form>
                 </div>
             </div>
 
-            <!-- ─── STEP 2: Owner Details ─── -->
+            <!-- ─── STEP 2: Payment & Tax Setup ─── -->
             <div class="form-step" id="step-2">
                 <div class="form-card">
-                    <h1 class="form-card__title">Owner Details</h1>
-                    <p class="form-card__subtitle">We need to verify the identity of the primary business owner.</p>
+                    <h1 class="form-card__title">Payment & Tax Setup</h1>
+                    <p class="form-card__subtitle">Specify how your business accepts payments and verify owner details.</p>
 
                     <form class="wizard-form" id="form-step-2">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="owner-first">First Name</label>
-                                <input type="text" id="owner-first" placeholder="John" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="owner-last">Last Name</label>
-                                <input type="text" id="owner-last" placeholder="Smith" required>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="owner-email">Email Address</label>
-                                <input type="email" id="owner-email" placeholder="john@business.com" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="owner-phone">Phone Number</label>
-                                <input type="tel" id="owner-phone" placeholder="(555) 123-4567" required>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="owner-dob">Date of Birth</label>
-                                <input type="date" id="owner-dob" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="owner-ssn">Last 4 of SSN</label>
-                                <input type="text" id="owner-ssn" placeholder="XXXX" maxlength="4" required>
+                        <div class="form-group">
+                            <label>Mode of Payment <span class="required">*</span></label>
+                            <p class="field-hint">Select the payment processing model that applies to your business.</p>
+                            <div class="payment-mode-options">
+                                <label class="payment-mode-option">
+                                    <input type="radio" name="payment-mode" value="Online for website" required>
+                                    <span>Online for website</span>
+                                </label>
+                                <label class="payment-mode-option">
+                                    <input type="radio" name="payment-mode" value="Payment Links payment terminal for retails/kiosk/restaurant" required>
+                                    <span>Payment Links / payment terminal for retail/kiosk/restaurant</span>
+                                </label>
+                                <label class="payment-mode-option">
+                                    <input type="radio" name="payment-mode" value="Both" required>
+                                    <span>Both</span>
+                                </label>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="owner-address">Home Address</label>
-                            <input type="text" id="owner-address" placeholder="456 Oak Ave, Apt 2B" required>
+                            <label for="ssn">SSN <span class="required">*</span></label>
+                            <p class="field-hint">Your Social Security Number is securely encrypted for identity verification.</p>
+                            <input type="text" id="ssn" placeholder="XXX-XX-XXXX" required>
                         </div>
                     </form>
                 </div>
             </div>
 
-            <!-- ─── STEP 3: Bank Details ─── -->
+            <!-- ─── STEP 3: Business Registry ─── -->
             <div class="form-step" id="step-3">
                 <div class="form-card">
-                    <h1 class="form-card__title">Bank Details</h1>
-                    <p class="form-card__subtitle">Where should we send your daily batches? Please provide your business checking account details.</p>
+                    <h1 class="form-card__title">Business Registry</h1>
+                    <p class="form-card__subtitle">Please upload your business entity verification files.</p>
 
                     <form class="wizard-form" id="form-step-3">
                         <div class="form-group">
-                            <label for="bank-name">Bank Name</label>
-                            <input type="text" id="bank-name" placeholder="e.g., Chase Bank" required>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="routing">Routing Number <span class="hint">(9 Digits)</span></label>
-                                <input type="text" id="routing" placeholder="XXXXXXXXX" maxlength="9" required>
+                            <label>Certificate of Inc. (tax ID) or (SS4 Letter) <span class="required">*</span></label>
+                            <p class="field-hint">Upload up to 5 supported files: PDF, document, drawing, image, presentation, or spreadsheet. Max 10 MB per file.</p>
+                            <div class="upload-zone" id="inc-upload-zone">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <p><strong>Click to upload or drag and drop files</strong></p>
+                                <span class="upload-hint">PDF, DOC, XLS, PPT, JPG, PNG (Max 10MB/file, up to 5 files)</span>
+                                <input type="file" id="inc-doc" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" hidden>
                             </div>
-                            <div class="form-group">
-                                <label for="account-type">Account Type</label>
-                                <select id="account-type" required>
-                                    <option value="checking" selected>Checking (Recommended)</option>
-                                    <option value="savings">Savings</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="account-number">Account Number</label>
-                            <input type="text" id="account-number" placeholder="Enter account number" required>
+                            <div class="uploaded-files-list" id="inc-files-list"></div>
                         </div>
 
-                        <!-- Verification Document -->
                         <div class="form-group">
-                            <label>Verification Document</label>
-                            <p class="field-hint">Upload a Voided Check or Bank Letter to verify account ownership.</p>
+                            <label>FNS Certificate <span class="optional">(Optional)</span></label>
+                            <p class="field-hint">Upload 1 supported file: PDF, document, image, or presentation. Max 10 MB.</p>
+                            <div class="upload-zone" id="fns-upload-zone">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <p><strong>Click to upload or drag and drop a file</strong></p>
+                                <span class="upload-hint">PDF, DOC, PPT, JPG, PNG (Max 10MB)</span>
+                                <input type="file" id="fns-doc" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" hidden>
+                            </div>
+                            <div class="uploaded-files-list" id="fns-files-list"></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ─── STEP 4: Identity & Banking Setup ─── -->
+            <div class="form-step" id="step-4">
+                <div class="form-card">
+                    <h1 class="form-card__title">Identity & Banking Setup</h1>
+                    <p class="form-card__subtitle">Verify your home address identity and your merchant deposit account.</p>
+
+                    <form class="wizard-form" id="form-step-4">
+                        <div class="form-group">
+                            <label>Govt ID - includes home address <span class="required">*</span></label>
+                            <p class="field-hint">Driver's license, passport or state ID showing home address. Upload up to 5 supported files: PDF, document, or image. Max 10 MB per file.</p>
+                            <div class="upload-zone" id="id-upload-zone">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <p><strong>Click to upload or drag and drop files</strong></p>
+                                <span class="upload-hint">PDF, DOC, JPG, PNG (Max 10MB/file, up to 5 files)</span>
+                                <input type="file" id="id-doc" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" hidden>
+                            </div>
+                            <div class="uploaded-files-list" id="id-files-list"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Void check or bank letter (no personal accounts) <span class="required">*</span></label>
+                            <p class="field-hint">Verify your business checking deposit routing. Upload 1 supported file: PDF, document, drawing, image, presentation, or spreadsheet. Max 10 MB.</p>
                             <div class="upload-zone" id="bank-upload-zone">
                                 <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <p><strong>Click to upload or drag and drop</strong></p>
-                                <span class="upload-hint">PDF, JPG, or PNG (max. 10MB)</span>
-                                <input type="file" id="bank-doc" accept=".pdf,.jpg,.jpeg,.png" hidden>
+                                <p><strong>Click to upload or drag and drop a file</strong></p>
+                                <span class="upload-hint">PDF, DOC, XLS, PPT, JPG, PNG (Max 10MB)</span>
+                                <input type="file" id="bank-doc" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" hidden>
                             </div>
+                            <div class="uploaded-files-list" id="bank-files-list"></div>
                         </div>
 
-                        <!-- Security notice -->
                         <div class="security-notice">
                             <i class="fa-solid fa-shield-halved"></i>
                             <div>
                                 <strong>Bank-Level Security</strong>
-                                <p>Your sensitive financial information is encrypted using AES-256 and securely transmitted. We do not store full account numbers locally.</p>
+                                <p>All identity details and deposit documents are end-to-end encrypted using AES-256 protocols. Your documents are handled in complete compliance with PCI standards.</p>
                             </div>
                         </div>
                     </form>
                 </div>
             </div>
 
-            <!-- ─── STEP 4: Document Upload ─── -->
-            <div class="form-step" id="step-4">
-                <div class="form-card">
-                    <h1 class="form-card__title">Document Upload</h1>
-                    <p class="form-card__subtitle">Upload the required documents to complete your verification.</p>
-
-                    <form class="wizard-form" id="form-step-4">
-                        <div class="form-group">
-                            <label>Government-Issued ID</label>
-                            <p class="field-hint">Driver's License, Passport, or State ID (front & back).</p>
-                            <div class="upload-zone" id="id-upload-zone">
-                                <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <p><strong>Click to upload or drag and drop</strong></p>
-                                <span class="upload-hint">PDF, JPG, or PNG (max. 10MB)</span>
-                                <input type="file" id="id-doc" accept=".pdf,.jpg,.jpeg,.png" hidden>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label>Business License / Registration</label>
-                            <p class="field-hint">Articles of Incorporation, LLC certificate, or DBA filing.</p>
-                            <div class="upload-zone" id="license-upload-zone">
-                                <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <p><strong>Click to upload or drag and drop</strong></p>
-                                <span class="upload-hint">PDF, JPG, or PNG (max. 10MB)</span>
-                                <input type="file" id="license-doc" accept=".pdf,.jpg,.jpeg,.png" hidden>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-
-            <!-- ─── STEP 5: Final Review ─── -->
+            <!-- ─── STEP 5: Visuals & Review ─── -->
             <div class="form-step" id="step-5">
                 <div class="form-card">
-                    <h1 class="form-card__title">Final Review</h1>
-                    <p class="form-card__subtitle">Please review your information before submitting your merchant application.</p>
+                    <h1 class="form-card__title">Visuals & Review</h1>
+                    <p class="form-card__subtitle">Upload store photos and confirm your entries are correct before submitting.</p>
+
+                    <div class="wizard-form">
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label>Picture of outside of business and inside <span class="optional">(Optional)</span></label>
+                            <p class="field-hint">Upload 1 supported file showing your business exterior or interior layout. Max 10 MB.</p>
+                            <div class="upload-zone" id="pic-upload-zone">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <p><strong>Click to upload or drag and drop a photo</strong></p>
+                                <span class="upload-hint">PDF, DOC, JPG, PNG (Max 10MB)</span>
+                                <input type="file" id="pic-doc" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" hidden>
+                            </div>
+                            <div class="uploaded-files-list" id="pic-files-list"></div>
+                        </div>
+                    </div>
 
                     <div class="review-section">
+                        <h2 class="form-card__title" style="font-size: 1.2rem; margin-bottom: 1rem; border-top: 1px solid #e8ecf1; padding-top: 1.5rem;">Review Application Details</h2>
+                        
                         <div class="review-block">
                             <div class="review-block__header">
-                                <h3><i class="fa-solid fa-building"></i> Business Information</h3>
+                                <h3><i class="fa-solid fa-address-book"></i> Contact Details</h3>
                                 <button class="edit-link" data-goto="1">Edit</button>
                             </div>
                             <div class="review-block__body">
-                                <div class="review-item"><span class="review-label">Business Name</span><span class="review-value" id="rev-biz-name">—</span></div>
-                                <div class="review-item"><span class="review-label">Business Type</span><span class="review-value" id="rev-biz-type">—</span></div>
-                                <div class="review-item"><span class="review-label">Address</span><span class="review-value" id="rev-biz-addr">—</span></div>
+                                <div class="review-item"><span class="review-label">Owner Email</span><span class="review-value" id="rev-email">—</span></div>
+                                <div class="review-item"><span class="review-label">Owner Contact Number</span><span class="review-value" id="rev-phone">—</span></div>
+                                <div class="review-item"><span class="review-label">Business Phone Number</span><span class="review-value" id="rev-biz-phone">—</span></div>
                             </div>
                         </div>
+
                         <div class="review-block">
                             <div class="review-block__header">
-                                <h3><i class="fa-solid fa-user-tie"></i> Owner Details</h3>
+                                <h3><i class="fa-solid fa-credit-card"></i> Payment & Tax</h3>
                                 <button class="edit-link" data-goto="2">Edit</button>
                             </div>
                             <div class="review-block__body">
-                                <div class="review-item"><span class="review-label">Name</span><span class="review-value" id="rev-owner-name">—</span></div>
-                                <div class="review-item"><span class="review-label">Email</span><span class="review-value" id="rev-owner-email">—</span></div>
-                                <div class="review-item"><span class="review-label">Phone</span><span class="review-value" id="rev-owner-phone">—</span></div>
+                                <div class="review-item"><span class="review-label">Mode of Payment</span><span class="review-value" id="rev-pay-mode">—</span></div>
+                                <div class="review-item"><span class="review-label">SSN</span><span class="review-value" id="rev-ssn">—</span></div>
                             </div>
                         </div>
+
                         <div class="review-block">
                             <div class="review-block__header">
-                                <h3><i class="fa-solid fa-landmark"></i> Bank Details</h3>
-                                <button class="edit-link" data-goto="3">Edit</button>
+                                <h3><i class="fa-solid fa-file-shield"></i> Document Verification</h3>
+                                <button class="edit-link" data-goto="3">Edit Documents</button>
                             </div>
                             <div class="review-block__body">
-                                <div class="review-item"><span class="review-label">Bank</span><span class="review-value" id="rev-bank-name">—</span></div>
-                                <div class="review-item"><span class="review-label">Account Type</span><span class="review-value" id="rev-acct-type">—</span></div>
+                                <div class="review-item"><span class="review-label">Certificate of Inc. / SS4</span><span class="review-value" id="rev-inc-docs">—</span></div>
+                                <div class="review-item"><span class="review-label">FNS Certificate</span><span class="review-value" id="rev-fns-docs">—</span></div>
+                                <div class="review-item"><span class="review-label">Government ID</span><span class="review-value" id="rev-id-docs">—</span></div>
+                                <div class="review-item"><span class="review-label">Voided Check / Bank Letter</span><span class="review-value" id="rev-bank-docs">—</span></div>
+                                <div class="review-item"><span class="review-label">Store Photos</span><span class="review-value" id="rev-pic-docs">—</span></div>
                             </div>
                         </div>
                     </div>
@@ -343,6 +288,9 @@
         <p>&copy; 2026 VizionPOS. All rights reserved.</p>
     </footer>
 
+    <!-- Component Loader -->
+    <script src="/js/loader.js"></script>
+
     <!-- Wizard Logic -->
     <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -354,6 +302,23 @@
         const stepNum = document.getElementById('current-step-num');
         let current = 1;
         const total = steps.length;
+
+        // File states: inc (multiple 5), fns (single 1), id (multiple 5), bank (single 1), pic (single 1)
+        const fileStates = {
+            inc: [],
+            fns: [],
+            id: [],
+            bank: [],
+            pic: []
+        };
+
+        const fileConfigs = {
+            inc: { multiple: true, limit: 5, label: "Certificate of Inc. / SS4 Letter" },
+            fns: { multiple: false, limit: 1, label: "FNS Certificate" },
+            id: { multiple: true, limit: 5, label: "Government ID" },
+            bank: { multiple: false, limit: 1, label: "Voided Check / Bank Letter" },
+            pic: { multiple: false, limit: 1, label: "Store Photo" }
+        };
 
         function goTo(n) {
             // Mark previous step as completed if moving forward
@@ -386,14 +351,81 @@
             document.querySelector('.app-main').scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        btnNext.addEventListener('click', () => { if (current < total) goTo(current + 1); });
-        btnBack.addEventListener('click', () => { if (current > 1) goTo(current - 1); });
+        // Validate step fields before going forward
+        function validateStep(stepIdx) {
+            const stepEl = document.getElementById(`step-${stepIdx}`);
+            const inputs = stepEl.querySelectorAll('input[required], select[required], textarea[required]');
+            let valid = true;
 
-        // Sidebar nav click
+            inputs.forEach(input => {
+                if (!input.checkValidity()) {
+                    input.reportValidity();
+                    valid = false;
+                }
+            });
+
+            if (!valid) return false;
+
+            // Step 2 Radio Validation
+            if (stepIdx === 2) {
+                const modeVal = document.querySelector('input[name="payment-mode"]:checked');
+                if (!modeVal) {
+                    alert('Please select a Mode of Payment.');
+                    return false;
+                }
+            }
+
+            // Step 3 File Validation (Certificate of Inc is required)
+            if (stepIdx === 3) {
+                if (fileStates.inc.length === 0) {
+                    alert('Please upload at least one Certificate of Incorporation (tax ID) or SS4 Letter.');
+                    return false;
+                }
+            }
+
+            // Step 4 File Validation (Govt ID and Bank Doc are required)
+            if (stepIdx === 4) {
+                if (fileStates.id.length === 0) {
+                    alert('Please upload at least one Government-Issued ID.');
+                    return false;
+                }
+                if (fileStates.bank.length === 0) {
+                    alert('Please upload a Voided Check or Bank Letter.');
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        btnNext.addEventListener('click', () => {
+            if (validateStep(current)) {
+                if (current < total) goTo(current + 1);
+            }
+        });
+
+        btnBack.addEventListener('click', () => {
+            if (current > 1) goTo(current - 1);
+        });
+
+        // Sidebar nav click (with validation)
         navItems.forEach(item => {
             item.addEventListener('click', () => {
                 const target = parseInt(item.dataset.step);
-                goTo(target);
+                if (target < current) {
+                    // Can always go backward
+                    goTo(target);
+                } else if (target > current) {
+                    // Validate intermediate steps to go forward
+                    let canGo = true;
+                    for (let s = current; s < target; s++) {
+                        if (!validateStep(s)) {
+                            canGo = false;
+                            break;
+                        }
+                    }
+                    if (canGo) goTo(target);
+                }
             });
         });
 
@@ -402,52 +434,164 @@
             btn.addEventListener('click', () => goTo(parseInt(btn.dataset.goto)));
         });
 
-        // Submit
+        // Submit Action
         btnSubmit.addEventListener('click', () => {
             const agreed = document.getElementById('agree-terms').checked;
             if (!agreed) {
                 alert('Please agree to the Terms of Service and Privacy Policy.');
                 return;
             }
-            alert('🎉 Application submitted successfully! We\'ll be in touch within 1-2 business days.');
+            alert('🎉 Application submitted successfully! We\'ll review your details and documents and get in touch within 1-2 business days.');
         });
+
+        // Masking SSN for display
+        function maskSSN(val) {
+            if (!val) return '—';
+            const digits = val.replace(/\D/g, '');
+            if (digits.length >= 4) {
+                return `***-**-${digits.slice(-4)}`;
+            }
+            return '***-**-****';
+        }
 
         // Populate review
         function populateReview() {
-            document.getElementById('rev-biz-name').textContent = document.getElementById('business-name').value || '—';
-            document.getElementById('rev-biz-type').textContent = document.getElementById('business-type').value || '—';
-            const addr = [document.getElementById('business-address').value, document.getElementById('city').value, document.getElementById('state').value, document.getElementById('zip').value].filter(Boolean).join(', ');
-            document.getElementById('rev-biz-addr').textContent = addr || '—';
-            document.getElementById('rev-owner-name').textContent = [document.getElementById('owner-first').value, document.getElementById('owner-last').value].filter(Boolean).join(' ') || '—';
-            document.getElementById('rev-owner-email').textContent = document.getElementById('owner-email').value || '—';
-            document.getElementById('rev-owner-phone').textContent = document.getElementById('owner-phone').value || '—';
-            document.getElementById('rev-bank-name').textContent = document.getElementById('bank-name').value || '—';
-            document.getElementById('rev-acct-type').textContent = document.getElementById('account-type').value || '—';
+            document.getElementById('rev-email').textContent = document.getElementById('owner-email').value || '—';
+            document.getElementById('rev-phone').textContent = document.getElementById('owner-phone').value || '—';
+            document.getElementById('rev-biz-phone').textContent = document.getElementById('business-phone').value || 'Not provided';
+            
+            const selectedMode = document.querySelector('input[name="payment-mode"]:checked');
+            document.getElementById('rev-pay-mode').textContent = selectedMode ? selectedMode.value : '—';
+            document.getElementById('rev-ssn').textContent = maskSSN(document.getElementById('ssn').value);
+
+            // Set file upload status/lists
+            document.getElementById('rev-inc-docs').textContent = fileStates.inc.length > 0 
+                ? fileStates.inc.map(f => f.name).join(', ') 
+                : '—';
+            document.getElementById('rev-fns-docs').textContent = fileStates.fns.length > 0 
+                ? fileStates.fns[0].name 
+                : 'Not uploaded';
+            document.getElementById('rev-id-docs').textContent = fileStates.id.length > 0 
+                ? fileStates.id.map(f => f.name).join(', ') 
+                : '—';
+            document.getElementById('rev-bank-docs').textContent = fileStates.bank.length > 0 
+                ? fileStates.bank[0].name 
+                : '—';
+            document.getElementById('rev-pic-docs').textContent = fileStates.pic.length > 0 
+                ? fileStates.pic[0].name 
+                : 'Not uploaded';
         }
 
-        // Upload zone click-to-browse
-        document.querySelectorAll('.upload-zone').forEach(zone => {
-            zone.addEventListener('click', () => {
-                const input = zone.querySelector('input[type="file"]');
-                if (input) input.click();
-            });
-            zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
-            zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
-            zone.addEventListener('drop', (e) => {
-                e.preventDefault();
-                zone.classList.remove('dragover');
-                const file = e.dataTransfer.files[0];
-                if (file) {
-                    zone.querySelector('p strong').textContent = file.name;
-                    zone.classList.add('has-file');
+        // Handle file lists rendering
+        function renderFilesList(key) {
+            const listDiv = document.getElementById(`${key}-files-list`);
+            const zone = document.getElementById(`${key}-upload-zone`);
+            const config = fileConfigs[key];
+            listDiv.innerHTML = '';
+
+            if (fileStates[key].length > 0) {
+                zone.classList.add('has-file');
+                zone.querySelector('p strong').textContent = config.multiple 
+                    ? `${fileStates[key].length} files selected` 
+                    : fileStates[key][0].name;
+
+                fileStates[key].forEach((file, index) => {
+                    const tag = document.createElement('div');
+                    tag.className = 'file-tag';
+                    tag.innerHTML = `
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span class="file-tag__name" title="${file.name}">${file.name}</span>
+                        <button type="button" class="file-tag__remove" data-key="${key}" data-index="${index}">&times;</button>
+                    `;
+                    listDiv.appendChild(tag);
+                });
+
+                // Attach file remove listeners
+                listDiv.querySelectorAll('.file-tag__remove').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation(); // prevent opening file browser dialog
+                        const key = btn.dataset.key;
+                        const index = parseInt(btn.dataset.index);
+                        fileStates[key].splice(index, 1);
+                        renderFilesList(key);
+                    });
+                });
+            } else {
+                zone.classList.remove('has-file');
+                zone.querySelector('p strong').textContent = config.multiple 
+                    ? 'Click to upload or drag and drop files' 
+                    : 'Click to upload or drag and drop a file';
+            }
+        }
+
+        // Add file helper
+        function addFiles(key, files) {
+            const config = fileConfigs[key];
+            const validFiles = Array.from(files).filter(file => {
+                const maxMB = 10;
+                if (file.size > maxMB * 1024 * 1024) {
+                    alert(`File ${file.name} exceeds ${maxMB}MB limit.`);
+                    return false;
                 }
+                return true;
             });
-            const input = zone.querySelector('input[type="file"]');
-            if (input) {
+
+            if (config.multiple) {
+                const remaining = config.limit - fileStates[key].length;
+                if (validFiles.length > remaining) {
+                    alert(`You can only upload up to ${config.limit} files for this field.`);
+                }
+                const sliceFiles = validFiles.slice(0, remaining);
+                fileStates[key] = [...fileStates[key], ...sliceFiles];
+            } else {
+                if (validFiles.length > 0) {
+                    fileStates[key] = [validFiles[0]];
+                }
+            }
+
+            renderFilesList(key);
+        }
+
+        // Setup dropzones
+        const keys = ['inc', 'fns', 'id', 'bank', 'pic'];
+        keys.forEach(key => {
+            const zone = document.getElementById(`${key}-upload-zone`);
+            const input = document.getElementById(`${key}-doc`);
+
+            if (zone && input) {
+                // Click to browse
+                zone.addEventListener('click', () => {
+                    input.click();
+                });
+
+                // Prevent input click from propagating
+                input.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                });
+
+                // File input change
                 input.addEventListener('change', () => {
-                    if (input.files[0]) {
-                        zone.querySelector('p strong').textContent = input.files[0].name;
-                        zone.classList.add('has-file');
+                    if (input.files.length > 0) {
+                        addFiles(key, input.files);
+                        input.value = ''; // Reset so same file can be re-selected if deleted
+                    }
+                });
+
+                // Drag & Drop events
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('dragover');
+                });
+
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('dragover');
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('dragover');
+                    if (e.dataTransfer.files.length > 0) {
+                        addFiles(key, e.dataTransfer.files);
                     }
                 });
             }

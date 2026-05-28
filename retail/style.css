@@ -3,6 +3,10 @@
    ========================================================================== */
 
 .retail-page {
+    --primary: #308e98;
+    --secondary: #19828e;
+    --accent: #0a425d;
+    --lime: #308e98;
     background-color: var(--bg-light);
 }
 
@@ -728,10 +732,10 @@
 
 /* Stats Section */
 .retail-stats {
-    background: var(--bg-dark);
+    background: var(--bg-light);
     padding: 80px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .retail-stats .stats-grid {
@@ -748,12 +752,11 @@
 .retail-stats .stat-num {
     font-size: 3.5rem;
     font-weight: 900;
-    color: var(--accent);
+    color: var(--primary);
     margin-bottom: 0.5rem;
     line-height: 1;
     font-family: 'Geist', sans-serif;
     letter-spacing: -0.03em;
-    text-shadow: 0 0 20px rgba(48, 142, 152, 0.25);
 }
 
 .retail-stats .stat-label {
@@ -761,7 +764,7 @@
     text-transform: uppercase;
     font-weight: 800;
     letter-spacing: 0.1em;
-    color: rgba(255, 255, 255, 0.7);
+    color: #666;
 }
 
 /* Built for your type of store */
@@ -986,28 +989,62 @@
 /* FAQ Accordion Section */
 .retail-faq {
     background: #ffffff;
+    padding: 120px 0;
+}
+
+@media (min-width: 992px) {
+    .retail-faq .container {
+        display: grid;
+        grid-template-columns: 1fr 1.6fr;
+        gap: 5rem;
+        align-items: start;
+    }
+    .retail-faq .section-header {
+        text-align: left;
+        margin: 0;
+        position: sticky;
+        top: 150px;
+    }
+}
+
+.retail-faq .section-header .section-tag,
+.retail-faq .section-header p {
+    display: none;
+}
+
+.retail-faq .section-header h2 {
+    text-transform: uppercase;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    text-align: left;
+    margin: 0;
 }
 
 .retail-faq .faq-accordion-wrapper {
-    max-width: 800px;
-    margin: 0 auto;
+    width: 100%;
+    margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0;
 }
 
 .retail-faq .faq-item {
-    border-radius: 16px;
-    background: var(--bg-light);
-    border: 1px solid rgba(0, 0, 0, 0.02);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 0;
     overflow: hidden;
     transition: var(--transition);
 }
 
-.retail-faq .faq-item.active {
-    background: #ffffff;
-    border-color: rgba(48, 142, 152, 0.15);
-    box-shadow: 0 10px 25px rgba(0, 45, 66, 0.03);
+.retail-faq .faq-item.active,
+.retail-faq .faq-item:hover {
+    background: transparent;
+    border-bottom-color: rgba(0, 0, 0, 0.15);
+    box-shadow: none;
 }
 
 .retail-faq .faq-question {
@@ -1015,29 +1052,41 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem 2rem;
+    padding: 1.6rem 0;
     background: transparent;
     border: none;
     cursor: pointer;
     text-align: left;
     font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--primary);
+    font-weight: 600;
+    color: var(--accent);
     transition: var(--transition);
 }
 
 .retail-faq .faq-question:hover {
-    color: var(--secondary);
+    color: var(--primary);
 }
 
-.retail-faq .faq-chevron {
-    font-size: 0.95rem;
-    color: var(--secondary);
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.retail-faq .faq-icon {
+    width: auto;
+    height: auto;
+    background: none !important;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
 }
 
-.retail-faq .faq-item.active .faq-chevron {
-    transform: rotate(180deg);
+.retail-faq .faq-question:hover .faq-icon {
+    color: var(--primary);
+}
+
+.retail-faq .faq-item.active .faq-icon {
+    transform: rotate(45deg);
+    color: var(--primary);
 }
 
 .retail-faq .faq-answer {
@@ -1047,58 +1096,129 @@
 }
 
 .retail-faq .faq-answer p {
-    padding: 0 2rem 1.8rem 2rem;
+    padding: 0 0 1.6rem 0;
     font-size: 0.95rem;
     line-height: 1.6;
     color: #555;
+    margin: 0;
 }
 
 /* Closing CTA Section */
 .retail-closing-cta {
     position: relative;
-    background: radial-gradient(circle at 10% 80%, rgba(48, 142, 152, 0.2) 0%, transparent 40%),
-        radial-gradient(circle at 90% 20%, rgba(48, 142, 152, 0.08) 0%, transparent 40%),
-        linear-gradient(135deg, var(--primary) 0%, var(--bg-dark) 100%);
-    color: white;
-    text-align: center;
+    padding: 8rem 0;
+    background: linear-gradient(135deg, rgba(10, 66, 93, 0.9) 0%, rgba(0, 26, 38, 0.95) 100%), 
+                url('retail_cta_bg.png') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #ffffff;
     overflow: hidden;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-.retail-closing-cta .cta-glow {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 600px;
-    height: 250px;
-    background: radial-gradient(circle, rgba(48, 142, 152, 0.2) 0%, transparent 70%);
-    filter: blur(50px);
-    pointer-events: none;
-}
-
-.retail-closing-cta .container {
+.retail-closing-cta .container.retail-cta__grid {
     position: relative;
     z-index: 2;
-    max-width: 800px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 4rem;
+    align-items: center;
+    text-align: left;
 }
 
 .retail-closing-cta h2 {
-    font-size: 2.8rem;
-    font-weight: 900;
-    line-height: 1.15;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.2;
     margin-bottom: 1.5rem;
+    color: #ffffff;
+    text-align: left;
+}
+
+.retail-closing-cta h2 .highlight-text {
+    color: var(--primary);
+    display: inline-block;
 }
 
 .retail-closing-cta p {
-    font-size: 1.15rem;
-    line-height: 1.6;
+    font-size: 1.2rem;
+    line-height: 1.7;
     color: rgba(255, 255, 255, 0.85);
-    margin-bottom: 2.5rem;
+    margin-bottom: 0;
+    max-width: none;
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
 }
 
 .retail-closing-cta .cta-actions {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
+}
+
+@media (max-width: 991px) {
+    .retail-closing-cta .container.retail-cta__grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+    }
+    .retail-closing-cta h2 {
+        text-align: center;
+    }
+    .retail-closing-cta p {
+        text-align: center;
+    }
+    .retail-closing-cta .cta-actions {
+        justify-content: center;
+    }
+}
+
+.retail-closing-cta .cta-btn.yellow {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 1.1rem 2.8rem;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border-radius: 50px;
+    box-shadow: 0 10px 25px rgba(48, 142, 152, 0.3);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.retail-closing-cta .cta-btn.yellow:hover {
+    background: #ffffff;
+    color: var(--accent);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(48, 142, 152, 0.5);
+}
+
+/* Premium Scroll Reveal Animation Rules specifically for Closing CTA */
+.retail-closing-cta .reveal-element {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s cubic-bezier(0.165, 0.84, 0.44, 1),
+                transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    will-change: opacity, transform;
+}
+
+.retail-closing-cta .reveal-element.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.retail-closing-cta h2.reveal-element {
+    transition-delay: 0.1s;
+}
+
+.retail-closing-cta p.reveal-element {
+    transition-delay: 0.25s;
+}
+
+.retail-closing-cta .cta-actions.reveal-element {
+    transition-delay: 0.4s;
 }
 
 /* Mobile Responsiveness Override */
@@ -1266,11 +1386,17 @@
         font-size: 0.85rem;
     }
 
+    .retail-closing-cta {
+        background-attachment: scroll;
+        padding: 5rem 0;
+    }
+
     .retail-closing-cta h2 {
-        font-size: 1.95rem;
+        font-size: 2rem;
     }
 
     .retail-closing-cta p {
         font-size: 1rem;
+        padding: 0 1rem;
     }
 }

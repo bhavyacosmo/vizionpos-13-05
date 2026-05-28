@@ -113,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.set('.rst-hero__desc', { opacity: 0, y: 20 });
     gsap.set('.rst-hero__actions', { opacity: 0, y: 20 });
     gsap.set('.rst-hero__scroll-indicator', { opacity: 0 });
+    gsap.set('.rst-stat-card', { opacity: 0, y: 30 });
 
     // Hero Timeline
     const heroTl = gsap.timeline({ delay: 0.3 });
@@ -150,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
     revealOnScroll('.rst-features .gsap-reveal-up', { duration: 0.8 });
 
     // Feature row reveals — each row triggered individually
-    document.querySelectorAll('.rst-feature-row').forEach(row => {
+    document.querySelectorAll('.rst-feat-row').forEach(row => {
         const lefts = row.querySelectorAll('.gsap-reveal-left');
         const rights = row.querySelectorAll('.gsap-reveal-right');
         lefts.forEach(el => {
@@ -252,14 +253,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // CTA
-    const ctaContainer = document.querySelector('.rst-cta .gsap-reveal-up');
-    if (ctaContainer) {
+    // CTA Staggered Reveals
+    const ctaReveals = gsap.utils.toArray('.rst-cta .gsap-reveal-up-cta');
+    if (ctaReveals.length > 0) {
+        gsap.set(ctaReveals, { opacity: 0, y: 40 });
         ScrollTrigger.create({
-            trigger: ctaContainer,
+            trigger: '.rst-cta',
             start: 'top 80%',
             once: true,
-            onEnter: () => gsap.to(ctaContainer, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' })
+            onEnter: () => {
+                gsap.to(ctaReveals, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.2,
+                    ease: 'power3.out',
+                    stagger: 0.15
+                });
+            }
         });
     }
 

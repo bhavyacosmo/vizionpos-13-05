@@ -8,58 +8,11 @@
     background: #f5f7fa;
 }
 
-/* ─── TOP BAR ─── */
-.top-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 56px;
-    background: #ffffff;
-    border-bottom: 1px solid #e8ecf1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 1.5rem;
-    z-index: 100;
-}
-
-.top-bar__back {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f0f4f8;
-    color: #475569;
-    font-size: 0.9rem;
-    transition: all 0.25s ease;
-    text-decoration: none;
-}
-
-.top-bar__back:hover {
-    background: #e2e8f0;
-    color: #0a425d;
-}
-
-.top-bar__title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #0f172a;
-    text-transform: none;
-    letter-spacing: -0.01em;
-}
-
-.top-bar__spacer {
-    width: 36px; /* matches back button for centering */
-}
-
 /* ─── Application Layout ─── */
 .app-layout {
     display: flex;
-    min-height: calc(100vh - 56px);
-    margin-top: 56px;
+    min-height: calc(100vh - 120px);
+    margin-top: 120px; /* space for fixed navbar */
 }
 
 /* ─── LEFT SIDEBAR ─── */
@@ -69,8 +22,8 @@
     background: #ffffff;
     border-right: 1px solid #e8ecf1;
     position: sticky;
-    top: 56px;
-    height: calc(100vh - 56px);
+    top: 120px;
+    height: calc(100vh - 120px);
     overflow-y: auto;
     z-index: 10;
 }
@@ -221,7 +174,7 @@
     flex: 1;
     padding: 2.5rem 3rem;
     overflow-y: auto;
-    max-height: calc(100vh - 56px);
+    max-height: calc(100vh - 120px);
 }
 
 /* Form Step Visibility */
@@ -631,7 +584,7 @@
 @media (max-width: 768px) {
     .app-layout {
         flex-direction: column;
-        margin-top: 56px;
+        margin-top: 70px;
     }
 
     .app-sidebar {
@@ -742,3 +695,118 @@
         border-radius: 8px;
     }
 }
+
+/* ─── PAYMENT MODE OPTIONS ─── */
+.payment-mode-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.payment-mode-option {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.2rem;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.payment-mode-option:hover {
+    border-color: #19828e;
+    background: rgba(25, 130, 142, 0.02);
+}
+
+.payment-mode-option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #19828e;
+    flex-shrink: 0;
+    cursor: pointer;
+    margin: 0;
+}
+
+.payment-mode-option span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #334155;
+    line-height: 1.4;
+}
+
+.payment-mode-option:has(input[type="radio"]:checked) {
+    border-color: #19828e;
+    background: rgba(25, 130, 142, 0.04);
+    box-shadow: 0 0 0 3px rgba(25, 130, 142, 0.08);
+}
+
+/* ─── FILE UPLOAD LIST TAGS ─── */
+.uploaded-files-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.file-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 0.4rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: #475569;
+    animation: fileTagFade 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fileTagFade {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.file-tag i {
+    color: #19828e;
+    font-size: 0.85rem;
+}
+
+.file-tag__name {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.file-tag__remove {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.15rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 0.15rem;
+    margin-left: 0.15rem;
+    font-family: Arial, sans-serif;
+    transition: color 0.2s;
+}
+
+.file-tag__remove:hover {
+    color: #ef4444;
+}
+
+.required {
+    color: #ef4444;
+    margin-left: 0.15rem;
+}
+

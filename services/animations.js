@@ -333,14 +333,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // CTA section
-    const ctaContainer = document.querySelector('.svc-cta .gsap-reveal-up');
-    if (ctaContainer) {
+    // CTA Staggered Reveals
+    const ctaReveals = gsap.utils.toArray('.svc-cta .gsap-reveal-up-cta');
+    if (ctaReveals.length > 0) {
+        gsap.set(ctaReveals, { opacity: 0, y: 40 });
         ScrollTrigger.create({
-            trigger: ctaContainer,
+            trigger: '.svc-cta',
             start: 'top 80%',
             once: true,
-            onEnter: () => gsap.to(ctaContainer, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' })
+            onEnter: () => {
+                gsap.to(ctaReveals, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.2,
+                    ease: 'power3.out',
+                    stagger: 0.15
+                });
+            }
         });
     }
 
