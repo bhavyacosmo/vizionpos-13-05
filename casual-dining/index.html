@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casual Dining POS System | Serve More | VizionPOS</title>
+    <meta name="description"
+        content="A casual dining POS system with QR menus, tableside ordering, and delivery sync. Serve more, spend less on labor. Book a free demo today.">
+    <link rel="canonical" href="https://vizionpos.com/casual-dining">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="casual-dining-page">
+    <!-- Page Scroll Progress Bar -->
+    <div class="page-scroll-progress-line-wrapper">
+        <div class="page-scroll-progress-line"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="casual-hero">
+        <div class="casual-hero__bg" style="background-image: url('cd_hero_bg.png');"></div>
+        <div class="casual-hero__overlay"></div>
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <!-- Floating gradient orbs -->
+        <div class="casual-hero__orb orb-1"></div>
+        <div class="casual-hero__orb orb-2"></div>
+        <div class="casual-hero__orb orb-3"></div>
+
+        <div class="container casual-hero__container">
+            <div class="casual-hero__content">
+                <div class="casual-hero__badge">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span>VizionPOS Casual Dining Solution</span>
+                </div>
+                <h1 class="casual-hero__h1">
+                    The Casual Dining POS <br>
+                    System That Helps You <br>
+                    <span class="casual-hero__accent-text">Serve More for Less</span>
+                </h1>
+                <p class="casual-hero__desc">
+                    Speed up every table with QR menus, tableside ordering, and instant delivery sync.
+                </p>
+            </div>
+            <div class="casual-hero__actions">
+                <button class="cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== INTRO / PROBLEM SECTION ===================== -->
+    <section class="casual-intro" id="casual-intro">
+        <div class="casual-intro__inner">
+            <!-- Left: Bold headline + text -->
+            <div class="casual-intro__text gsap-reveal-left">
+                <span class="casual-section-tag">Volume &amp; Value</span>
+                <h2 class="casual-intro__heading">
+                    Casual dining lives <span class="casual-heading-teal">on volume and value.</span>
+                </h2>
+                <div class="casual-intro__trust-ticker">
+                    <div class="casual-trust-badge active">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>No setup fee</span>
+                    </div>
+                    <div class="casual-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Free onboarding</span>
+                    </div>
+                    <div class="casual-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Works offline</span>
+                    </div>
+                </div>
+                <p>Tight margins mean every wasted minute and every overstaffed shift eats into profit. When servers are stuck running back and forth to a terminal, tables wait, tickets pile up, and labor costs climb.</p>
+                <p>VizionPOS is the casual dining POS system built to do more with less. Whether you run a family restaurant, a sports bar, or a neighborhood favorite, our casual restaurant point of sale speeds up service with QR code menus, handheld tableside ordering, and fast ticket printing straight to the kitchen. Add native delivery integration and real-time reporting, and VizionPOS helps you serve more guests, reduce labor costs, and keep your tables turning all day long.</p>
+            </div>
+            <!-- Right: Interactive QR Menu & Ticket simulator widget -->
+            <div class="casual-intro__visual gsap-reveal-right">
+                <div class="qr-simulator-widget">
+                    <div class="qr-simulator-widget__header">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <span>Interactive QR Menu Simulator</span>
+                    </div>
+                    <div class="qr-simulator-widget__body">
+                        <!-- Left: Mock Mobile Screen -->
+                        <div class="mock-phone">
+                            <div class="phone-bar">
+                                <span class="phone-time">12:30 PM</span>
+                                <span class="phone-icons"><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-three-quarters"></i></span>
+                            </div>
+                            <div class="phone-screen">
+                                <div class="menu-header">
+                                    <div class="menu-brand">Vizion Café &amp; Bistro</div>
+                                    <div class="menu-table">Table #12</div>
+                                </div>
+                                <div class="menu-items">
+                                    <div class="menu-item" data-id="burger" data-name="Bistro Cheeseburger" data-price="14.00">
+                                        <div class="item-info">
+                                            <strong>Cheeseburger</strong>
+                                            <span>$14.00</span>
+                                        </div>
+                                        <button class="add-to-cart-btn"><i class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                    <div class="menu-item" data-id="fries" data-name="Truffle Fries" data-price="6.50">
+                                        <div class="item-info">
+                                            <strong>Truffle Fries</strong>
+                                            <span>$6.50</span>
+                                        </div>
+                                        <button class="add-to-cart-btn"><i class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                    <div class="menu-item" data-id="beer" data-name="Craft IPA Beer" data-price="8.00">
+                                        <div class="item-info">
+                                            <strong>Craft IPA Beer</strong>
+                                            <span>$8.00</span>
+                                        </div>
+                                        <button class="add-to-cart-btn"><i class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="menu-cart-row">
+                                    <div class="cart-total">Total: <strong id="cart-sum">$0.00</strong></div>
+                                    <button class="menu-send-btn" id="send-order-kitchen" disabled>Send Order</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Mock Printer -->
+                        <div class="mock-printer">
+                            <div class="printer-body">
+                                <div class="printer-feed"></div>
+                                <div class="printer-slot"></div>
+                            </div>
+                            <div class="printed-ticket-wrapper">
+                                <div class="printed-ticket" id="kitchen-ticket">
+                                    <div class="ticket-header">
+                                        <strong>KITCHEN ORDER</strong>
+                                        <span id="ticket-time">12:30:15</span>
+                                    </div>
+                                    <div class="ticket-table">Table #12</div>
+                                    <div class="ticket-divider"></div>
+                                    <div class="ticket-items" id="ticket-items-list">
+                                        <!-- Items populate here -->
+                                        <div class="empty-ticket-text">Add items on the phone and press "Send Order" to print kitchen ticket!</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES — EXPANDING ACCORDION GRID ===================== -->
+    <section class="fd-features" id="casual-features">
+        <div class="container">
+            <div class="fd-features__header gsap-reveal-up">
+                <span class="fd-section-tag">POS Features</span>
+                <h2 class="fd-features__title">Everything Your Restaurant Needs, <span class="fd-features__title-accent">One Tap Away</span></h2>
+                <p class="fd-features__subtitle">From contactless QR ordering to instant ticket routing — discover the tools designed to keep your tables turning and labor costs low.</p>
+            </div>
+
+            <div class="fd-accordion-grid gsap-reveal-up">
+                <!-- Panel 1: QR Code Menus -->
+                <div class="fd-panel active" style="background-image: url('cd_qr_menu.png');" id="panel-qr">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">01</span>
+                        <span class="label-text">QR Code Menus</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">01</span>
+                        <h2>QR Code Menus</h2>
+                        <p>Put the menu in every guest's hand. A QR code menu lets diners browse, order, and pay from their phones, freeing your staff to cover more tables and cutting wait times.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Branded QR menus that update instantly when items change</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Guests reorder and pay without flagging down a server</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Photos and descriptions that drive higher-margin add-ons</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Tableside Ordering -->
+                <div class="fd-panel" style="background-image: url('cd_tableside.png');" id="panel-tableside">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">02</span>
+                        <span class="label-text">Tableside Ordering</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">02</span>
+                        <h2>Tableside Handhelds</h2>
+                        <p>Skip the trip to the terminal. With tableside ordering, servers fire orders to the kitchen the moment a guest decides — reducing errors and getting food out faster.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Send orders to the kitchen from the table in real time</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Modifiers and special requests captured accurately</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Servers handle more tables per shift with less walking</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Kitchen Routing -->
+                <div class="fd-panel" style="background-image: url('cd_kitchen.png');" id="panel-routing">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">03</span>
+                        <span class="label-text">Kitchen Routing</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">03</span>
+                        <h2>Fast Ticket Printing</h2>
+                        <p>Get tickets to the line instantly. VizionPOS prints and routes orders to the right kitchen station the second they're entered, so your kitchen never waits on a slow handoff.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Instant ticket printing to multiple kitchen stations</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Optional kitchen display screens for ticket-free routing</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Clear modifier and allergy notes on every ticket</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 4: Delivery Sync -->
+                <div class="fd-panel" style="background-image: url('cd_delivery.png');" id="panel-delivery">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">04</span>
+                        <span class="label-text">Delivery Sync</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">04</span>
+                        <h2>Delivery Sync &amp; Scheduling</h2>
+                        <p>Capture every off-premise dollar without extra tablets. DoorDash, UberEats, and Grubhub orders sync directly into VizionPOS, while smarter scheduling helps trim labor costs.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> DoorDash, UberEats, and Grubhub orders flow into one system</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Labor reporting helps you schedule to demand, not guesswork</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Reduce front-of-house labor costs by serving more per server</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SOCIAL PROOF ===================== -->
+    <section class="casual-testimonials" id="casual-testimonials">
+        <div class="container">
+            <div class="section-header gsap-reveal-up">
+                <span class="casual-section-tag">Social Proof</span>
+                <h2>Trusted by High-Volume Casual Dining</h2>
+            </div>
+            <div class="casual-testimonials__grid">
+                <div class="casual-testi-card gsap-testi-card">
+                    <div class="casual-testi-card__accent"></div>
+                    <div class="casual-testi-card__stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote>"QR ordering let us cover the same number of tables with two fewer servers per shift. Our labor cost dropped almost 18% without slowing service."</blockquote>
+                    <div class="casual-testi-card__author">
+                        <div class="casual-testi-card__avatar"><span>TB</span></div>
+                        <div>
+                            <strong>Tonya Brooks</strong>
+                            <span>Owner, Maplewood Family Grill</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="casual-testi-card gsap-testi-card">
+                    <div class="casual-testi-card__accent"></div>
+                    <div class="casual-testi-card__stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote>"Delivery orders used to mean three tablets and constant mistakes. Now everything's in VizionPOS and our online order errors are basically gone."</blockquote>
+                    <div class="casual-testi-card__author">
+                        <div class="casual-testi-card__avatar"><span>SI</span></div>
+                        <div>
+                            <strong>Sam Iyer</strong>
+                            <span>Manager, Riverside Tap &amp; Table</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ SECTION ===================== -->
+    <section class="casual-faq" id="casual-faq">
+        <div class="container">
+            <div class="casual-faq__layout">
+                <div class="casual-faq__header gsap-reveal-up">
+                    <span class="casual-section-tag">FAQ</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Have questions about how VizionPOS fits into your casual dining workflow? We have answers.</p>
+                </div>
+                <div class="casual-faq__wrapper">
+                    <div class="casual-faq__item gsap-faq-item">
+                        <button class="casual-faq__question" aria-expanded="false">
+                            <span>How does the casual dining POS system reduce labor costs?</span>
+                            <span class="casual-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="casual-faq__answer">
+                            <p>By combining QR code menus and tableside ordering, servers cover more tables with less walking, so you can staff to demand. Many casual restaurants reduce front-of-house labor costs by 15–20% without sacrificing speed.</p>
+                        </div>
+                    </div>
+                    <div class="casual-faq__item gsap-faq-item">
+                        <button class="casual-faq__question" aria-expanded="false">
+                            <span>Do guests have to use the QR code menu?</span>
+                            <span class="casual-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="casual-faq__answer">
+                            <p>Not at all. QR menus are an option that speeds up service, but your servers can take orders on handhelds or terminals at any time. Most restaurants offer both for maximum flexibility.</p>
+                        </div>
+                    </div>
+                    <div class="casual-faq__item gsap-faq-item">
+                        <button class="casual-faq__question" aria-expanded="false">
+                            <span>Does VizionPOS connect to delivery apps?</span>
+                            <span class="casual-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="casual-faq__answer">
+                            <p>Yes. DoorDash, UberEats, and Grubhub orders sync directly into VizionPOS and route to your kitchen automatically — no extra tablets and far fewer order errors.</p>
+                        </div>
+                    </div>
+                    <div class="casual-faq__item gsap-faq-item">
+                        <button class="casual-faq__question" aria-expanded="false">
+                            <span>Can I see which menu items are most profitable?</span>
+                            <span class="casual-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="casual-faq__answer">
+                            <p>You can. Real-time reporting breaks down sales and margins by item, so you can promote your highest-margin dishes and adjust your menu with confidence.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA ===================== -->
+    <section class="casual-cta" id="casual-cta">
+        <div class="casual-cta__bg-img" style="background-image: url('cd_cta_bg.png');"></div>
+        <div class="casual-cta__overlay"></div>
+        <div class="container casual-cta__content">
+            <span class="casual-section-tag casual-section-tag--light gsap-reveal-up-cta">Get Started</span>
+            <h2 class="gsap-reveal-up-cta">Tight margins demand <span class="casual-cta__highlight">a smarter system.</span></h2>
+            <p class="gsap-reveal-up-cta">VizionPOS helps your casual restaurant serve more guests, cut labor costs, and capture every delivery order from one platform. See the savings for yourself when you book a free demo today. Or start your free trial today and run your dining room on a casual dining POS system built to do more with less.</p>
+            <div class="casual-cta__actions gsap-reveal-up-cta">
+                <button class="cta-btn yellow casual-cta__primary" id="cta-trial-final">Start Free Trial</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/js/loader.js"></script>
+
+    <!-- Cal.com Embed -->
+    <script type="text/javascript">
+        (function (C, A, L) {
+            let p = function (a, ar) { a.q.push(ar); };
+            let d = C.document;
+            C.Cal = C.Cal || function () {
+                let cal = C.Cal;
+                let ar = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    d.head.appendChild(d.createElement("script")).src = A;
+                    cal.loaded = true;
+                }
+                if (ar[0] === L) {
+                    const api = function () { p(api, arguments); };
+                    const namespace = ar[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = cal.ns[namespace] || api;
+                        p(cal.ns[namespace], ar);
+                        p(cal, ["initNamespace", namespace]);
+                    } else p(cal, ar);
+                    return;
+                }
+                p(cal, ar);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", { origin: "https://cal.com" });
+        Cal("ui", {
+            styles: { branding: { brandColor: "#308e98" } },
+            hideEventTypeDetails: false,
+            layout: "month_view"
+        });
+        function bindCalButtons() {
+            const ctas = document.querySelectorAll('.cta-btn');
+            ctas.forEach(cta => {
+                cta.addEventListener('click', (e) => e.preventDefault());
+                cta.setAttribute('data-cal-link', 'piyushchandak/30min');
+                cta.setAttribute('data-cal-config', '{"layout":"month_view"}');
+            });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bindCalButtons);
+        } else {
+            bindCalButtons();
+        }
+    </script>
+
+    <!-- Page Animations Script -->
+    <script src="animations.js"></script>
+
+</body>
+
+</html>

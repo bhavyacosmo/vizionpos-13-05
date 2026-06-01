@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fine Dining POS System | Elevated Service | VizionPOS</title>
+    <meta name="description"
+        content="A fine dining POS system for flawless, elegant service. Track guest profiles, pace courses, split by seat. Book a free demo with VizionPOS.">
+    <link rel="canonical" href="https://vizionpos.com/fine-dining">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="fine-dining-page">
+    <!-- Page Scroll Progress Bar -->
+    <div class="page-scroll-progress-line-wrapper">
+        <div class="page-scroll-progress-line"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="fd-hero">
+        <div class="fd-hero__bg" style="background-image: url('fd_hero_bg.png');"></div>
+        <div class="fd-hero__overlay"></div>
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <!-- Floating elegant ambient orbs -->
+        <div class="fd-hero__orb orb-1"></div>
+        <div class="fd-hero__orb orb-2"></div>
+        <div class="fd-hero__orb orb-3"></div>
+
+        <div class="container fd-hero__container">
+            <div class="fd-hero__content">
+                <div class="fd-hero__badge">
+                    <i class="fa-solid fa-champagne-glasses"></i>
+                    <span>VizionPOS Fine Dining Solution</span>
+                </div>
+                <h1 class="fd-hero__h1">
+                    The Fine Dining POS System <br>
+                    Built for Flawless, <br>
+                    <span class="fd-hero__accent-text">Elegant Service</span>
+                </h1>
+                <p class="fd-hero__desc">
+                    Remember every guest, pace every course, and split every check with discretion.
+                </p>
+            </div>
+            <div class="fd-hero__actions">
+                <button class="cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i
+                        class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== INTRO / PROBLEM SECTION ===================== -->
+    <section class="fd-intro" id="fd-intro">
+        <div class="fd-intro__inner">
+            <!-- Left: Bold headline + text -->
+            <div class="fd-intro__text gsap-reveal-left">
+                <span class="fd-section-tag">The Experience</span>
+                <h2 class="fd-intro__heading">
+                    In fine dining, service is <span class="fd-heading-teal">the experience.</span>
+                </h2>
+                <!-- Dynamic trust ticker badge -->
+                <div class="fd-intro__trust-ticker">
+                    <div class="fd-trust-badge active">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Live Floor Map</span>
+                    </div>
+                    <div class="fd-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Course Pacing Control</span>
+                    </div>
+                    <div class="fd-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Discreet Check Splits</span>
+                    </div>
+                </div>
+                <p>A mispaced course, a forgotten allergy, or a clumsy check-split can undo an evening of perfect
+                    plates. Your team needs technology that disappears into the background while elevating every detail.
+                </p>
+                <p>VizionPOS is the fine dining POS system designed for upscale hospitality. As a refined upscale
+                    restaurant POS, it gives your team elegant table management, detailed guest preference profiles,
+                    precise multi-course pacing, and discreet split-by-seat payments. From the sommelier's wine pairing
+                    recommendations to the server's knowledge of a regular's favorite table, VizionPOS arms your staff
+                    with the information to deliver memorable, personalized service — while giving management the
+                    analytics to keep standards high every single night.</p>
+            </div>
+            <!-- Right: Interactive Live Table Pacing & Guest Profiler Widget -->
+            <div class="fd-intro__visual gsap-reveal-right">
+                <div class="fd-widget">
+                    <div class="fd-widget__header">
+                        <div class="widget-production-status">
+                            <i class="fa-solid fa-utensils"></i>
+                            <span class="status-text">LIVE TABLE PACING BOARD</span>
+                        </div>
+                        <span class="widget-network-tag"><i class="fa-solid fa-wifi"></i> Tableside Sync</span>
+                    </div>
+                    <div class="fd-widget__body">
+                        <!-- Table grid map -->
+                        <div class="fd-map-grid">
+                            <div class="map-table active" id="table-101" data-table="101">
+                                <span class="table-label">Table 101</span>
+                                <span class="table-covers">4 Covers</span>
+                                <span class="table-status-dot main-course"></span>
+                            </div>
+                            <div class="map-table" id="table-102" data-table="102">
+                                <span class="table-label">Table 102</span>
+                                <span class="table-covers">2 Covers</span>
+                                <span class="table-status-dot appetizer"></span>
+                            </div>
+                            <div class="map-table" id="table-103" data-table="103">
+                                <span class="table-label">Table 103</span>
+                                <span class="table-covers">6 Covers</span>
+                                <span class="table-status-dot dessert"></span>
+                            </div>
+                            <div class="map-table" id="table-104" data-table="104">
+                                <span class="table-label">Table 104</span>
+                                <span class="table-covers">4 Covers</span>
+                                <span class="table-status-dot bills"></span>
+                            </div>
+                        </div>
+
+                        <!-- Active guest details container -->
+                        <div class="fd-guest-card" id="active-guest-details">
+                            <div class="guest-card-header">
+                                <div>
+                                    <h4 class="guest-name" id="g-name">Eleanor Vance</h4>
+                                    <span class="guest-tier vip" id="g-tier">VIP Regular</span>
+                                </div>
+                                <span class="table-num-tag" id="g-table-tag">T-101</span>
+                            </div>
+                            <div class="guest-details-row">
+                                <div class="detail-col">
+                                    <span class="detail-label">Allergies</span>
+                                    <span class="detail-val allergy" id="g-allergy">Gluten-Free</span>
+                                </div>
+                                <div class="detail-col">
+                                    <span class="detail-label">Occasion</span>
+                                    <span class="detail-val occasion" id="g-occasion">25th Anniversary</span>
+                                </div>
+                            </div>
+                            <div class="guest-pacing-timeline">
+                                <span class="detail-label">Current Course Pacing</span>
+                                <div class="pacing-track">
+                                    <div class="pacing-step active" data-step="1">App</div>
+                                    <div class="pacing-step active" data-step="2">Entree</div>
+                                    <div class="pacing-step" data-step="3">Dessert</div>
+                                    <div class="pacing-step" data-step="4">Bill</div>
+                                </div>
+                            </div>
+                            <div class="guest-sommelier-row">
+                                <span class="sommelier-title"><i class="fa-solid fa-wine-glass"></i> Wine
+                                    Recommendation:</span>
+                                <span class="sommelier-pairing" id="g-pairing">Chablis Premier Cru 2021</span>
+                            </div>
+                            <div class="guest-actions">
+                                <button class="pace-course-btn" id="advance-pacing-btn">Advance Course <i
+                                        class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES — EXPANDING ACCORDION GRID ===================== -->
+    <section class="fd-features" id="fd-features">
+        <div class="container">
+            <div class="fd-features__header gsap-reveal-up">
+                <span class="fd-section-tag">POS Features</span>
+                <h2 class="fd-features__title">Built for <span class="fd-features__title-accent">Flawless Service</span>
+                </h2>
+                <p class="fd-features__subtitle">From live floor plans to tableside coursing notes, arm your staff with
+                    the tools to deliver absolute perfection.</p>
+            </div>
+
+            <div class="fd-accordion-grid gsap-reveal-up">
+                <!-- Panel 1: Table Management -->
+                <div class="fd-panel active" style="background-image: url('fd_table_mgmt.png');" id="panel-table">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">01</span>
+                        <span class="label-text">Table Management</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">01</span>
+                        <h2>Elegant Table Management</h2>
+                        <p>Coordinate a full dining room with quiet precision. Table management gives hosts and servers
+                            a live floor view, reservation sync, and seat-level detail for every cover.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Live floor map with reservation and walk-in
+                                status</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Seat-level ordering so courses reach the right
+                                guest</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Coursing flags that pace the kitchen to table
+                                rhythm</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Guest Profiles -->
+                <div class="fd-panel" style="background-image: url('fd_guest_profiles.png');" id="panel-guest">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">02</span>
+                        <span class="label-text">Guest Profiles</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">02</span>
+                        <h2>Guest Profile Tracking & Wine Pairing</h2>
+                        <p>Turn first-time diners into lifelong patrons. VizionPOS stores guest preference profiles —
+                            favorite tables, allergies, wines, and special occasions — so your team personalizes every
+                            visit.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Guest profiles with allergies, preferences, and
+                                history</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Wine pairing notes and bottle recommendations
+                                at tableside</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Occasion flags for anniversaries, birthdays and
+                                VIP guests</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Course Pacing -->
+                <div class="fd-panel" style="background-image: url('fd_course_pacing.png');" id="panel-pacing">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">03</span>
+                        <span class="label-text">Course Pacing</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">03</span>
+                        <h2>Multi-Course Pacing That Respects the Meal</h2>
+                        <p>Great tasting menus live and die by timing. Our fine dining POS system lets servers fire and
+                            hold each course precisely, so the kitchen plates in perfect rhythm with the table.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Fire-and-hold timing controls for every course
+                            </li>
+                            <li><i class="fa-solid fa-circle-check"></i> Kitchen KDS displays pacing notes on ticket
+                                headers</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Synchronize plating across hot and cold prep
+                                stations</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 4: Discreet splits -->
+                <div class="fd-panel" style="background-image: url('fd_discreet_payments.png');" id="panel-split">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">04</span>
+                        <span class="label-text">Split-by-Seat Payments</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">04</span>
+                        <h2>Split-by-Seat Payments & Staff Analytics</h2>
+                        <p>Close the evening with grace. VizionPOS splits checks by seat or item discreetly at the
+                            table, while staff performance analytics help you coach your team toward consistent
+                            excellence.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Split-by-seat payments handled tableside with
+                                discretion</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Performance analytics per server including
+                                check averages</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Track wine attachments and upsell rates by team
+                                member</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SOCIAL PROOF / TESTIMONIALS ===================== -->
+    <section class="fd-testimonials">
+        <div class="container">
+            <div class="section-header gsap-reveal-up" style="text-align: center; margin-bottom: 4rem;">
+                <span class="fd-section-tag">Testimonials</span>
+                <h2
+                    style="font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight:900; color:var(--accent); text-transform:uppercase;">
+                    Elevating Dining Standards</h2>
+            </div>
+            <div class="fd-testimonials__grid">
+                <div class="fd-testimonial-card gsap-reveal-left">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="quote-text">“Guest profiles changed how we serve. When a regular walks in, we already know
+                        their table, their wine, and their anniversary. It feels like magic to them.”</p>
+                    <div class="quote-author">
+                        <div class="author-info">
+                            <h4 class="author-name">Eleanor Voss</h4>
+                            <p class="author-role">Maître d', Maison Verre</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fd-testimonial-card gsap-reveal-right">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="quote-text">“Course pacing is finally consistent across the whole team. Our tasting menu
+                        timing has never been tighter.”</p>
+                    <div class="quote-author">
+                        <div class="author-info">
+                            <h4 class="author-name">Julian Park</h4>
+                            <p class="author-role">Executive Chef, Atelier Nord</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ ACCORDION SECTION ===================== -->
+    <section class="fd-faq" id="fd-faq">
+        <div class="container">
+            <div class="fd-faq__layout">
+                <div class="fd-faq__sidebar gsap-reveal-left">
+                    <span class="fd-section-tag">Got Questions?</span>
+                    <h2 class="fd-faq__title">Frequently Asked Questions</h2>
+                    <p class="fd-faq__subtitle">Everything you need to know about our fine dining POS features, course
+                        pacing, and guest profiles.</p>
+                </div>
+                <div class="fd-faq__accordion gsap-reveal-right">
+                    <div class="fd-faq__item gsap-faq-item">
+                        <button class="fd-faq__question" aria-expanded="false">
+                            <span>Can the fine dining POS system track individual guest preferences?</span>
+                            <span class="fd-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="fd-faq__answer">
+                            <p>Yes. VizionPOS stores detailed guest profiles including allergies, favorite tables,
+                                preferred wines, and special occasions, so your team can personalize every visit and
+                                turn first-time diners into regulars.</p>
+                        </div>
+                    </div>
+                    <div class="fd-faq__item gsap-faq-item">
+                        <button class="fd-faq__question" aria-expanded="false">
+                            <span>How does VizionPOS handle multi-course tasting menus?</span>
+                            <span class="fd-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="fd-faq__answer">
+                            <p>Servers fire and hold each course with precise timing, and the kitchen sees pacing notes
+                                on every ticket. This keeps plating synchronized across stations and respects the rhythm
+                                of the meal.</p>
+                        </div>
+                    </div>
+                    <div class="fd-faq__item gsap-faq-item">
+                        <button class="fd-faq__question" aria-expanded="false">
+                            <span>Can we split a check by seat without disrupting the table?</span>
+                            <span class="fd-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="fd-faq__answer">
+                            <p>Absolutely. Split-by-seat payments are handled discreetly tableside, dividing any check
+                                by seat or item in seconds so the close of the evening feels as polished as the rest of
+                                service.</p>
+                        </div>
+                    </div>
+                    <div class="fd-faq__item gsap-faq-item">
+                        <button class="fd-faq__question" aria-expanded="false">
+                            <span>Does it offer analytics on server performance?</span>
+                            <span class="fd-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="fd-faq__answer">
+                            <p>It does. Staff performance analytics track sales, average check, and upsell rates per
+                                server, giving managers the insight to coach the team and maintain consistent standards.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA SECTION ===================== -->
+    <section class="fd-cta">
+        <div class="fd-cta__bg" style="background-image: url('fd_cta_bg.png');"></div>
+        <div class="fd-cta__overlay"></div>
+        <div class="container fd-cta__grid">
+            <div class="fd-cta__left gsap-reveal-up-cta">
+                <h2>Exceptional service deserves technology that's equally refined.</h2>
+                <div class="fd-cta__trust">
+                    <span><i class="fa-solid fa-circle-check"></i> VIP Profile Sync</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Course pacing</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Tableside splits</span>
+                </div>
+            </div>
+            <div class="fd-cta__right gsap-reveal-up-cta">
+                <p>VizionPOS gives your dining room the guest insight, pacing control, and discretion that define a
+                    great evening. See how it elevates your service when you book a free demo at vizionpos.com. Or start
+                    your free trial today and run your next service on a fine dining POS system built for hospitality at
+                    the highest level.</p>
+                <div class="fd-cta__actions">
+                    <button class="cta-btn yellow" id="cta-trial-final">Start Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- GSAP Animations & Page Logic Script -->
+    <script src="animations.js"></script>
+    <!-- Shared Loader (includes header and footer render) -->
+    <script src="/js/loader.js"></script>
+</body>
+
+</html>

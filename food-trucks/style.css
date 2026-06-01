@@ -1,0 +1,1380 @@
+/* ==========================================================================
+   Food Truck POS Page — Premium Design Stylesheet
+   ========================================================================== */
+
+.food-trucks-page {
+    --primary: #308e98;
+    /* Light Teal primary color */
+    --secondary: #19828e;
+    /* Teal secondary color */
+    --accent: #0a425d;
+    /* Navy supporting accent color */
+    --bg: #f9f8f6;
+    /* concrete cream */
+    --bg-alt: #ffffff;
+    --text: #17242a;
+    --text-muted: #5c6870;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Geist', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Page Scroll Progress Line & Driving Truck Micro-Animation */
+.page-scroll-progress-line-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    z-index: 2000;
+    background: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+
+.page-scroll-progress-line {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%);
+    box-shadow: 0 0 12px var(--primary);
+    transition: width 0.1s ease-out;
+    position: relative;
+}
+
+/* Stylized food truck driving along the progress line */
+.page-scroll-progress-line::after {
+    content: '\f0d1';
+    /* fa-truck icon */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%) scaleX(-1);
+    /* Face right */
+    color: var(--primary);
+    font-size: 1.1rem;
+    text-shadow: 0 0 6px rgba(48, 142, 152, 0.8), 0 0 12px rgba(48, 142, 152, 0.4);
+    z-index: 2001;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.truck-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: transparent;
+    overflow: hidden;
+    padding-top: 120px;
+    padding-bottom: 100px;
+}
+
+.truck-hero__bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    z-index: -2;
+    transform: scale(1.08);
+    filter: blur(1.5px) brightness(0.7);
+    /* Low blur, neutral dim to preserve original color tones */
+}
+
+.truck-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.25;
+}
+
+.truck-hero__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.orb-1 {
+    width: 550px;
+    height: 550px;
+    top: -100px;
+    left: -100px;
+    background: radial-gradient(circle, rgba(48, 142, 152, 0.2) 0%, transparent 70%);
+    animation: truck-drift-1 20s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+    width: 480px;
+    height: 480px;
+    top: 25%;
+    right: -100px;
+    background: radial-gradient(circle, rgba(10, 66, 93, 0.35) 0%, transparent 70%);
+    animation: truck-drift-2 24s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+    width: 380px;
+    height: 380px;
+    bottom: -80px;
+    left: 35%;
+    background: radial-gradient(circle, rgba(48, 142, 152, 0.15) 0%, transparent 70%);
+    animation: truck-drift-3 16s ease-in-out infinite alternate;
+}
+
+@keyframes truck-drift-1 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(50px, 30px) scale(1.08);
+    }
+}
+
+@keyframes truck-drift-2 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(-30px, 50px) scale(0.95);
+    }
+}
+
+@keyframes truck-drift-3 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(40px, -30px) scale(1.05);
+    }
+}
+
+.truck-hero__container {
+    position: relative;
+    z-index: 5;
+    max-width: 1200px;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 4rem;
+}
+
+.truck-hero__content {
+    max-width: 720px;
+}
+
+.truck-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    margin-bottom: 1.8rem;
+    backdrop-filter: blur(6px);
+}
+
+.truck-hero__badge i {
+    color: var(--primary);
+}
+
+.truck-hero__h1 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.truck-hero__accent-text {
+    color: var(--primary);
+}
+
+.truck-hero__desc {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0;
+    max-width: 520px;
+}
+
+.truck-hero__actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   SHARED UTILITIES
+   ============================================================ */
+.truck-section-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.truck-section-tag--light {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.gsap-float {
+    animation: truck-float 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes truck-float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    100% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ============================================================
+   INTRO SECTION
+   ============================================================ */
+.truck-intro {
+    position: relative;
+    z-index: 10;
+    background: var(--bg-alt);
+    overflow: hidden;
+}
+
+.truck-intro__inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 7rem 2rem;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.truck-intro__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.truck-intro__heading {
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.12;
+    color: var(--accent);
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.truck-heading-teal {
+    color: var(--primary);
+}
+
+.truck-intro__text p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+}
+
+/* Trust Ticker Badges Layout directly under the Intro Heading */
+.truck-intro__trust-ticker {
+    position: relative;
+    height: 38px;
+    margin-top: 0.4rem;
+    margin-bottom: 1.8rem;
+    overflow: visible;
+    display: inline-flex;
+}
+
+.truck-intro__trust-ticker .truck-trust-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--accent);
+    background: rgba(48, 142, 152, 0.08);
+    /* highlighted light teal tint background */
+    border: 1px solid rgba(48, 142, 152, 0.22);
+    padding: 0.45rem 1.3rem;
+    border-radius: 50px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+        transform 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+        visibility 0.5s ease;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(10, 66, 93, 0.06);
+}
+
+.truck-intro__trust-ticker .truck-trust-badge.active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.truck-intro__trust-ticker .truck-trust-badge i {
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+/* Interactive Offline POS Simulator Widget */
+.truck-widget {
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 25px 60px rgba(10, 66, 93, 0.08);
+    border: 1px solid rgba(10, 66, 93, 0.06);
+    overflow: hidden;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.truck-widget__header {
+    background: var(--accent);
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.widget-network-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    /* Green online */
+    box-shadow: 0 0 8px #10b981;
+    transition: all 0.3s ease;
+}
+
+.widget-network-status.offline .status-dot {
+    background: #ef4444;
+    /* Red offline */
+    box-shadow: 0 0 8px #ef4444;
+    animation: offline-blink 1.2s infinite alternate;
+}
+
+@keyframes offline-blink {
+    0% {
+        opacity: 0.4;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.status-text {
+    transition: color 0.3s ease;
+}
+
+.toggle-connection-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.toggle-connection-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.truck-widget__body {
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Terminal Mockup */
+.terminal-mockup {
+    background: #1b262c;
+    border-radius: 18px;
+    padding: 10px;
+    border: 3px solid #0f171c;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.terminal-screen {
+    background: #223038;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.terminal-header {
+    background: #182228;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 0.5rem 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-family: 'Geist Mono', monospace;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.terminal-brand i {
+    color: var(--primary);
+}
+
+.network-indicator {
+    transition: color 0.3s ease;
+}
+
+.network-indicator.offline-mode {
+    color: #ef4444;
+}
+
+.terminal-display {
+    padding: 1.2rem;
+    min-height: 140px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.terminal-cart-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    font-family: 'Geist Mono', monospace;
+}
+
+.terminal-item-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+    font-family: 'Geist Mono', monospace;
+}
+
+.terminal-divider {
+    border-top: 1px dashed rgba(255, 255, 255, 0.12);
+    margin: 0.6rem 0;
+}
+
+.terminal-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    font-weight: 800;
+    font-family: 'Geist Mono', monospace;
+}
+
+.terminal-amount {
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+/* Spinner and Status Views */
+.terminal-status-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+.terminal-status-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: widget-spin 1s linear infinite;
+}
+
+@keyframes widget-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.terminal-status-msg {
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: 'Geist Mono', monospace;
+}
+
+/* Payment button */
+.payment-action-area {
+    width: 100%;
+}
+
+.payment-swipe-btn {
+    width: 100%;
+    padding: 0.95rem;
+    background: var(--primary);
+    border: none;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(48, 142, 152, 0.2);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.payment-swipe-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(48, 142, 152, 0.4);
+    background: var(--secondary);
+}
+
+.payment-swipe-btn:disabled {
+    background: #64748b !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Local Sync Queue Logs */
+.sync-logs-container {
+    background: rgba(10, 66, 93, 0.03);
+    border: 1px solid rgba(10, 66, 93, 0.06);
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.sync-logs-title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    justify-content: space-between;
+}
+
+.sync-count {
+    color: var(--primary);
+    font-weight: 900;
+}
+
+.sync-logs-list {
+    max-height: 110px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.empty-sync-msg {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+    padding: 0.5rem 0;
+}
+
+.sync-log-item {
+    font-family: 'Geist Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.45rem 0.6rem;
+    background: #ffffff;
+    border: 1px solid rgba(10, 66, 93, 0.06);
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: log-slide 0.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes log-slide {
+    0% {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.log-status {
+    font-weight: 700;
+}
+
+.log-status.pending {
+    color: #ef4444;
+    /* Local offline */
+}
+
+.log-status.synced {
+    color: #10b981;
+    /* Synced back to cloud */
+}
+
+/* ============================================================
+   FEATURES SECTION — Compact & Viewport-optimized (Navy Dark)
+   ============================================================ */
+/* ============================================================
+   FEATURES SECTION — Vertical Expanding Panels Accordion
+   ============================================================ */
+.fd-features {
+    position: relative;
+    padding: 7rem 0 6rem;
+    background: #308e98;
+    overflow: hidden;
+}
+
+.fd-features::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.fd-features>* {
+    position: relative;
+    z-index: 2;
+}
+
+.fd-features__header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.fd-features .fd-section-tag {
+    color: var(--accent); /* Navy supporting color */
+}
+
+.fd-features__title {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    color: var(--accent); /* Navy supporting color */
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    margin: 0.4rem 0 0.8rem;
+}
+
+.fd-features__title-accent {
+    color: #ffffff; /* White contrast accent */
+}
+
+.fd-features__subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(10, 66, 93, 0.88); /* High contrast Navy */
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+/* Accordion Grid */
+.fd-accordion-grid {
+    display: flex;
+    gap: 1.25rem;
+    width: 100%;
+    height: 560px;
+    margin: 0 auto;
+    max-width: 1200px;
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+/* Individual Panel */
+.fd-panel {
+    flex: 1;
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    transition: flex 0.7s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.fd-panel:not(.active):hover {
+    box-shadow: 0 15px 35px rgba(48, 142, 152, 0.25);
+    transform: translateY(-2px);
+}
+
+.fd-panel.active {
+    flex: 6;
+    cursor: default;
+    box-shadow: 0 20px 50px rgba(48, 142, 152, 0.15);
+}
+
+.fd-panel__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 26, 38, 0.65);
+    transition: background 0.5s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.fd-panel.active .fd-panel__overlay {
+    background: linear-gradient(to top, rgba(5, 26, 38, 0.95) 0%, rgba(5, 26, 38, 0.6) 50%, rgba(5, 26, 38, 0.2) 100%);
+}
+
+.fd-panel__collapsed-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    white-space: nowrap;
+    color: #ffffff;
+    z-index: 3;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.fd-panel__collapsed-label .label-num {
+    font-family: 'Geist Mono', monospace;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--primary);
+    letter-spacing: 0.05em;
+}
+
+.fd-panel__collapsed-label .label-text {
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.fd-panel.active .fd-panel__collapsed-label {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-90deg) scale(0.8);
+    pointer-events: none;
+}
+
+/* Expanded Content */
+.fd-panel__content {
+    position: absolute;
+    inset: 0;
+    padding: 3.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: end;
+    align-items: end;
+    gap: 0.5rem 3rem;
+    z-index: 4;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(25px);
+    transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s;
+    box-sizing: border-box;
+}
+
+.fd-panel.active .fd-panel__content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition-delay: 0.25s;
+}
+
+.fd-panel__num {
+    grid-column: 1 / -1;
+    font-family: 'Geist Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--primary);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+}
+
+.fd-panel__content h2 {
+    grid-column: 1;
+    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.15;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.fd-panel__content p {
+    grid-column: 1;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0.5rem 0 1rem;
+    max-width: 580px;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+}
+
+.fd-panel__list {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fd-panel__list li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.fd-panel__list li i {
+    color: var(--primary);
+    font-size: 0.95rem;
+}
+
+.fd-panel__content .cta-btn {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+    align-self: end;
+    margin-bottom: 0.2rem;
+    white-space: nowrap;
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 0.9rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(48, 142, 152, 0.35);
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.fd-panel__content .cta-btn:hover {
+    background: #ffffff;
+    color: var(--accent);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(255, 255, 255, 0.4);
+}
+
+
+/* ============================================================
+   SOCIAL PROOF / TESTIMONIALS
+   ============================================================ */
+.truck-testimonials {
+    background: var(--bg-alt);
+    padding: 7rem 0;
+}
+
+.truck-testimonials__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.truck-testimonial-card {
+    background: var(--bg);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 40px rgba(10, 66, 93, 0.04);
+    border: 1px solid rgba(10, 66, 93, 0.06);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.truck-testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(10, 66, 93, 0.08);
+}
+
+.quote-icon {
+    font-size: 1.8rem;
+    color: rgba(48, 142, 152, 0.15);
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+}
+
+.quote-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text);
+    font-style: italic;
+    margin-bottom: 1.8rem;
+}
+
+.quote-author {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.author-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0;
+}
+
+.author-role {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ============================================================
+   FAQ SECTION
+   ============================================================ */
+.truck-faq {
+    background: var(--bg);
+    padding: 7rem 0;
+}
+
+.truck-faq__layout {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 6rem;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.truck-faq__title {
+    font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+    font-weight: 900;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin: 0.5rem 0 1rem;
+    line-height: 1.2;
+}
+
+.truck-faq__subtitle {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+.truck-faq__accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.truck-faq__item {
+    border-bottom: 1px solid rgba(10, 66, 93, 0.08);
+}
+
+.truck-faq__item:first-child {
+    border-top: 1px solid rgba(10, 66, 93, 0.08);
+}
+
+.truck-faq__question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: transparent;
+    border: none;
+    padding: 1.5rem 0;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--accent);
+    transition: color 0.2s ease;
+    font-family: 'Geist', sans-serif;
+}
+
+.truck-faq__question:hover {
+    color: var(--primary);
+}
+
+.truck-faq__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(48, 142, 152, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--primary);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.truck-faq__item.active .truck-faq__icon {
+    transform: rotate(45deg);
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.truck-faq__item.active .truck-faq__question {
+    color: var(--primary);
+}
+
+.truck-faq__answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.truck-faq__answer p {
+    padding: 0 0 1.5rem 0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ============================================================
+   CLOSING CTA
+   ============================================================ */
+.truck-cta {
+    position: relative;
+    padding: 8rem 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.truck-cta__bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    z-index: -2;
+    filter: brightness(0.5);
+    /* CSS Parallax, dimmed to look extremely premium */
+}
+
+.truck-cta__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(10, 66, 93, 0.88) 0%, rgba(5, 33, 48, 0.95) 100%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.truck-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(48, 142, 152, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(48, 142, 152, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.truck-cta .container.truck-cta__grid {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 5rem;
+    align-items: center;
+    text-align: left;
+}
+
+.truck-cta__left h2 {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin: 0;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.truck-cta__left h2 .highlight-text {
+    color: var(--primary);
+    display: inline-block;
+}
+
+.truck-cta__trust {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.8rem;
+}
+
+.truck-cta__trust span {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.truck-cta__trust i {
+    color: var(--primary);
+}
+
+.truck-cta__right p {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.truck-cta__actions {
+    display: flex;
+    justify-content: flex-start;
+}
+
+#cta-trial-final {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+    padding: 1.15rem 3rem !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    border-radius: 50px !important;
+    box-shadow: 0 10px 25px rgba(48, 142, 152, 0.35) !important;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+#cta-trial-final:hover {
+    background: #ffffff !important;
+    color: var(--accent) !important;
+    transform: translateY(-3px) scale(1.02) !important;
+    box-shadow: 0 18px 40px rgba(48, 142, 152, 0.55) !important;
+}
+
+@media (max-width: 991px) {
+    .truck-cta .container.truck-cta__grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+    }
+
+    .truck-cta__left h2 {
+        text-align: center;
+    }
+
+    .truck-cta__trust {
+        justify-content: center;
+        margin-top: 1.2rem;
+    }
+
+    .truck-cta__right p {
+        text-align: center;
+    }
+
+    .truck-cta__actions {
+        justify-content: center;
+    }
+}
+
+/* GSAP Will Change Hints */
+.gsap-reveal-left,
+.gsap-reveal-right,
+.gsap-reveal-up,
+.gsap-reveal-up-cta {
+    will-change: opacity, transform;
+}
+
+/* ============================================================
+   RESPONSIVE — Tablet & Mobile
+   ============================================================ */
+@media (max-width: 900px) {
+    .truck-hero__container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+    }
+
+    .truck-hero__actions {
+        margin-bottom: 0;
+        margin-top: 1.5rem;
+    }
+
+    .truck-intro__inner {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+        padding: 5rem 2rem;
+    }
+
+    .fd-accordion-grid {
+        flex-direction: column;
+        height: auto;
+        gap: 1.5rem;
+    }
+
+    .fd-panel {
+        flex: none !important;
+        width: 100% !important;
+        height: auto;
+        min-height: 380px;
+        cursor: default;
+    }
+
+    .fd-panel__collapsed-label {
+        display: none !important;
+    }
+
+    .fd-panel__overlay {
+        background: linear-gradient(to top, rgba(5, 26, 38, 0.95) 0%, rgba(5, 26, 38, 0.65) 50%, rgba(5, 26, 38, 0.3) 100%) !important;
+    }
+
+    .fd-panel__content {
+        position: relative !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        padding: 2.5rem 2rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.8rem !important;
+        height: auto !important;
+    }
+
+    .fd-panel__content h2 {
+        font-size: 1.35rem !important;
+    }
+
+    .fd-panel__content p {
+        margin: 0 !important;
+    }
+
+    .fd-panel__content .cta-btn {
+        align-self: flex-start !important;
+        margin-top: 0.5rem !important;
+    }
+
+    .truck-testimonials__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .truck-faq__layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .truck-hero__h1 {
+        font-size: 2.2rem;
+    }
+
+    .truck-hero__actions {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .truck-hero__actions button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .truck-intro__heading {
+        font-size: 2rem;
+    }
+
+    .truck-cta {
+        padding: 6rem 0;
+    }
+
+    .truck-cta__actions {
+        flex-direction: column;
+        gap: 0.8rem;
+        width: 100%;
+    }
+
+    .truck-cta__actions button {
+        width: 100%;
+        text-align: center;
+    }
+}

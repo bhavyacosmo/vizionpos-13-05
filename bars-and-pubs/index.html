@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bar POS System | Tabs, Tap &amp; Verify | VizionPOS</title>
+    <meta name="description"
+        content="A bar POS system with fast tabs, age verification, and split tabs. Pour faster, stay compliant, close out clean. Book a free demo today.">
+    <link rel="canonical" href="https://vizionpos.com/bars-and-pubs">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="bars-pubs-page">
+    <!-- Page Scroll Progress Bar with Wine Glass Icon -->
+    <div class="page-scroll-progress-line-wrapper">
+        <div class="page-scroll-progress-line"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="bar-hero">
+        <div class="bar-hero__bg" style="background-image: url('bars & pubs hero section.jpg');"></div>
+        <div class="bar-hero__overlay"></div>
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <!-- Floating gradient orbs -->
+        <div class="bar-hero__orb orb-1"></div>
+        <div class="bar-hero__orb orb-2"></div>
+        <div class="bar-hero__orb orb-3"></div>
+
+        <div class="container bar-hero__container">
+            <div class="bar-hero__content">
+                <div class="bar-hero__badge">
+                    <i class="fa-solid fa-beer-mug-empty"></i>
+                    <span>VizionPOS Bar &amp; Pub Solution</span>
+                </div>
+                <h1 class="bar-hero__h1">
+                    The Bar POS System <br>
+                    Built for Fast Pours <br>
+                    <span class="bar-hero__accent-text">and Easy Tabs</span>
+                </h1>
+                <p class="bar-hero__desc">
+                    Open tabs, verify IDs, and split rounds in seconds — even on your busiest night.
+                </p>
+            </div>
+            <div class="bar-hero__actions">
+                <button class="cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i
+                        class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== INTRO / PROBLEM SECTION ===================== -->
+    <section class="bar-intro" id="bar-intro">
+        <div class="bar-intro__inner">
+            <!-- Left: Bold headline + text -->
+            <div class="bar-intro__text gsap-reveal-left">
+                <span class="bar-section-tag">Speed &amp; Control</span>
+                <h2 class="bar-intro__heading">
+                    Behind the bar, <span class="bar-heading-teal">speed is survival.</span>
+                </h2>
+                <div class="bar-intro__trust-ticker">
+                    <div class="bar-trust-badge active">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>No setup fee</span>
+                    </div>
+                    <div class="bar-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Free onboarding</span>
+                    </div>
+                    <div class="bar-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Works offline</span>
+                    </div>
+                </div>
+                <p>A crowd three-deep, open tabs everywhere, and a register that slows you down means lost rounds and
+                    frustrated regulars. Add the constant need to verify IDs and reconcile a chaotic close-out, and the
+                    pressure mounts fast.</p>
+                <p>VizionPOS is the bar POS system built for the rush. Whether you run a neighborhood pub, a cocktail
+                    bar, or a high-volume nightclub, our pub point of sale makes bar tab management effortless, verifies
+                    age right at the register, and fires fast rounds without missing a beat. Split tabs in seconds,
+                    track every pour, and pull clean end-of-night reports — so you spend your shift pouring drinks, not
+                    fighting your POS.</p>
+            </div>
+            <!-- Right: Interactive Bar Tab & ID Simulator Widget -->
+            <div class="bar-intro__visual gsap-reveal-right">
+                <div class="bar-simulator-widget">
+                    <div class="bar-simulator-widget__header">
+                        <i class="fa-solid fa-beer-mug-empty"></i>
+                        <span>Interactive Bar Tab &amp; ID Simulator</span>
+                    </div>
+                    <div class="bar-simulator-widget__body">
+                        <!-- Left: Virtual Bar Terminal Screen -->
+                        <div class="mock-terminal">
+                            <div class="terminal-header">
+                                <span class="terminal-brand"><i class="fa-solid fa-circle-nodes"></i> VIZION POS</span>
+                                <span class="terminal-status"><i class="fa-solid fa-circle"></i> ACTIVE</span>
+                            </div>
+                            <div class="terminal-screen">
+                                <div class="active-tab-row">
+                                    <span class="tab-label">ACTIVE TAB:</span>
+                                    <span class="tab-name" id="active-tab-name">TAB #08 — ALEX M.</span>
+                                </div>
+
+                                <!-- Menu to Add Rounds -->
+                                <div class="terminal-menu">
+                                    <div class="menu-item-btn" data-id="ipa" data-name="Craft Stout Pint"
+                                        data-price="7.50">
+                                        <span class="item-name"><i class="fa-solid fa-beer-mug-empty"></i> Stout
+                                            Pint</span>
+                                        <span class="item-price">$7.50</span>
+                                    </div>
+                                    <div class="menu-item-btn" data-id="sour" data-name="Whiskey Sour"
+                                        data-price="11.00">
+                                        <span class="item-name"><i class="fa-solid fa-glass-martini-alt"></i> Whiskey
+                                            Sour</span>
+                                        <span class="item-price">$11.00</span>
+                                    </div>
+                                    <div class="menu-item-btn" data-id="shot" data-name="Tequila Shot"
+                                        data-price="6.00">
+                                        <span class="item-name"><i class="fa-solid fa-whiskey-glass"></i> Tequila
+                                            Shot</span>
+                                        <span class="item-price">$6.00</span>
+                                    </div>
+                                </div>
+
+                                <!-- Active Tab Bill -->
+                                <div class="terminal-bill">
+                                    <div class="bill-header">Current Tab Items:</div>
+                                    <div class="bill-items" id="terminal-bill-items">
+                                        <div class="empty-bill-text">Scan Customer ID to open a tab and start pouring!
+                                        </div>
+                                    </div>
+                                    <div class="bill-total-row">
+                                        <span>Tab Total:</span>
+                                        <strong id="terminal-bill-total">$0.00</strong>
+                                    </div>
+                                </div>
+
+                                <!-- Actions Grid -->
+                                <div class="terminal-actions">
+                                    <button class="terminal-btn btn-verify" id="action-verify-id">
+                                        <i class="fa-solid fa-id-card"></i> Scan Customer ID
+                                    </button>
+                                    <button class="terminal-btn btn-add" id="action-add-round" disabled>
+                                        <i class="fa-solid fa-plus"></i> Add Round
+                                    </button>
+                                    <button class="terminal-btn btn-split" id="action-split-tab" disabled>
+                                        <i class="fa-solid fa-arrows-split-up-and-left"></i> Split Tab
+                                    </button>
+                                    <button class="terminal-btn btn-close" id="action-close-tab" disabled>
+                                        <i class="fa-solid fa-receipt"></i> Close Out Tab
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: ID Verification Scanner Slot & Pour Visualizer -->
+                        <div class="mock-verification-bay">
+                            <!-- Top: ID Card Scanner -->
+                            <div class="id-scanner-casing">
+                                <span class="scanner-label"><i class="fa-solid fa-id-card-clip"></i> ID VERIFIER</span>
+                                <div class="scanner-slot">
+                                    <div class="scanning-laser" id="scanning-laser"></div>
+                                    <div class="scanner-id-card" id="scanner-id-card">
+                                        <div class="id-photo"><i class="fa-solid fa-user"></i></div>
+                                        <div class="id-details">
+                                            <strong>ALEX MERCER</strong>
+                                            <span>DOB: 06/14/2001</span>
+                                            <span>LIC: #DL948194</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="scanner-display" id="scanner-status-display">
+                                    STATUS: ID SCAN REQUIRED
+                                </div>
+                            </div>
+
+                            <!-- Bottom: Visual Beer Pouring Glass -->
+                            <div class="beer-pour-bay">
+                                <div class="beer-glass-container">
+                                    <div class="beer-glass">
+                                        <div class="beer-liquid" id="beer-liquid">
+                                            <div class="beer-foam" id="beer-foam"></div>
+                                            <div class="beer-bubbles" id="beer-bubbles"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pour-status-label" id="pour-status-label">Pour Monitor</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES — EXPANDING ACCORDION GRID ===================== -->
+    <section class="fd-features" id="bar-features">
+        <div class="container">
+            <div class="fd-features__header gsap-reveal-up">
+                <span class="fd-section-tag">POS Features</span>
+                <h2 class="fd-features__title">High-Octane Features, <span class="fd-features__title-accent">Zero
+                        Friction</span></h2>
+                <p class="fd-features__subtitle">From pre-authorized tabs to split-second age verification — keep your
+                    bartenders pouring and your lines moving without missing a beat.</p>
+            </div>
+
+            <div class="fd-accordion-grid gsap-reveal-up">
+                <!-- Panel 1: Open Tab Management -->
+                <div class="fd-panel active" style="background-image: url('bar_panel_tabs.png');"
+                    id="panel-tabs">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">01</span>
+                        <span class="label-text">Tab Management</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">01</span>
+                        <div class="fd-panel__text-group">
+                            <h2>Open Tab Management</h2>
+                            <p>Keep every tab organized and secure. Our bar tab management lets you open a tab on a card in
+                                seconds, add rounds instantly, and pre-authorize to protect against walkouts.</p>
+                        </div>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Open and name tabs by card, customer, or seat
+                            </li>
+                            <li><i class="fa-solid fa-circle-check"></i> Pre-authorize cards to prevent costly walkouts
+                            </li>
+                            <li><i class="fa-solid fa-circle-check"></i> Transfer tabs between bartenders and tables
+                                seamlessly</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Age Verification -->
+                <div class="fd-panel"
+                    style="background-image: url('bar_panel_verify.png'); background-position: 30% center;"
+                    id="panel-verify">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">02</span>
+                        <span class="label-text">Age Verification</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">02</span>
+                        <div class="fd-panel__text-group">
+                            <h2>Age Verification at Register</h2>
+                            <p>Stay compliant without slowing down. Built-in age verification scans IDs at the point of
+                                sale, flagging underage or expired IDs before a single drink is poured.</p>
+                        </div>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> ID scanning that confirms age in seconds</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Automatic alerts for expired or underage IDs
+                            </li>
+                            <li><i class="fa-solid fa-circle-check"></i> Full compliance record logged for every scan
+                            </li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Fast Rounds & Splits -->
+                <div class="fd-panel"
+                    style="background-image: url('bar_panel_rounds.png'); background-position: 60% center;"
+                    id="panel-rounds">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">03</span>
+                        <span class="label-text">Rounds &amp; Splits</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">03</span>
+                        <div class="fd-panel__text-group">
+                            <h2>Fast Rounds &amp; Splits</h2>
+                            <p>Serve the rush without the math. VizionPOS fires repeat rounds in a tap and splits any tab by
+                                guest, item, or evenly — no calculator, no confusion.</p>
+                        </div>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> One-tap reorder for popular rounds and shots
+                            </li>
+                            <li><i class="fa-solid fa-circle-check"></i> Split tabs by person, item, or custom amount
+                                instantly</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Apply happy-hour pricing automatically by time
+                                of day</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 4: Nightly Reports -->
+                <div class="fd-panel"
+                    style="background-image: url('bar_panel_reports.png'); background-position: 90% center;"
+                    id="panel-reports">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">04</span>
+                        <span class="label-text">Nightly Reports</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">04</span>
+                        <div class="fd-panel__text-group">
+                            <h2>End-of-Night Reports</h2>
+                            <p>Close out clean every time. VizionPOS generates end-of-night reports with sales, tips, voids,
+                                and pour data, so reconciliation takes minutes instead of an hour.</p>
+                        </div>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Automated nightly sales, tip, and void
+                                summaries</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Pour and product mix reports to spot shrinkage
+                            </li>
+                            <li><i class="fa-solid fa-circle-check"></i> Cash-drawer reconciliation in a few taps</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SOCIAL PROOF / TESTIMONIALS ===================== -->
+    <section class="bar-testimonials">
+        <div class="container">
+            <div class="bar-testimonials__header gsap-reveal-up">
+                <span class="bar-section-tag">Trusted Behind the Bar</span>
+                <h2 class="bar-testimonials__title">Proven in the Rush</h2>
+            </div>
+
+            <div class="bar-testimonials__grid">
+                <!-- Testimonial 1 -->
+                <div class="bar-testi-card gsap-reveal-up" id="testi-1">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="testi-text">“Pre-auth on tabs cut our walkouts to almost zero. On a busy Saturday that's
+                        hundreds of dollars we used to just lose.”</p>
+                    <div class="testi-author">
+                        <div class="author-info">
+                            <strong>Mike Dolan</strong>
+                            <span>Owner, The Anchor Pub</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bar-testi-card gsap-reveal-up" id="testi-2">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="testi-text">“ID scanning at the register saved us during a compliance check. Every flagged
+                        scan is logged — the inspector was impressed.”</p>
+                    <div class="testi-author">
+                        <div class="author-info">
+                            <strong>Bianca Ruiz</strong>
+                            <span>Bar Manager, Velvet Room</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FREQUENTLY ASKED QUESTIONS ===================== -->
+    <section class="bar-faq" id="bar-faq">
+        <div class="container">
+            <div class="casual-faq__layout"> <!-- Utilizing the beautiful casual-faq structural classes -->
+                <!-- Left: Title Column -->
+                <div class="casual-faq__header gsap-reveal-up">
+                    <span class="bar-section-tag">Collateral Info</span>
+                    <h2 class="casual-faq__title">Frequently Asked <span
+                            class="casual-faq__title-accent">Questions</span></h2>
+                    <p class="casual-faq__subtitle">Got questions about open tabs, compliance logs, or split checks?
+                        We've got the answers.</p>
+                </div>
+
+                <!-- Right: Accordion Column -->
+                <div class="casual-faq__accordion">
+                    <!-- Q1 -->
+                    <div class="casual-faq__item gsap-reveal-up" id="faq-1">
+                        <button class="casual-faq__question" aria-expanded="false">
+                            <span>How does the bar POS system handle open tabs?</span>
+                            <span class="casual-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="casual-faq__answer">
+                            <div class="answer-inner">
+                                <p>You can open a tab on a card in seconds, add rounds with a tap, and pre-authorize
+                                    cards to prevent walkouts. Tabs transfer easily between bartenders and tables, so
+                                    nothing gets lost during the rush.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="casual-faq__item gsap-reveal-up" id="faq-2">
+                        <button class="casual-faq__question" aria-expanded="false">
+                            <span>Does VizionPOS verify customer age?</span>
+                            <span class="casual-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="casual-faq__answer">
+                            <div class="answer-inner">
+                                <p>Yes. Built-in age verification scans IDs right at the register, instantly flagging
+                                    expired or underage IDs and logging a compliance record for every flagged
+                                    transaction.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="casual-faq__item gsap-reveal-up" id="faq-3">
+                        <button class="casual-faq__question" aria-expanded="false">
+                            <span>Can we split a tab between several customers?</span>
+                            <span class="casual-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="casual-faq__answer">
+                            <div class="answer-inner">
+                                <p>Easily. Split any tab by person, item, or a custom dollar amount in seconds — no
+                                    calculator needed — so closing out a big group is fast and accurate.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="casual-faq__item gsap-reveal-up" id="faq-4">
+                        <button class="casual-faq__question" aria-expanded="false">
+                            <span>How fast is the end-of-night close-out?</span>
+                            <span class="casual-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="casual-faq__answer">
+                            <div class="answer-inner">
+                                <p>Most bars close out in minutes. VizionPOS auto-generates sales, tip, void, and pour
+                                    reports and reconciles the cash drawer in a few taps, turning a tedious hour into a
+                                    quick routine.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA ===================== -->
+    <section class="bar-cta">
+        <div class="bar-cta__bg" style="background-image: url('bar_cta_light.png');"></div>
+        <div class="bar-cta__overlay"></div>
+        <div class="container bar-cta__container">
+            <div class="bar-cta__grid">
+                <div class="bar-cta__left">
+                    <span class="bar-section-tag bar-section-tag--light">Get Started</span>
+                    <h2 class="gsap-reveal-up-cta">Ready to Beat the <span class="casual-heading-teal">Saturday
+                            Rush?</span></h2>
+                    <ul class="bar-cta__bullets gsap-reveal-up-cta">
+                        <li><i class="fa-solid fa-circle-check"></i> Open &amp; pre-auth tabs instantly</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 100% compliant ID scanning</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Clean close-out in 10 minutes</li>
+                    </ul>
+                </div>
+                <div class="bar-cta__right">
+                    <p class="gsap-reveal-up-cta">On a packed night, your POS should keep up with your bartenders — not
+                        slow them down. VizionPOS makes tabs, age verification, and split checks effortless so you pour
+                        more and worry less. See it handle your busiest rush when you book a free demo at vizionpos.com.
+                        Or start your free trial today and run your bar on a bar POS system built for the rush.</p>
+                    <div class="bar-cta__actions gsap-reveal-up-cta">
+                        <button class="cta-btn yellow bar-cta__primary" id="cta-trial-final">Start Free Trial</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/js/loader.js"></script>
+
+    <!-- Cal.com Embed -->
+    <script type="text/javascript">
+        (function (C, A, L) {
+            let p = function (a, ar) { a.q.push(ar); };
+            let d = C.document;
+            C.Cal = C.Cal || function () {
+                let cal = C.Cal;
+                let ar = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    d.head.appendChild(d.createElement("script")).src = A;
+                    cal.loaded = true;
+                }
+                if (ar[0] === L) {
+                    const api = function () { p(api, arguments); };
+                    const namespace = ar[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = cal.ns[namespace] || api;
+                        p(cal.ns[namespace], ar);
+                        p(cal, ["initNamespace", namespace]);
+                    } else p(cal, ar);
+                    return;
+                }
+                p(cal, ar);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", { origin: "https://cal.com" });
+        Cal("ui", {
+            styles: { branding: { brandColor: "#308e98" } },
+            hideEventTypeDetails: false,
+            layout: "month_view"
+        });
+        function bindCalButtons() {
+            const ctas = document.querySelectorAll('.cta-btn');
+            ctas.forEach(cta => {
+                cta.addEventListener('click', (e) => e.preventDefault());
+                cta.setAttribute('data-cal-link', 'piyushchandak/30min');
+                cta.setAttribute('data-cal-config', '{"layout":"month_view"}');
+            });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bindCalButtons);
+        } else {
+            bindCalButtons();
+        }
+    </script>
+
+    <!-- Page Animations Script -->
+    <script src="animations.js"></script>
+
+</body>
+
+</html>
