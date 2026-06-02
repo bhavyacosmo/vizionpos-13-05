@@ -434,14 +434,154 @@
             btn.addEventListener('click', () => goTo(parseInt(btn.dataset.goto)));
         });
 
+        // Helper to convert File to raw Base64 string
+        const fileToBase64 = (file) => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = (error) => reject(error);
+            reader.readAsDataURL(file);
+        });
+
         // Submit Action
-        btnSubmit.addEventListener('click', () => {
+        btnSubmit.addEventListener('click', async () => {
             const agreed = document.getElementById('agree-terms').checked;
             if (!agreed) {
                 alert('Please agree to the Terms of Service and Privacy Policy.');
                 return;
             }
-            alert('🎉 Application submitted successfully! We\'ll review your details and documents and get in touch within 1-2 business days.');
+
+            // Get overlay and card elements
+            const overlay = document.getElementById('status-overlay');
+            const cardLoading = document.getElementById('overlay-card-loading');
+            const cardSuccess = document.getElementById('overlay-card-success');
+            const cardError = document.getElementById('overlay-card-error');
+            const errorList = document.getElementById('error-list');
+
+            // Show loading state in overlay
+            overlay.style.display = 'flex';
+            cardLoading.style.display = 'block';
+            cardSuccess.style.display = 'none';
+            cardError.style.display = 'none';
+
+            try {
+                // Gather form fields
+                const ownerEmail = document.getElementById('owner-email').value;
+                const ownerContact = document.getElementById('owner-phone').value;
+                const businessPhone = document.getElementById('business-phone').value || '';
+                const ssn = document.getElementById('ssn').value;
+
+                // Map payment mode value
+                const paymentModeRaw = document.querySelector('input[name="payment-mode"]:checked')?.value;
+                let modeOfPayment = 'both';
+                if (paymentModeRaw === 'Online for website') {
+                    modeOfPayment = 'online_website';
+                } else if (paymentModeRaw === 'Payment Links payment terminal for retails/kiosk/restaurant') {
+                    modeOfPayment = 'payment_links';
+                } else if (paymentModeRaw === 'Both') {
+                    modeOfPayment = 'both';
+                }
+
+                // Construct documents object (only include if files are uploaded)
+                const documents = {};
+
+                if (fileStates.inc.length > 0) {
+                    documents.certificate_of_inc = {
+                        filename: fileStates.inc[0].name,
+                        data: await fileToBase64(fileStates.inc[0])
+                    };
+                }
+
+                if (fileStates.id.length > 0) {
+                    documents.govt_id = {
+                        filename: fileStates.id[0].name,
+                        data: await fileToBase64(fileStates.id[0])
+                    };
+                }
+
+                if (fileStates.bank.length > 0) {
+                    documents.void_check = {
+                        filename: fileStates.bank[0].name,
+                        data: await fileToBase64(fileStates.bank[0])
+                    };
+                }
+
+                if (fileStates.fns.length > 0) {
+                    documents.fns_certificate = {
+                        filename: fileStates.fns[0].name,
+                        data: await fileToBase64(fileStates.fns[0])
+                    };
+                }
+
+                // Map the store photos to business_photo_outside as per API
+                if (fileStates.pic.length > 0) {
+                    documents.business_photo_outside = {
+                        filename: fileStates.pic[0].name,
+                        data: await fileToBase64(fileStates.pic[0])
+                    };
+                }
+
+                const payload = {
+                    mode_of_payment: modeOfPayment,
+                    owner_email: ownerEmail,
+                    owner_contact: ownerContact,
+                    ssn: ssn,
+                    business_phone: businessPhone,
+                    documents: documents
+                };
+
+                // Fallback to localhost proxy port if page runs via VS Code Live Server on port 5501
+                const apiHost = window.location.port === '5501' ? 'http://localhost:3000' : '';
+
+                const response = await fetch(`${apiHost}/api/submit-application`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (response.status === 201) {
+                    // Success! Display reference number
+                    document.getElementById('success-reference-id').textContent = data.result?.reference || 'PT/00001';
+                    cardLoading.style.display = 'none';
+                    cardSuccess.style.display = 'block';
+                } else if (response.status === 400 && data.errors) {
+                    // Validation Errors from Odoo
+                    errorList.innerHTML = '';
+                    const ul = document.createElement('ul');
+                    Object.entries(data.errors).forEach(([field, reason]) => {
+                        const li = document.createElement('li');
+                        li.innerHTML = `<strong>${field.replace('_', ' ')}</strong>: ${reason}`;
+                        ul.appendChild(li);
+                    });
+                    errorList.appendChild(ul);
+                    
+                    cardLoading.style.display = 'none';
+                    cardError.style.display = 'block';
+                } else {
+                    // Other error (502, 500, 401, etc.)
+                    errorList.innerHTML = `<p style="color: #991b1b; font-size: 0.85rem; margin: 0;">${data.message || 'An error occurred while submitting. Please check your network connection.'}</p>`;
+                    cardLoading.style.display = 'none';
+                    cardError.style.display = 'block';
+                }
+            } catch (err) {
+                console.error('Error during form submission:', err);
+                errorList.innerHTML = `<p style="color: #991b1b; font-size: 0.85rem; margin: 0;">Could not connect to the proxy server. Please ensure the local proxy server is running on port 3000.</p>`;
+                cardLoading.style.display = 'none';
+                cardError.style.display = 'block';
+            }
+        });
+
+        // Close error overlay button
+        document.getElementById('btn-error-close').addEventListener('click', () => {
+            document.getElementById('status-overlay').style.display = 'none';
+        });
+
+        // Done success button (redirect to homepage)
+        document.getElementById('btn-success-done').addEventListener('click', () => {
+            window.location.href = '/index.html';
         });
 
         // Masking SSN for display
@@ -598,6 +738,49 @@
         });
     });
     </script>
+
+    <!-- Submission Status Overlay (Spinner, Success, or Error) -->
+    <div id="status-overlay" class="submit-overlay" style="display: none;">
+        <!-- Loading State Card -->
+        <div id="overlay-card-loading" class="submit-overlay-card">
+            <div class="spinner"></div>
+            <h3>Submitting Application...</h3>
+            <p>Please wait while we encrypt your files and register your request in Odoo CRM.</p>
+        </div>
+
+        <!-- Success State Card -->
+        <div id="overlay-card-success" class="submit-overlay-card" style="display: none;">
+            <div class="status-icon success">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3>Application Submitted!</h3>
+            <p>Your merchant application has been successfully registered in Odoo CRM.</p>
+            <div class="reference-badge">
+                <span>Reference ID:</span>
+                <strong id="success-reference-id">PT/00001</strong>
+            </div>
+            <p class="status-tip">We'll review your details and documents and get in touch within 1-2 business days.</p>
+            <button type="button" class="btn btn--primary" id="btn-success-done" style="margin-top: 1.5rem; width: 100%; justify-content: center;">
+                Return to Home
+            </button>
+        </div>
+
+        <!-- Error State Card -->
+        <div id="overlay-card-error" class="submit-overlay-card" style="display: none;">
+            <div class="status-icon error">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </div>
+            <h3>Submission Failed</h3>
+            <p>We encountered errors while verifying your application details with Odoo ERP:</p>
+            <div class="error-list-container" id="error-list">
+                <!-- Errors injected here -->
+            </div>
+            <button type="button" class="btn btn--ghost" id="btn-error-close" style="margin-top: 1.5rem; width: 100%; justify-content: center;">
+                Go Back & Fix
+            </button>
+        </div>
+    </div>
 </body>
 
 </html>
+
