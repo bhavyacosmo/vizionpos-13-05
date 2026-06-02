@@ -78,11 +78,11 @@
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="owner-phone">Owner Contact Number <span class="required">*</span></label>
-                                <input type="tel" id="owner-phone" placeholder="e.g., (555) 123-4567" required>
+                                <input type="tel" id="owner-phone" placeholder="e.g., 5551234567" required pattern="[0-9]{10}" title="Please enter a 10-digit phone number (numbers only)" maxlength="10">
                             </div>
                             <div class="form-group">
                                 <label for="business-phone">Business Phone Number <span class="optional">(Optional)</span></label>
-                                <input type="tel" id="business-phone" placeholder="e.g., (555) 987-6543">
+                                <input type="tel" id="business-phone" placeholder="e.g., 5559876543" pattern="[0-9]{10}" title="Please enter a 10-digit phone number (numbers only)" maxlength="10">
                             </div>
                         </div>
                     </form>
@@ -130,28 +130,30 @@
                     <p class="form-card__subtitle">Please upload your business entity verification files.</p>
 
                     <form class="wizard-form" id="form-step-3">
-                        <div class="form-group">
-                            <label>Certificate of Inc. (tax ID) or (SS4 Letter) <span class="required">*</span></label>
-                            <p class="field-hint">Upload up to 5 supported files: PDF, document, drawing, image, presentation, or spreadsheet. Max 10 MB per file.</p>
-                            <div class="upload-zone" id="inc-upload-zone">
-                                <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <p><strong>Click to upload or drag and drop files</strong></p>
-                                <span class="upload-hint">PDF, DOC, XLS, PPT, JPG, PNG (Max 10MB/file, up to 5 files)</span>
-                                <input type="file" id="inc-doc" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" hidden>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Certificate of Inc. (tax ID) or (SS4 Letter) <span class="required">*</span></label>
+                                <p class="field-hint">Upload up to 5 supported files: PDF, document, drawing, image, presentation, or spreadsheet. Max 10 MB per file.</p>
+                                <div class="upload-zone" id="inc-upload-zone">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <p><strong>Click to upload or drag and drop files</strong></p>
+                                    <span class="upload-hint">PDF, DOC, XLS, PPT, JPG, PNG (Max 10MB/file, up to 5 files)</span>
+                                    <input type="file" id="inc-doc" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" hidden>
+                                </div>
+                                <div class="uploaded-files-list" id="inc-files-list"></div>
                             </div>
-                            <div class="uploaded-files-list" id="inc-files-list"></div>
-                        </div>
 
-                        <div class="form-group">
-                            <label>FNS Certificate <span class="optional">(Optional)</span></label>
-                            <p class="field-hint">Upload 1 supported file: PDF, document, image, or presentation. Max 10 MB.</p>
-                            <div class="upload-zone" id="fns-upload-zone">
-                                <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <p><strong>Click to upload or drag and drop a file</strong></p>
-                                <span class="upload-hint">PDF, DOC, PPT, JPG, PNG (Max 10MB)</span>
-                                <input type="file" id="fns-doc" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" hidden>
+                            <div class="form-group">
+                                <label>FNS Certificate <span class="optional">(Optional)</span></label>
+                                <p class="field-hint">Upload 1 supported file: PDF, document, image, or presentation. Max 10 MB.</p>
+                                <div class="upload-zone" id="fns-upload-zone">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <p><strong>Click to upload or drag and drop a file</strong></p>
+                                    <span class="upload-hint">PDF, DOC, PPT, JPG, PNG (Max 10MB)</span>
+                                    <input type="file" id="fns-doc" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" hidden>
+                                </div>
+                                <div class="uploaded-files-list" id="fns-files-list"></div>
                             </div>
-                            <div class="uploaded-files-list" id="fns-files-list"></div>
                         </div>
                     </form>
                 </div>
@@ -164,28 +166,30 @@
                     <p class="form-card__subtitle">Verify your home address identity and your merchant deposit account.</p>
 
                     <form class="wizard-form" id="form-step-4">
-                        <div class="form-group">
-                            <label>Govt ID - includes home address <span class="required">*</span></label>
-                            <p class="field-hint">Driver's license, passport or state ID showing home address. Upload up to 5 supported files: PDF, document, or image. Max 10 MB per file.</p>
-                            <div class="upload-zone" id="id-upload-zone">
-                                <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <p><strong>Click to upload or drag and drop files</strong></p>
-                                <span class="upload-hint">PDF, DOC, JPG, PNG (Max 10MB/file, up to 5 files)</span>
-                                <input type="file" id="id-doc" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" hidden>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Govt ID - includes home address <span class="required">*</span></label>
+                                <p class="field-hint">Driver's license, passport or state ID showing home address. Upload up to 5 supported files: PDF, document, or image. Max 10 MB per file.</p>
+                                <div class="upload-zone" id="id-upload-zone">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <p><strong>Click to upload or drag and drop files</strong></p>
+                                    <span class="upload-hint">PDF, DOC, JPG, PNG (Max 10MB/file, up to 5 files)</span>
+                                    <input type="file" id="id-doc" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" hidden>
+                                </div>
+                                <div class="uploaded-files-list" id="id-files-list"></div>
                             </div>
-                            <div class="uploaded-files-list" id="id-files-list"></div>
-                        </div>
 
-                        <div class="form-group">
-                            <label>Void check or bank letter (no personal accounts) <span class="required">*</span></label>
-                            <p class="field-hint">Verify your business checking deposit routing. Upload 1 supported file: PDF, document, drawing, image, presentation, or spreadsheet. Max 10 MB.</p>
-                            <div class="upload-zone" id="bank-upload-zone">
-                                <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <p><strong>Click to upload or drag and drop a file</strong></p>
-                                <span class="upload-hint">PDF, DOC, XLS, PPT, JPG, PNG (Max 10MB)</span>
-                                <input type="file" id="bank-doc" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" hidden>
+                            <div class="form-group">
+                                <label>Void check or bank letter (no personal accounts) <span class="required">*</span></label>
+                                <p class="field-hint">Verify your business checking deposit routing. Upload 1 supported file: PDF, document, drawing, image, presentation, or spreadsheet. Max 10 MB.</p>
+                                <div class="upload-zone" id="bank-upload-zone">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <p><strong>Click to upload or drag and drop a file</strong></p>
+                                    <span class="upload-hint">PDF, DOC, XLS, PPT, JPG, PNG (Max 10MB)</span>
+                                    <input type="file" id="bank-doc" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" hidden>
+                                </div>
+                                <div class="uploaded-files-list" id="bank-files-list"></div>
                             </div>
-                            <div class="uploaded-files-list" id="bank-files-list"></div>
                         </div>
 
                         <div class="security-notice">
@@ -206,16 +210,30 @@
                     <p class="form-card__subtitle">Upload store photos and confirm your entries are correct before submitting.</p>
 
                     <div class="wizard-form">
-                        <div class="form-group" style="margin-bottom: 2rem;">
-                            <label>Picture of outside of business and inside <span class="optional">(Optional)</span></label>
-                            <p class="field-hint">Upload 1 supported file showing your business exterior or interior layout. Max 10 MB.</p>
-                            <div class="upload-zone" id="pic-upload-zone">
-                                <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <p><strong>Click to upload or drag and drop a photo</strong></p>
-                                <span class="upload-hint">PDF, DOC, JPG, PNG (Max 10MB)</span>
-                                <input type="file" id="pic-doc" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" hidden>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Business Photo – Outside <span class="optional">(Optional)</span></label>
+                                <p class="field-hint">Upload 1 photo showing your business exterior. JPG, PNG, PDF (Max 10 MB).</p>
+                                <div class="upload-zone" id="pic-outside-upload-zone">
+                                    <i class="fa-solid fa-store"></i>
+                                    <p><strong>Click to upload or drag and drop</strong></p>
+                                    <span class="upload-hint">JPG, PNG, PDF (Max 10MB)</span>
+                                    <input type="file" id="pic-outside-doc" accept=".jpg,.jpeg,.png,.pdf" hidden>
+                                </div>
+                                <div class="uploaded-files-list" id="pic-outside-files-list"></div>
                             </div>
-                            <div class="uploaded-files-list" id="pic-files-list"></div>
+
+                            <div class="form-group">
+                                <label>Business Photo – Inside <span class="optional">(Optional)</span></label>
+                                <p class="field-hint">Upload 1 photo showing your business interior layout. JPG, PNG, PDF (Max 10 MB).</p>
+                                <div class="upload-zone" id="pic-inside-upload-zone">
+                                    <i class="fa-solid fa-images"></i>
+                                    <p><strong>Click to upload or drag and drop</strong></p>
+                                    <span class="upload-hint">JPG, PNG, PDF (Max 10MB)</span>
+                                    <input type="file" id="pic-inside-doc" accept=".jpg,.jpeg,.png,.pdf" hidden>
+                                </div>
+                                <div class="uploaded-files-list" id="pic-inside-files-list"></div>
+                            </div>
                         </div>
                     </div>
 
@@ -255,7 +273,8 @@
                                 <div class="review-item"><span class="review-label">FNS Certificate</span><span class="review-value" id="rev-fns-docs">—</span></div>
                                 <div class="review-item"><span class="review-label">Government ID</span><span class="review-value" id="rev-id-docs">—</span></div>
                                 <div class="review-item"><span class="review-label">Voided Check / Bank Letter</span><span class="review-value" id="rev-bank-docs">—</span></div>
-                                <div class="review-item"><span class="review-label">Store Photos</span><span class="review-value" id="rev-pic-docs">—</span></div>
+                                <div class="review-item"><span class="review-label">Business Photo – Outside</span><span class="review-value" id="rev-pic-outside-docs">Not uploaded</span></div>
+                                <div class="review-item"><span class="review-label">Business Photo – Inside</span><span class="review-value" id="rev-pic-inside-docs">Not uploaded</span></div>
                             </div>
                         </div>
                     </div>
@@ -280,13 +299,13 @@
                     <i class="fa-solid fa-paper-plane"></i> Submit Application
                 </button>
             </div>
+
+            <!-- Simple Copyright inside content container -->
+            <footer class="copyright-bar">
+                <p>&copy; 2026 VizionPOS. All rights reserved.</p>
+            </footer>
         </section>
     </main>
-
-    <!-- Simple Copyright -->
-    <footer class="copyright-bar">
-        <p>&copy; 2026 VizionPOS. All rights reserved.</p>
-    </footer>
 
     <!-- Component Loader -->
     <script src="/js/loader.js"></script>
@@ -294,6 +313,16 @@
     <!-- Wizard Logic -->
     <script>
     document.addEventListener('DOMContentLoaded', () => {
+        // Enforce numeric only and 10 digit limit on phone fields
+        const phoneInputs = [document.getElementById('owner-phone'), document.getElementById('business-phone')];
+        phoneInputs.forEach(input => {
+            if (input) {
+                input.addEventListener('input', () => {
+                    input.value = input.value.replace(/\D/g, '').slice(0, 10);
+                });
+            }
+        });
+
         const steps = document.querySelectorAll('.form-step');
         const navItems = document.querySelectorAll('.step-nav__item');
         const btnBack = document.getElementById('btn-back');
@@ -303,13 +332,14 @@
         let current = 1;
         const total = steps.length;
 
-        // File states: inc (multiple 5), fns (single 1), id (multiple 5), bank (single 1), pic (single 1)
+        // File states: inc (multiple 5), fns (single 1), id (multiple 5), bank (single 1), pic-outside (single 1), pic-inside (single 1)
         const fileStates = {
             inc: [],
             fns: [],
             id: [],
             bank: [],
-            pic: []
+            'pic-outside': [],
+            'pic-inside': []
         };
 
         const fileConfigs = {
@@ -317,7 +347,8 @@
             fns: { multiple: false, limit: 1, label: "FNS Certificate" },
             id: { multiple: true, limit: 5, label: "Government ID" },
             bank: { multiple: false, limit: 1, label: "Voided Check / Bank Letter" },
-            pic: { multiple: false, limit: 1, label: "Store Photo" }
+            'pic-outside': { multiple: false, limit: 1, label: "Business Photo – Outside" },
+            'pic-inside': { multiple: false, limit: 1, label: "Business Photo – Inside" }
         };
 
         function goTo(n) {
@@ -342,9 +373,11 @@
                 btnNext.style.display = 'none';
                 btnSubmit.style.display = '';
                 populateReview();
+                document.body.classList.add('step-5-active');
             } else {
                 btnNext.style.display = '';
                 btnSubmit.style.display = 'none';
+                document.body.classList.remove('step-5-active');
             }
 
             // Scroll to top of form
@@ -354,7 +387,7 @@
         // Validate step fields before going forward
         function validateStep(stepIdx) {
             const stepEl = document.getElementById(`step-${stepIdx}`);
-            const inputs = stepEl.querySelectorAll('input[required], select[required], textarea[required]');
+            const inputs = stepEl.querySelectorAll('input, select, textarea');
             let valid = true;
 
             inputs.forEach(input => {
@@ -512,11 +545,19 @@
                     };
                 }
 
-                // Map the store photos to business_photo_outside as per API
-                if (fileStates.pic.length > 0) {
+                // Business Photo – Outside
+                if (fileStates['pic-outside'].length > 0) {
                     documents.business_photo_outside = {
-                        filename: fileStates.pic[0].name,
-                        data: await fileToBase64(fileStates.pic[0])
+                        filename: fileStates['pic-outside'][0].name,
+                        data: await fileToBase64(fileStates['pic-outside'][0])
+                    };
+                }
+
+                // Business Photo – Inside
+                if (fileStates['pic-inside'].length > 0) {
+                    documents.business_photo_inside = {
+                        filename: fileStates['pic-inside'][0].name,
+                        data: await fileToBase64(fileStates['pic-inside'][0])
                     };
                 }
 
@@ -617,8 +658,11 @@
             document.getElementById('rev-bank-docs').textContent = fileStates.bank.length > 0 
                 ? fileStates.bank[0].name 
                 : '—';
-            document.getElementById('rev-pic-docs').textContent = fileStates.pic.length > 0 
-                ? fileStates.pic[0].name 
+            document.getElementById('rev-pic-outside-docs').textContent = fileStates['pic-outside'].length > 0
+                ? fileStates['pic-outside'][0].name
+                : 'Not uploaded';
+            document.getElementById('rev-pic-inside-docs').textContent = fileStates['pic-inside'].length > 0
+                ? fileStates['pic-inside'][0].name
                 : 'Not uploaded';
         }
 
@@ -693,7 +737,7 @@
         }
 
         // Setup dropzones
-        const keys = ['inc', 'fns', 'id', 'bank', 'pic'];
+        const keys = ['inc', 'fns', 'id', 'bank', 'pic-outside', 'pic-inside'];
         keys.forEach(key => {
             const zone = document.getElementById(`${key}-upload-zone`);
             const input = document.getElementById(`${key}-doc`);

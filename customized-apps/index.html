@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom POS App for Business | Branded | VizionPOS</title>
+    <meta name="description"
+        content="A custom POS app for your business with your branding, loyalty, and mobile ordering. Put your store in every pocket. Book a free demo today.">
+    <link rel="canonical" href="https://vizionpos.com/customized-apps">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="pos-systems-page">
+    <!-- Page Scroll Progress Bar -->
+    <div class="scroll-progress-wrapper">
+        <div class="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="pos-hero">
+        <!-- Background image -->
+        <div class="pos-hero__bg"></div>
+        <!-- Overlay -->
+        <div class="pos-hero__overlay"></div>
+        <!-- Floating orbs -->
+        <div class="pos-hero__orb orb-1"></div>
+        <div class="pos-hero__orb orb-2"></div>
+
+        <div class="container pos-hero__container">
+            <div class="pos-hero__content">
+                <div class="pos-hero__badge">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <span>VizionPOS Branded App Platform</span>
+                </div>
+                <h1 class="pos-hero__h1">
+                    Your Own Custom<br>POS App for Business,<br><span class="text-gradient">Fully Branded</span>
+                </h1>
+                <p class="pos-hero__desc">
+                    Put your brand, loyalty program, and mobile ordering right in your customers' pockets.
+                </p>
+                <div class="pos-hero__actions">
+                    <button class="cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                    <button class="cta-btn ghost" id="hero-cta-trial">Start Free Trial <i
+                            class="fa-solid fa-play"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== INTRO SECTION ===================== -->
+    <section class="pos-intro">
+        <div class="container pos-intro__container">
+            <div class="pos-intro__content">
+                <span class="pos-section-tag">Own Your Channel</span>
+                <h2 class="pos-intro__heading typewriter-heading">
+                    Stop renting your<br><span class="text-gradient">own customers.</span>
+                </h2>
+                <div class="pos-intro__trust-row">
+                    <div class="pos-trust-badge"><i class="fa-solid fa-circle-check"></i> Fully White-Label</div>
+                    <div class="pos-trust-badge"><i class="fa-solid fa-circle-check"></i> Zero Commissions</div>
+                    <div class="pos-trust-badge"><i class="fa-solid fa-circle-check"></i> Push Notifications Included
+                    </div>
+                </div>
+                <div class="pos-intro__desc gsap-reveal">
+                    <p>Your customers live on their phones — but if your business doesn't have a presence there, you're
+                        handing that attention to competitors and third-party apps that charge a fee on every order. A
+                        generic ordering platform buries your brand and rents you your own customers.</p>
+                    <p>VizionPOS changes that with a custom POS app for business, built around your identity. Our
+                        branded ordering app puts your logo, menu, and loyalty program directly in your customers'
+                        pockets, with push notifications to bring them back and mobile ordering that flows straight into
+                        your POS. As a true white-label POS app, it looks and feels like yours — not ours.</p>
+                </div>
+            </div>
+            <div class="pos-intro__visual">
+                <!-- App Preview Card -->
+                <div class="simulator-card app-preview-card">
+                    <div class="simulator-card__header">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <span>Live App Preview</span>
+                    </div>
+                    <div class="app-preview-body">
+                        <div class="app-phone-mockup">
+                            <div class="app-phone-screen">
+                                <div class="app-screen-header">
+                                    <div class="app-screen-logo">
+                                        <i class="fa-solid fa-star" style="color:#f59e0b;"></i>
+                                        <span>YOUR BRAND</span>
+                                    </div>
+                                    <div class="app-screen-loyalty-pill">
+                                        <i class="fa-solid fa-trophy"></i> 340 pts
+                                    </div>
+                                </div>
+                                <div class="app-screen-banner">
+                                    <span class="app-banner-tag">🔥 Featured</span>
+                                    <p>Signature Burger <strong>$12.99</strong></p>
+                                </div>
+                                <div class="app-screen-categories">
+                                    <span class="app-cat active">All</span>
+                                    <span class="app-cat">Mains</span>
+                                    <span class="app-cat">Drinks</span>
+                                    <span class="app-cat">Desserts</span>
+                                </div>
+                                <div class="app-screen-items">
+                                    <div class="app-item">
+                                        <div class="app-item-icon"><i class="fa-solid fa-burger"></i></div>
+                                        <div class="app-item-info"><strong>Classic Burger</strong><span>$10.99</span>
+                                        </div>
+                                        <button class="app-item-add">+</button>
+                                    </div>
+                                    <div class="app-item">
+                                        <div class="app-item-icon"><i class="fa-solid fa-pizza-slice"></i></div>
+                                        <div class="app-item-info"><strong>Margherita Pizza</strong><span>$14.99</span>
+                                        </div>
+                                        <button class="app-item-add">+</button>
+                                    </div>
+                                    <div class="app-item">
+                                        <div class="app-item-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                                        <div class="app-item-info"><strong>Latte</strong><span>$4.50</span></div>
+                                        <button class="app-item-add">+</button>
+                                    </div>
+                                </div>
+                                <div class="app-screen-cart-bar">
+                                    <span><i class="fa-solid fa-cart-shopping"></i> 2 items</span>
+                                    <button class="app-cart-btn">View Order →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="simulator-footer-caption">
+                        <p>Your brand. Your colors. Your app — live in the App Store & Google Play.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES SHOWCASE ===================== -->
+    <section class="pos-features">
+        <div class="container">
+            <div class="pos-features__header gsap-reveal">
+                <span class="pos-section-tag">Key Features</span>
+                <h2 class="pos-features__title">A Custom POS App That's <span class="text-gradient">Truly Yours</span>
+                </h2>
+                <p class="pos-features__subtitle">Own your customer relationship from the first download to the
+                    hundredth order.</p>
+            </div>
+
+            <div class="pos-showcase gsap-reveal">
+                <!-- Background Image Layers for Cross-Fade -->
+                <div class="pos-showcase__bg active" style="background-image: url('app_branded.png');"></div>
+                <div class="pos-showcase__bg next"></div>
+
+                <!-- Dark Gradient Overlay for Readability -->
+                <div class="pos-showcase__overlay"></div>
+
+                <!-- Main Content Container -->
+                <div class="pos-showcase__container">
+                    <!-- Left Side: Content Detail Card -->
+                    <div class="pos-showcase__detail">
+                        <div class="pos-showcase__badge">
+                            <i class="fa-solid fa-palette" id="showcase-icon"></i>
+                            <span id="showcase-category">Feature 01</span>
+                        </div>
+                        <h3 class="pos-showcase__title" id="showcase-title">Fully Branded, Fully Yours</h3>
+                        <p class="pos-showcase__text" id="showcase-text">Own your customer relationship. Our custom POS
+                            app for business is fully branded with your name, colors, and logo, so customers connect
+                            with you — not a third-party marketplace.</p>
+                        <ul class="pos-showcase__list" id="showcase-list">
+                            <li><i class="fa-solid fa-circle-check"></i> Your branding, logo, and colors throughout the
+                                app</li>
+                            <li><i class="fa-solid fa-circle-check"></i> A white-label POS app published under your
+                                business name</li>
+                            <li><i class="fa-solid fa-circle-check"></i> A direct channel free of marketplace
+                                commissions</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bottom Thumbnails -->
+                    <div class="pos-showcase__thumbnails">
+                        <div class="thumb-card active" data-feature="0">
+                            <div class="thumb-card__img-wrap">
+                                <img src="app_branded.png" alt="Branded App">
+                            </div>
+                            <span>Branded App</span>
+                        </div>
+                        <div class="thumb-card" data-feature="1">
+                            <div class="thumb-card__img-wrap">
+                                <img src="app_loyalty.png" alt="Loyalty">
+                            </div>
+                            <span>Loyalty</span>
+                        </div>
+                        <div class="thumb-card" data-feature="2">
+                            <div class="thumb-card__img-wrap">
+                                <img src="app_push.png" alt="Push Notifications">
+                            </div>
+                            <span>Push Alerts</span>
+                        </div>
+                        <div class="thumb-card" data-feature="3">
+                            <div class="thumb-card__img-wrap">
+                                <img src="app_ordering.png" alt="Mobile Ordering">
+                            </div>
+                            <span>Mobile Orders</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section class="pos-testimonials">
+        <div class="testi-orb testi-orb--1"></div>
+        <div class="testi-orb testi-orb--2"></div>
+
+        <div class="container">
+            <div class="pos-testimonials__header gsap-reveal">
+                <span class="pos-section-tag">Testimonials</span>
+                <h2 class="pos-testimonials__title">Proven in <span class="text-gradient">Action</span></h2>
+                <p class="pos-testimonials__subtitle">Real business owners. Real results from their branded apps.</p>
+            </div>
+
+            <div class="testi-grid gsap-reveal">
+
+                <!-- Card 1 -->
+                <div class="testi-card" style="--card-delay: 0s;">
+                    <div class="testi-card__top">
+                        <div class="testi-card__stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="testi-card__quote-mark">"</div>
+                    </div>
+                    <p class="testi-card__text">"Our branded app now drives a third of our online orders, and we keep
+                        the commission we used to pay third-party platforms. It paid for itself in two months."</p>
+                    <div class="testi-card__author">
+                        <div class="testi-avatar testi-avatar--1">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div class="testi-author-info">
+                            <strong>Felipe Marín</strong>
+                            <span>Owner, Tortas El Sol</span>
+                        </div>
+                    </div>
+                    <div class="testi-card__accent-line"></div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="testi-card testi-card--featured" style="--card-delay: 0.12s;">
+                    <div class="testi-card__top">
+                        <div class="testi-card__stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="testi-card__quote-mark">"</div>
+                    </div>
+                    <p class="testi-card__text">"Push notifications fill our slow Tuesdays. One 'buy one get one' alert
+                        brought in 60 extra orders in a single evening."</p>
+                    <div class="testi-card__author">
+                        <div class="testi-avatar testi-avatar--2">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div class="testi-author-info">
+                            <strong>Grace Liu</strong>
+                            <span>Marketing Lead, Bubble &amp; Brew</span>
+                        </div>
+                    </div>
+                    <div class="testi-card__accent-line"></div>
+                </div>
+
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- ===================== FAQ SECTION ===================== -->
+    <section class="pos-faq">
+        <div class="container pos-faq__container">
+            <div class="pos-faq-layout-grid">
+                <div class="pos-faq-info-column gsap-reveal">
+                    <span class="pos-section-tag">FAQ</span>
+                    <h2 class="pos-faq__title">Frequently Asked <span class="text-gradient">Questions</span></h2>
+                    <p class="pos-faq__subtitle">Everything you need to know about your branded VizionPOS app.</p>
+
+                    <div class="faq-support-card">
+                        <div class="faq-support-avatars">
+                            <div class="faq-avatar-circle"
+                                style="background: linear-gradient(135deg, #308e98, #19828e);"><i
+                                    class="fa-solid fa-user-doctor"></i></div>
+                            <div class="faq-avatar-circle"
+                                style="background: linear-gradient(135deg, #0a425d, #308e98);"><i
+                                    class="fa-solid fa-user-tie"></i></div>
+                            <div class="faq-avatar-circle"
+                                style="background: linear-gradient(135deg, #19828e, #0a425d);"><i
+                                    class="fa-solid fa-user"></i></div>
+                        </div>
+                        <h4 class="faq-support-title">Still have questions?</h4>
+                        <p class="faq-support-desc">Talk to one of our app specialists and see a live demo of your
+                            branded app today.</p>
+                        <a href="/payment-terminals/index.html" class="faq-support-btn">Contact Support <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="faq-accordion-grid gsap-reveal">
+                    <!-- Q1 -->
+                    <div class="faq-card">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Will the custom POS app actually have my branding?</span>
+                            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Yes. The app is fully white-labeled with your name, logo, and colors, published under
+                                    your business identity. Customers experience your brand directly, not a third-party
+                                    marketplace.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="faq-card">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Does the app include my loyalty program?</span>
+                            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>It does. Loyalty points and rewards are built right into the app, earned and redeemed
+                                    automatically with every order, including tiered VIP perks to drive repeat business.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="faq-card">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Can I send promotions to customers through the app?</span>
+                            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Yes. Push notifications let you reach customers directly with specials, new items,
+                                    and rewards at no per-message cost — a powerful way to drive traffic on slow days.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="faq-card">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Do app orders connect to my POS?</span>
+                            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Absolutely. Mobile orders flow straight into your VizionPOS system and kitchen, with
+                                    real-time menu and inventory sync so you never oversell an item.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA SECTION ===================== -->
+    <section class="pos-cta">
+        <div class="pos-cta__bg"></div>
+        <div class="pos-cta__overlay"></div>
+        <div class="container pos-cta__container">
+            <div class="pos-cta-grid">
+                <div class="pos-cta-left gsap-reveal">
+                    <span class="pos-section-tag pos-section-tag--light">Get Started</span>
+                    <h2 class="pos-cta__title">Put Your Brand in Every <span class="text-lime">Customer's Pocket</span>
+                    </h2>
+                    <ul class="pos-cta-bullets">
+                        <li><i class="fa-solid fa-circle-check"></i> Fully branded — your name, logo, and colors</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Loyalty, push notifications &amp; mobile ordering
+                            built in</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Zero marketplace commissions on every order</li>
+                    </ul>
+                </div>
+                <div class="pos-cta-right gsap-reveal">
+                    <p class="pos-cta__desc">
+                        Your customers are on their phones — make sure they're looking at your brand, not a
+                        competitor's. VizionPOS builds you a fully branded app with loyalty, push notifications, and
+                        mobile ordering baked in. See your app come to life when you book a free demo. Or start your
+                        free trial today and put your business in every customer's pocket.
+                    </p>
+                    <div class="pos-cta__actions">
+                        <button class="cta-btn yellow" id="cta-demo-final">Book a Free Demo <i
+                                class="fa-solid fa-arrow-right"></i></button>
+
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/js/loader.js"></script>
+
+    <!-- Cal.com Embed Integration -->
+    <script type="text/javascript">
+        (function (C, A, L) {
+            let p = function (a, ar) { a.q.push(ar); };
+            let d = C.document;
+            C.Cal = C.Cal || function () {
+                let cal = C.Cal;
+                let ar = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    d.head.appendChild(d.createElement("script")).src = A;
+                    cal.loaded = true;
+                }
+                if (ar[0] === L) {
+                    const api = function () { p(api, arguments); };
+                    const namespace = ar[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = cal.ns[namespace] || api;
+                        p(cal.ns[namespace], ar);
+                        p(cal, ["initNamespace", namespace]);
+                    } else p(cal, ar);
+                    return;
+                }
+                p(cal, ar);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", { origin: "https://cal.com" });
+        Cal("ui", {
+            styles: { branding: { brandColor: "#308e98" } },
+            hideEventTypeDetails: false,
+            layout: "month_view"
+        });
+        function bindCalButtons() {
+            const ctas = document.querySelectorAll('.cta-btn');
+            ctas.forEach(cta => {
+                if (cta.textContent.includes('Demo') || cta.id.includes('demo')) {
+                    cta.addEventListener('click', (e) => e.preventDefault());
+                    cta.setAttribute('data-cal-link', 'piyushchandak/30min');
+                    cta.setAttribute('data-cal-config', '{"layout":"month_view"}');
+                } else if (cta.textContent.includes('Trial') || cta.id.includes('trial')) {
+                    cta.addEventListener('click', () => {
+                        window.location.href = '/contact/index.html';
+                    });
+                }
+            });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bindCalButtons);
+        } else {
+            bindCalButtons();
+        }
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="animations.js"></script>
+</body>
+
+</html>

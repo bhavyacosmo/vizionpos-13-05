@@ -112,6 +112,9 @@
             const loaded = await loadComponent('navbar-placeholder', '/components/navbar.html');
             if (loaded) {
                 initNavbar();
+                if (typeof ScrollTrigger !== 'undefined') {
+                    ScrollTrigger.refresh();
+                }
                 
                 // Re-bind Cal.com buttons dynamically if the embed script exists on the page
                 if (typeof Cal !== 'undefined' && window.Cal) {
@@ -131,6 +134,9 @@
             const loaded = await loadComponent('footer-placeholder', '/components/footer.html');
             if (loaded) {
                 initFooter();
+                if (typeof ScrollTrigger !== 'undefined') {
+                    ScrollTrigger.refresh();
+                }
             }
         }
     });

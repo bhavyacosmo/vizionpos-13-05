@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-in-One POS System | Cloud-Based | VizionPOS</title>
+    <meta name="description"
+        content="An all-in-one POS system with cloud back-office, real-time reporting, and 99.9% uptime. Run any business with ease. Book a free demo today.">
+    <link rel="canonical" href="https://vizionpos.com/pos-systems">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+    
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="pos-systems-page">
+    <!-- Page Scroll Progress Bar -->
+    <div class="scroll-progress-wrapper">
+        <div class="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="pos-hero">
+        <!-- Background image with blur -->
+        <div class="pos-hero__bg"></div>
+        <!-- Overlay -->
+        <div class="pos-hero__overlay"></div>
+        <!-- Floating orbs -->
+        <div class="pos-hero__orb orb-1"></div>
+        <div class="pos-hero__orb orb-2"></div>
+        
+        <div class="container pos-hero__container">
+            <div class="pos-hero__content">
+                <div class="pos-hero__badge">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    <span>VizionPOS Unified Cloud POS</span>
+                </div>
+                <h1 class="pos-hero__h1">
+                    The All-in-One <br>POS System for <br><span class="text-gradient">Any Business You Run</span>
+                </h1>
+                <p class="pos-hero__desc">
+                    One cloud platform for sales, inventory, staff, and reporting — built to flex with your business.
+                </p>
+                <div class="pos-hero__actions">
+                    <button class="cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i class="fa-solid fa-arrow-right"></i></button>
+                   
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== INTRO SECTION ===================== -->
+    <section class="pos-intro">
+        <div class="container pos-intro__container">
+            <div class="pos-intro__content">
+                <span class="pos-section-tag">Zero Patchwork</span>
+                <h2 class="pos-intro__heading">
+                    Stop stitching your <span class="text-gradient">tools together.</span>
+                </h2>
+                <div class="pos-intro__trust-row">
+                    <div class="pos-trust-badge"><i class="fa-solid fa-circle-check"></i> 24/7 Live Support</div>
+                    <div class="pos-trust-badge"><i class="fa-solid fa-circle-check"></i> Works Offline</div>
+                    <div class="pos-trust-badge"><i class="fa-solid fa-circle-check"></i> Setup & Onboarding Included</div>
+                </div>
+                <div class="pos-intro__desc gsap-reveal">
+                    <p>Most businesses end up stitching together a register, a separate inventory tool, a scheduling app, and a reporting spreadsheet. The result is data that never matches, hours wasted reconciling, and decisions made on guesswork. You need one system that does it all.</p>
+                    <p>VizionPOS is the all-in-one POS system that replaces the patchwork. Built as a flexible, industry-agnostic cloud POS system, it powers restaurants, retail, and service businesses from a single platform. With a cloud back-office, real-time reporting, employee management, and 99.9% uptime, VizionPOS gives you one source of truth and the freedom to run your business from anywhere. Add 24/7 support, and you've got point of sale software that grows with you instead of holding you back.</p>
+                </div>
+            </div>
+            <div class="pos-intro__visual">
+                <!-- Interactive Morphing Simulator -->
+                <div class="simulator-card">
+                    <div class="simulator-card__header">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                        <span>Interactive Workflow Selector</span>
+                    </div>
+                    <div class="simulator-tabs">
+                        <button class="sim-tab-btn active" data-industry="restaurant">
+                            <i class="fa-solid fa-utensils"></i> Restaurant
+                        </button>
+                        <button class="sim-tab-btn" data-industry="retail">
+                            <i class="fa-solid fa-bag-shopping"></i> Retail
+                        </button>
+                        <button class="sim-tab-btn" data-industry="services">
+                            <i class="fa-solid fa-scissors"></i> Services
+                        </button>
+                    </div>
+                    <div class="simulator-body">
+                        <!-- Terminal UI Frame -->
+                        <div class="sim-terminal">
+                            <div class="terminal-header">
+                                <span class="term-status"><i class="fa-solid fa-circle"></i> VIZION CLIENT</span>
+                                <span class="term-workflow" id="active-workflow-name">Restaurant Workflow</span>
+                            </div>
+                            <div class="terminal-content" id="terminal-layout-content">
+                                <!-- Loaded dynamically via JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="simulator-footer-caption">
+                        <p id="simulator-desc-text">Dynamic table layouts and kitchen printing optimized for restaurants.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES GRID ===================== -->
+    <section class="pos-features">
+        <div class="container">
+            <div class="pos-features__header gsap-reveal">
+                <span class="pos-section-tag">Key Features</span>
+                <h2 class="pos-features__title">One POS System, <span class="text-gradient">Every Business Type</span></h2>
+                <p class="pos-features__subtitle">Everything you need to manage your business from a single platform.</p>
+            </div>
+
+            <div class="pos-showcase gsap-reveal">
+                <!-- Background Image Layers for Cross-Fade -->
+                <div class="pos-showcase__bg active" style="background-image: url('pos_hero_tablet.png');"></div>
+                <div class="pos-showcase__bg next"></div>
+                
+                <!-- Dark Gradient Overlay for Readability -->
+                <div class="pos-showcase__overlay"></div>
+                
+                <!-- Main Content Container -->
+                <div class="pos-showcase__container">
+                    <!-- Left Side: Content Detail Card -->
+                    <div class="pos-showcase__detail">
+                        <div class="pos-showcase__badge">
+                            <i class="fa-solid fa-cubes" id="showcase-icon"></i>
+                            <span id="showcase-category">Feature 01</span>
+                        </div>
+                        <h3 class="pos-showcase__title" id="showcase-title">One POS System for Every Industry</h3>
+                        <p class="pos-showcase__text" id="showcase-text">Run any business on one platform. Our all-in-one POS system flexes to fit restaurants, retail, and services, so you're never forced into software built for someone else's business.</p>
+                        <ul class="pos-showcase__list" id="showcase-list">
+                            <li><i class="fa-solid fa-circle-check"></i> Configurable for restaurant, retail, and services</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Add inventory, loyalty, and KDS as you grow</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Industry-agnostic flexibility with no patchwork</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Bottom Thumbnails Stack -->
+                    <div class="pos-showcase__thumbnails">
+                        <div class="thumb-card active" data-feature="0">
+                            <div class="thumb-card__img-wrap">
+                                <img src="pos_hero_tablet.png" alt="Industry POS">
+                            </div>
+                            <span>Multi-Industry</span>
+                        </div>
+                        <div class="thumb-card" data-feature="1">
+                            <div class="thumb-card__img-wrap">
+                                <img src="pos_cloud_reports.png" alt="Reporting">
+                            </div>
+                            <span>Cloud Reports</span>
+                        </div>
+                        <div class="thumb-card" data-feature="2">
+                            <div class="thumb-card__img-wrap">
+                                <img src="pos_employee_schedule.png" alt="Scheduling">
+                            </div>
+                            <span>Scheduling</span>
+                        </div>
+                        <div class="thumb-card" data-feature="3">
+                            <div class="thumb-card__img-wrap">
+                                <img src="pos_uptime_support.png" alt="Uptime & Support">
+                            </div>
+                            <span>24/7 Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section class="pos-testimonials">
+        <!-- Decorative background orbs -->
+        <div class="testi-orb testi-orb--1"></div>
+        <div class="testi-orb testi-orb--2"></div>
+
+        <div class="container">
+            <div class="pos-testimonials__header gsap-reveal">
+                <span class="pos-section-tag">Testimonials</span>
+                <h2 class="pos-testimonials__title">Proven in <span class="text-gradient">Action</span></h2>
+                <p class="pos-testimonials__subtitle">Real results from real business owners who made the switch.</p>
+            </div>
+
+            <div class="testi-grid gsap-reveal">
+
+                <!-- Card 1 -->
+                <div class="testi-card" style="--card-delay: 0s;">
+                    <div class="testi-card__top">
+                        <div class="testi-card__stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="testi-card__quote-mark">"</div>
+                    </div>
+                    <p class="testi-card__text">"We replaced four different tools with VizionPOS. Everything finally talks to each other, and I save about eight hours a week not reconciling reports."</p>
+                    <div class="testi-card__author">
+                        <div class="testi-avatar testi-avatar--1">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div class="testi-author-info">
+                            <strong>Carla Jameson</strong>
+                            <span>Owner, Three Pines Retail</span>
+                        </div>
+                    </div>
+                    <div class="testi-card__accent-line"></div>
+                </div>
+
+                <!-- Card 2 (featured / center) -->
+                <div class="testi-card testi-card--featured" style="--card-delay: 0.12s;">
+                    <div class="testi-card__top">
+                        <div class="testi-card__stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="testi-card__quote-mark">"</div>
+                    </div>
+                    <p class="testi-card__text">"The uptime is real. We've had zero downtime since switching, and when I had a question at 11 p.m., support actually answered."</p>
+                    <div class="testi-card__author">
+                        <div class="testi-avatar testi-avatar--2">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div class="testi-author-info">
+                            <strong>Trevor Nyong</strong>
+                            <span>Owner, Eastside Eats</span>
+                        </div>
+                    </div>
+                    <div class="testi-card__accent-line"></div>
+                </div>
+
+
+            </div>
+
+            
+        </div>
+    </section>
+
+    <!-- ===================== FAQ SECTION ===================== -->
+    <section class="pos-faq">
+        <div class="container pos-faq__container">
+            <div class="pos-faq-layout-grid">
+                <div class="pos-faq-info-column gsap-reveal">
+                    <span class="pos-section-tag">FAQ</span>
+                    <h2 class="pos-faq__title">Frequently Asked <span class="text-gradient">Questions</span></h2>
+                    <p class="pos-faq__subtitle">Answers to common questions about our all-in-one POS platform.</p>
+                    
+                    <div class="faq-support-card">
+                        <div class="faq-support-avatars">
+                            <div class="faq-avatar-circle" style="background: linear-gradient(135deg, #308e98, #19828e);"><i class="fa-solid fa-user-doctor"></i></div>
+                            <div class="faq-avatar-circle" style="background: linear-gradient(135deg, #0a425d, #308e98);"><i class="fa-solid fa-user-tie"></i></div>
+                            <div class="faq-avatar-circle" style="background: linear-gradient(135deg, #19828e, #0a425d);"><i class="fa-solid fa-user"></i></div>
+                        </div>
+                        <h4 class="faq-support-title">Still have questions?</h4>
+                        <p class="faq-support-desc">Can't find the answers you need? Talk to one of our friendly POS specialists today.</p>
+                        <a href="/payment-terminals/index.html" class="faq-support-btn">Contact Support <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="faq-accordion-grid gsap-reveal">
+                    <!-- Q1 -->
+                    <div class="faq-card">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>What kinds of businesses can use this all-in-one POS system?</span>
+                            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>VizionPOS is industry-agnostic. It's configured for restaurants, retail stores, and service businesses alike, with modules like inventory, loyalty, KDS, and online ordering you can add as your needs grow.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="faq-card">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Can I access my reports from home?</span>
+                            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Yes. The cloud back-office lets you view real-time sales, inventory, and reports from any phone, tablet, or laptop, so you can manage your business from anywhere at any time.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="faq-card">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>What happens if my internet goes down?</span>
+                            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>VizionPOS includes offline mode, so you keep ringing up sales and taking payments during an outage. Everything syncs automatically once your connection returns, and the platform maintains 99.9% uptime.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="faq-card">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Is support available outside business hours?</span>
+                            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>It is. VizionPOS offers 24/7 support, so whether you're running a late shift or opening early, help is available whenever you need it.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA SECTION ===================== -->
+    <section class="pos-cta">
+        <div class="pos-cta__bg"></div>
+        <div class="pos-cta__overlay"></div>
+        <div class="container pos-cta__container">
+            <div class="pos-cta-grid">
+                <div class="pos-cta-left gsap-reveal">
+                    <span class="pos-section-tag pos-section-tag--light">Get Started</span>
+                    <h2 class="pos-cta__title">Ready to Unify Your <span class="text-lime">Operations?</span></h2>
+                    <ul class="pos-cta-bullets">
+                        <li><i class="fa-solid fa-circle-check"></i> Unified reports in one cloud dashboard</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 99.9% uptime with secure offline mode</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Full 24/7 customer support team</li>
+                    </ul>
+                </div>
+                <div class="pos-cta-right gsap-reveal">
+                    <p class="pos-cta__desc">
+                        Stop paying for a patchwork of disconnected tools. VizionPOS unifies sales, inventory, staff, and reporting in one reliable cloud platform built to grow with you. See how much simpler your operation can be when you book a free demo at vizionpos.com. Or start your free trial today and run everything on an all-in-one POS system that finally fits.
+                    </p>
+                    <div class="pos-cta__actions">
+                        <button class="cta-btn yellow" id="cta-demo-final">Book a Free Demo <i class="fa-solid fa-arrow-right"></i></button>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/js/loader.js"></script>
+
+    <!-- Cal.com Embed Integration -->
+    <script type="text/javascript">
+        (function (C, A, L) {
+            let p = function (a, ar) { a.q.push(ar); };
+            let d = C.document;
+            C.Cal = C.Cal || function () {
+                let cal = C.Cal;
+                let ar = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    d.head.appendChild(d.createElement("script")).src = A;
+                    cal.loaded = true;
+                }
+                if (ar[0] === L) {
+                    const api = function () { p(api, arguments); };
+                    const namespace = ar[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = cal.ns[namespace] || api;
+                        p(cal.ns[namespace], ar);
+                        p(cal, ["initNamespace", namespace]);
+                    } else p(cal, ar);
+                    return;
+                }
+                p(cal, ar);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", { origin: "https://cal.com" });
+        Cal("ui", {
+            styles: { branding: { brandColor: "#308e98" } },
+            hideEventTypeDetails: false,
+            layout: "month_view"
+        });
+        function bindCalButtons() {
+            const ctas = document.querySelectorAll('.cta-btn');
+            ctas.forEach(cta => {
+                if (cta.textContent.includes('Demo') || cta.id.includes('demo')) {
+                    cta.addEventListener('click', (e) => e.preventDefault());
+                    cta.setAttribute('data-cal-link', 'piyushchandak/30min');
+                    cta.setAttribute('data-cal-config', '{"layout":"month_view"}');
+                } else if (cta.textContent.includes('Trial') || cta.id.includes('trial')) {
+                    cta.addEventListener('click', () => {
+                        window.location.href = '/contact/index.html';
+                    });
+                }
+            });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bindCalButtons);
+        } else {
+            bindCalButtons();
+        }
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="animations.js"></script>
+</body>
+
+</html>
