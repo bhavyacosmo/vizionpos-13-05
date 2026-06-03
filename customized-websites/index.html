@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Website for Restaurant or Retail | VizionPOS</title>
+    <meta name="description"
+        content="A custom website for your restaurant or retail business with online ordering and live inventory sync. Sell commission-free. Book a free demo.">
+    <link rel="canonical" href="https://vizionpos.com/customized-websites">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+    
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="/customized-websites/style.css">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="pos-systems-page">
+    <!-- Page Scroll Progress Bar -->
+    <div class="scroll-progress-wrapper">
+        <div class="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="pos-hero">
+        <!-- Background image with blur and dark brightness -->
+        <div class="pos-hero__bg"></div>
+        <!-- Overlay -->
+        <div class="pos-hero__overlay"></div>
+        <!-- Floating orbs -->
+        <div class="pos-hero__orb orb-1"></div>
+        <div class="pos-hero__orb orb-2"></div>
+        
+        <div class="container pos-hero__container">
+            <div class="pos-hero__content">
+                <div class="pos-hero__badge">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>VizionPOS Custom Web Builder</span>
+                </div>
+                <h1 class="pos-hero__h1">
+                    A Custom Website for <br>Your Restaurant or <br><span class="text-gradient">Retail Business</span>
+                </h1>
+                <p class="pos-hero__desc">
+                    Beautiful, mobile-ready sites with built-in ordering and live inventory — and zero sales commissions.
+                </p>
+                <div class="pos-hero__actions">
+                    <button class="cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i class="fa-solid fa-arrow-right"></i></button>
+                   
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== INTRO SECTION ===================== -->
+    <section class="pos-intro">
+        <div class="container pos-intro__container">
+            <div class="pos-intro__content">
+                <span class="pos-section-tag">Commission-Free e-Commerce</span>
+                <h2 class="pos-intro__heading typewriter-heading">
+                    Stop paying rent on <br><span class="text-gradient">your online sales.</span>
+                </h2>
+                <div class="pos-intro__trust-row">
+                    <div class="pos-trust-badge"><i class="fa-solid fa-circle-check"></i> Commission-Free</div>
+                    <div class="pos-trust-badge"><i class="fa-solid fa-circle-check"></i> Custom Domain</div>
+                    <div class="pos-trust-badge"><i class="fa-solid fa-circle-check"></i> Fully Managed</div>
+                </div>
+                <div class="pos-intro__desc gsap-reveal">
+                    <p>Your website is often a customer's first impression — and too often it's outdated, slow on mobile, or disconnected from how you actually sell. Worse, third-party ordering platforms charge punishing commissions on every sale that should be yours. VizionPOS builds you a custom website for your restaurant or retail business that does more than look good.</p>
+                    <p>As a complete restaurant website builder and retail e-commerce website platform, it comes with integrated online ordering, real-time inventory sync, and mobile-responsive, SEO-optimized pages designed to rank and convert. Best of all, your online sales are commission-free. Your site, your customers, your revenue — all connected to the same VizionPOS system that runs your business.</p>
+                </div>
+            </div>
+            <div class="pos-intro__visual">
+                <!-- Interactive Morphing Simulator -->
+                <div class="simulator-card">
+                    <div class="simulator-card__header">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                        <span>Interactive Website Simulator</span>
+                    </div>
+                    <div class="simulator-tabs">
+                        <button class="sim-tab-btn active" data-industry="restaurant">
+                            <i class="fa-solid fa-utensils"></i> Restaurant Menu
+                        </button>
+                        <button class="sim-tab-btn" data-industry="retail">
+                            <i class="fa-solid fa-bag-shopping"></i> Retail Shop
+                        </button>
+                        <button class="sim-tab-btn" data-industry="services">
+                            <i class="fa-solid fa-palette"></i> Live Settings
+                        </button>
+                    </div>
+                    <div class="simulator-body">
+                        <!-- Terminal UI Frame -->
+                        <div class="sim-terminal">
+                            <div class="terminal-header">
+                                <span class="term-status"><i class="fa-solid fa-circle"></i> SITE PREVIEW</span>
+                                <span class="term-workflow" id="active-workflow-name">Restaurant Menu</span>
+                            </div>
+                            <div class="terminal-content" id="terminal-layout-content">
+                                <!-- Loaded dynamically via JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="simulator-footer-caption">
+                        <p id="simulator-desc-text">Modern ordering interface showing dynamic item selection, cart updates, and direct-to-kitchen routing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES GRID ===================== -->
+    <section class="pos-features">
+        <div class="container">
+            <div class="pos-features__header gsap-reveal">
+                <span class="pos-section-tag">Key Modules</span>
+                <h2 class="pos-features__title">A Custom Website, <span class="text-gradient">Built to Convert</span></h2>
+                <p class="pos-features__subtitle">Everything you need to turn online traffic into loyal local customers.</p>
+            </div>
+
+            <div class="pos-showcase gsap-reveal">
+                <!-- Background Image Layers for Cross-Fade -->
+                <div class="pos-showcase__bg active" style="background-image: url('/customized-websites/web_branded.png');"></div>
+                <div class="pos-showcase__bg next"></div>
+                
+                <!-- Dark Gradient Overlay for Readability -->
+                <div class="pos-showcase__overlay"></div>
+                
+                <!-- Main Content Container -->
+                <div class="pos-showcase__container">
+                    <!-- Left Side: Content Detail Card -->
+                    <div class="pos-showcase__detail">
+                        <div class="pos-showcase__badge">
+                            <i class="fa-solid fa-compass-drafting" id="showcase-icon"></i>
+                            <span id="showcase-category">Feature 01</span>
+                        </div>
+                        <h3 class="pos-showcase__title" id="showcase-title">A Custom Website, Built to Convert</h3>
+                        <p class="pos-showcase__text" id="showcase-text">Make a first impression that sells. Your custom website for restaurant or retail business is professionally designed, fast, and built around turning visitors into paying customers.</p>
+                        <ul class="pos-showcase__list" id="showcase-list">
+                            <li><i class="fa-solid fa-circle-check"></i> Fully branded design matched to your business identity</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Conversion-focused layouts for ordering and shopping</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Built and maintained for you — no website headaches</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Bottom Thumbnails Stack -->
+                    <div class="pos-showcase__thumbnails">
+                        <div class="thumb-card active" data-feature="0">
+                            <div class="thumb-card__img-wrap">
+                                <img src="/customized-websites/web_branded.png" alt="Branded Design">
+                            </div>
+                            <span>Branded Design</span>
+                        </div>
+                        <div class="thumb-card" data-feature="1">
+                            <div class="thumb-card__img-wrap">
+                                <img src="/customized-websites/web_ordering.png" alt="Online Ordering">
+                            </div>
+                            <span>Online Ordering</span>
+                        </div>
+                        <div class="thumb-card" data-feature="2">
+                            <div class="thumb-card__img-wrap">
+                                <img src="/customized-websites/web_inventory.png" alt="Inventory Sync">
+                            </div>
+                            <span>Inventory Sync</span>
+                        </div>
+                        <div class="thumb-card" data-feature="3">
+                            <div class="thumb-card__img-wrap">
+                                <img src="/customized-websites/web_responsive.png" alt="Responsive & SEO">
+                            </div>
+                            <span>Responsive & SEO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section class="pos-testimonials">
+        <!-- Decorative background orbs -->
+        <div class="testi-orb testi-orb--1"></div>
+        <div class="testi-orb testi-orb--2"></div>
+
+        <div class="container">
+            <div class="pos-testimonials__header gsap-reveal">
+                <span class="pos-section-tag">Social Proof</span>
+                <h2 class="pos-testimonials__title">Proven in <span class="text-gradient">Action</span></h2>
+                <p class="pos-testimonials__subtitle">Real results from real business owners who made the switch.</p>
+            </div>
+
+            <div class="testi-grid gsap-reveal">
+
+                <!-- Card 1 -->
+                <div class="testi-card" style="--card-delay: 0s;">
+                    <div class="testi-card__top">
+                        <div class="testi-card__stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="testi-card__quote-mark">"</div>
+                    </div>
+                    <p class="testi-card__text">"We dropped the third-party ordering platform entirely. Our new site takes orders commission-free and we're keeping thousands of dollars a month we used to give away."</p>
+                    <div class="testi-card__author">
+                        <div class="testi-avatar testi-avatar--1">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div class="testi-author-info">
+                            <strong>Ben Castellano</strong>
+                            <span>Owner, Nonna's Kitchen</span>
+                        </div>
+                    </div>
+                    <div class="testi-card__accent-line"></div>
+                </div>
+
+                <!-- Card 2 (featured / center) -->
+                <div class="testi-card testi-card--featured" style="--card-delay: 0.12s;">
+                    <div class="testi-card__top">
+                        <div class="testi-card__stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="testi-card__quote-mark">"</div>
+                    </div>
+                    <p class="testi-card__text">"The site ranks on Google now and works perfectly on phones. Online sales are up 35% since the redesign."</p>
+                    <div class="testi-card__author">
+                        <div class="testi-avatar testi-avatar--2">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div class="testi-author-info">
+                            <strong>Priscilla Andoh</strong>
+                            <span>Owner, The Velvet Boutique</span>
+                        </div>
+                    </div>
+                    <div class="testi-card__accent-line"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ SECTION ===================== -->
+    <section class="pos-faq">
+        <div class="container pos-faq__container">
+            <div class="pos-faq-layout-grid">
+                <div class="pos-faq-info-column gsap-reveal">
+                    <span class="pos-section-tag">FAQ</span>
+                    <h2 class="pos-faq__title">Frequently Asked <span class="text-gradient">Questions</span></h2>
+                    <p class="pos-faq__subtitle">Answers to common questions about our custom website services.</p>
+                    
+                    <div class="faq-support-card">
+                        <div class="faq-support-avatars">
+                            <div class="faq-avatar-circle" style="background: linear-gradient(135deg, #308e98, #19828e);"><i class="fa-solid fa-user-doctor"></i></div>
+                            <div class="faq-avatar-circle" style="background: linear-gradient(135deg, #0a425d, #308e98);"><i class="fa-solid fa-user-tie"></i></div>
+                            <div class="faq-avatar-circle" style="background: linear-gradient(135deg, #19828e, #0a425d);"><i class="fa-solid fa-user"></i></div>
+                        </div>
+                        <h4 class="faq-support-title">Still have questions?</h4>
+                        <p class="faq-support-desc">Can't find the answers you need? Talk to one of our friendly POS specialists today.</p>
+                        <a href="/payment-terminals/index.html" class="faq-support-btn">Contact Support <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="faq-accordion-grid gsap-reveal">
+                    <!-- Q1 -->
+                    <div class="faq-card">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Does the custom website include online ordering?</span>
+                            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Yes. Integrated online ordering is built right into your site and connects directly to VizionPOS. Orders flow to your kitchen or fulfillment with no third-party commissions, so you keep every dollar.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="faq-card">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Will my website stay in sync with my in-store inventory?</span>
+                            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>It will. Real-time inventory sync keeps your online menu or catalog matched to your VizionPOS stock, automatically hiding sold-out items so you never oversell.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="faq-card">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Is the website mobile-friendly and good for SEO?</span>
+                            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Yes. Every site is mobile-responsive and built on SEO-optimized pages with fast load times, helping you rank on Google and convert the visitors who find you.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="faq-card">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Do I have to build or maintain the site myself?</span>
+                            <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>No. VizionPOS designs, builds, and maintains your website for you, fully branded to your business — so you get a professional online presence without the technical headache.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA SECTION ===================== -->
+    <section class="pos-cta">
+        <div class="pos-cta__bg"></div>
+        <div class="pos-cta__overlay"></div>
+        <div class="container pos-cta__container">
+            <div class="pos-cta-grid">
+                <div class="pos-cta-left gsap-reveal">
+                    <span class="pos-section-tag pos-section-tag--light">Get Started</span>
+                    <h2 class="pos-cta__title">Launch Your Branded <span class="text-lime">Website Today</span></h2>
+                    <ul class="pos-cta-bullets">
+                        <li><i class="fa-solid fa-circle-check"></i> Commission-free ordering built-in</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Real-time inventory synchronization</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Fully branded & SEO-optimized pages</li>
+                    </ul>
+                </div>
+                <div class="pos-cta-right gsap-reveal">
+                    <p class="pos-cta__desc">
+                        Your website should make you money, not cost you commissions. VizionPOS builds you a fast, branded site with commission-free ordering and live inventory sync, all connected to your POS. See your new site take shape when you book a free demo at vizionpos.com. Or start your free trial today and launch a custom website for your restaurant or retail business that actually sells.
+                    </p>
+                    <div class="pos-cta__actions">
+                        <button class="cta-btn yellow" id="cta-demo-final">Book a Free Demo <i class="fa-solid fa-arrow-right"></i></button>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/js/loader.js"></script>
+
+    <!-- Cal.com Embed Integration -->
+    <script type="text/javascript">
+        (function (C, A, L) {
+            let p = function (a, ar) { a.q.push(ar); };
+            let d = C.document;
+            C.Cal = C.Cal || function () {
+                let cal = C.Cal;
+                let ar = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    d.head.appendChild(d.createElement("script")).src = A;
+                    cal.loaded = true;
+                }
+                if (ar[0] === L) {
+                    const api = function () { p(api, arguments); };
+                    const namespace = ar[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = cal.ns[namespace] || api;
+                        p(cal.ns[namespace], ar);
+                        p(cal, ["initNamespace", namespace]);
+                    } else p(cal, ar);
+                    return;
+                }
+                p(cal, ar);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", { origin: "https://cal.com" });
+        Cal("ui", {
+            styles: { branding: { brandColor: "#308e98" } },
+            hideEventTypeDetails: false,
+            layout: "month_view"
+        });
+        function bindCalButtons() {
+            const ctas = document.querySelectorAll('.cta-btn');
+            ctas.forEach(cta => {
+                if (cta.textContent.includes('Demo') || cta.id.includes('demo')) {
+                    cta.addEventListener('click', (e) => e.preventDefault());
+                    cta.setAttribute('data-cal-link', 'piyushchandak/30min');
+                    cta.setAttribute('data-cal-config', '{"layout":"month_view"}');
+                } else if (cta.textContent.includes('Trial') || cta.id.includes('trial')) {
+                    cta.addEventListener('click', () => {
+                        window.location.href = '/contact/index.html';
+                    });
+                }
+            });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bindCalButtons);
+        } else {
+            bindCalButtons();
+        }
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="/customized-websites/animations.js"></script>
+</body>
+
+</html>

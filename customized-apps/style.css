@@ -137,7 +137,7 @@
 }
 
 .pos-hero__bg {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
@@ -146,13 +146,21 @@
     background-size: cover;
     background-position: center center;
     z-index: -2;
-    filter: blur(1.5px) brightness(0.95);
-    transform: scale(1.05);
+    filter: blur(5px) brightness(0.65);
+    transform: scale(1.08);
     pointer-events: none;
 }
 
 .pos-hero__overlay {
-    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.5) 0%,
+        rgba(9, 13, 22, 0.75) 100%
+    );
+    pointer-events: none;
 }
 
 .pos-hero__orb {
@@ -200,9 +208,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    background: rgba(48, 142, 152, 0.08);
-    border: 1.5px solid rgba(48, 142, 152, 0.22);
-    color: var(--pos-accent);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
     font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -210,29 +218,31 @@
     padding: 0.5rem 1.2rem;
     border-radius: 8px;
     margin-bottom: 1.8rem;
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(8px);
 }
 
 .pos-hero__badge i {
-    color: var(--pos-primary);
+    color: #7ee8f0;
 }
 
-.pos-hero__h1 {
+.pos-systems-page h1.pos-hero__h1 {
     font-size: clamp(2.4rem, 5vw, 4rem);
     line-height: 1.08;
     font-weight: 900;
-    color: var(--pos-accent);
+    color: #ffffff !important;
     letter-spacing: -0.03em;
     margin-bottom: 1.5rem;
     text-transform: uppercase !important;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
 }
 
-.pos-hero__desc {
+.pos-systems-page .pos-hero__desc {
     font-size: 1.15rem;
-    color: var(--pos-text-muted);
+    color: rgba(255, 255, 255, 0.85) !important;
     line-height: 1.65;
     margin-bottom: 2.5rem;
     max-width: 650px;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
 }
 
 .pos-hero__actions {
