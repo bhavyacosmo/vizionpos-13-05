@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessories Store POS System | Sell Everywhere | VizionPOS</title>
+    <meta name="description"
+        content="An accessories store POS system with variants, loyalty, and social selling. Sync inventory everywhere you sell. Book a free demo today.">
+    <link rel="canonical" href="https://vizionpos.com/accessories-stores">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+    
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="/accessories-stores/style.css">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="accessories-page">
+    <!-- Page Scroll Progress Bar -->
+    <div class="scroll-progress-wrapper">
+        <div class="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="accessories-hero">
+        <!-- Background image stuck at background -->
+        <div class="accessories-hero__bg"></div>
+        <!-- Overlay -->
+        <div class="accessories-hero__overlay"></div>
+        
+        <!-- Floating omnichannel channel icons representing "Sells Everywhere" -->
+        <div class="hero-floating-channels">
+            <div class="floating-channel ch-instagram" title="Instagram Shopping"><i class="fa-brands fa-instagram"></i></div>
+            <div class="floating-channel ch-tiktok" title="TikTok Shop"><i class="fa-brands fa-tiktok"></i></div>
+            <div class="floating-channel ch-google" title="Google Merchant"><i class="fa-brands fa-google"></i></div>
+            <div class="floating-channel ch-store" title="In-store retail"><i class="fa-solid fa-store"></i></div>
+            <div class="floating-channel ch-bag" title="Online catalog"><i class="fa-solid fa-bag-shopping"></i></div>
+            <div class="floating-channel ch-gem" title="Accessories Store"><i class="fa-solid fa-gem"></i></div>
+        </div>
+        
+        <div class="container accessories-hero__container">
+            <div class="accessories-hero__content">
+                <div class="accessories-hero__badge">
+                    <i class="fa-solid fa-gem"></i>
+                    <span>Omnichannel Boutique POS</span>
+                </div>
+                <h1 class="accessories-hero__h1">
+                    The Accessories Store <br>POS System That <br><span class="text-accent">Sells Everywhere</span>
+                </h1>
+                <p class="accessories-hero__desc">
+                    Manage every size and color, reward loyal shoppers, and sell across Instagram, TikTok, and Google.
+                </p>
+                <div class="accessories-hero__actions">
+                    <button class="cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== INTRO SECTION ===================== -->
+    <section class="accessories-intro">
+        <div class="container accessories-intro__container">
+            <div class="accessories-intro__content">
+                <span class="accessories-section-tag">Omnichannel Retail</span>
+                <h2 class="accessories-intro__heading typewriter-heading">
+                    Sell to customers <br>where they search <br><span class="text-accent">and scroll.</span>
+                </h2>
+                <div class="accessories-intro__trust-row">
+                    <div class="smoke-trust-badge dynamic-trust-badge" id="rotating-trust-badge">
+                        <i class="fa-solid fa-arrows-spin"></i> <span>Omnichannel Social Sync</span>
+                    </div>
+                </div>
+                <div class="accessories-intro__desc gsap-reveal">
+                    <p>Accessories and boutique retail move fast on style and impulse. Your inventory spans dozens of variants — sizes, colors, and styles — and your customers shop in-store, on your site, and straight from their social feeds. Keeping stock accurate across all of it by hand is a losing battle, and a missed sale to a sold-out item stings.</p>
+                    <p>VizionPOS is the accessories store POS system built for modern, omnichannel retail. As a flexible boutique POS, it manages every product variant cleanly, runs loyalty programs that drive repeat visits, and syncs your inventory and sales across Instagram, TikTok, and Google. Add buy-now-pay-later checkout, and VizionPOS helps you sell more in every channel without ever overselling.</p>
+                </div>
+            </div>
+            <div class="accessories-intro__visual">
+                <!-- Interactive Kiosk Simulator -->
+                <div class="kiosk-card">
+                    <div class="kiosk-card__header">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <span>Omnichannel Stock Simulator</span>
+                    </div>
+                    <div class="kiosk-screen" id="kiosk-display">
+                        <!-- Laser Scan Line -->
+                        <div class="kiosk-scan-line" id="kiosk-scan-line"></div>
+                        
+                        <!-- Screen State 1: Awaiting Scan -->
+                        <div class="kiosk-screen-state active" id="state-awaiting">
+                            <div class="screen-status-icon"><i class="fa-solid fa-store"></i></div>
+                            <h4 class="screen-title">Active Boutique Stock</h4>
+                            <p class="screen-desc">Select a product transaction below to simulate unified in-store and social selling updates.</p>
+                        </div>
+                        
+                        <!-- Screen State 2: Scanning Mode -->
+                        <div class="kiosk-screen-state" id="state-scanning">
+                            <div class="kiosk-radar"></div>
+                            <h4 class="screen-title scanning-text">Syncing Inventory...</h4>
+                            <p class="screen-desc">Updating API channel feeds across TikTok, Instagram, and Google Shops.</p>
+                        </div>
+
+                        <!-- Screen State 3: Result Mode -->
+                        <div class="kiosk-screen-state" id="state-result">
+                            <!-- Visual Mock Register Receipt Screen -->
+                            <div class="mock-id-card" id="mock-id-card">
+                                <div class="mock-id-header">
+                                    <span class="mock-id-gov">BOUTIQUE CHANNEL SYNC</span>
+                                    <span class="mock-id-class">LIVE COUNTS</span>
+                                </div>
+                                <div class="mock-id-body">
+                                    <div class="mock-id-photo">
+                                        <i class="fa-solid fa-shirt"></i>
+                                    </div>
+                                    <div class="mock-id-info">
+                                        <div class="mock-id-row"><strong>VARIANT:</strong> <span id="mock-card-name">LUME BAG / MEDIUM / GREEN</span></div>
+                                        <div class="mock-id-row"><strong>REMAINING STOCK:</strong> <span id="mock-card-dob">14 UNITS</span></div>
+                                        <div class="mock-id-row"><strong>STATUS:</strong> <span class="badge-status" id="mock-card-status">IN SYNC</span></div>
+                                    </div>
+                                </div>
+                                <div class="mock-id-stamp" id="mock-card-stamp">UPDATED</div>
+                            </div>
+                            <p class="screen-desc" id="kiosk-message-text" style="margin-top: 1rem;"></p>
+                        </div>
+                    </div>
+                    <div class="kiosk-actions">
+                        <button class="kiosk-btn" data-scan="instore">
+                            <i class="fa-solid fa-shop"></i> Trigger In-Store Sale
+                        </button>
+                        <button class="kiosk-btn" data-scan="instagram">
+                            <i class="fa-brands fa-instagram"></i> Trigger Instagram Sale
+                        </button>
+                        <button class="kiosk-btn" data-scan="sync">
+                            <i class="fa-solid fa-arrows-rotate"></i> Verify Catalog Channel Sync
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURE PANELS (Sticky Image Stack) ===================== -->
+    <section class="smoke-features-sticky">
+        <div class="container">
+            <div class="smoke-features__header gsap-reveal">
+                <span class="accessories-section-tag">Key Modules</span>
+                <h2 class="smoke-features__title">Built Around Your <span class="text-accent">Store Workflow</span></h2>
+                <p class="smoke-features__subtitle">Say goodbye to regulatory compliance headaches and messy variant inventory list tracking.</p>
+            </div>
+
+            <div class="smoke-features-sticky__container">
+                <!-- Left Column: Pinned Overlapping Images (Desktop Only) -->
+                <div class="smoke-sticky-left">
+                    <div class="smoke-sticky-image-container">
+                        <div class="smoke-sticky-image-wrapper active" data-feature-img="0">
+                            <img src="/accessories-stores/accessories_variants.png" alt="Product variants matrix">
+                        </div>
+                        <div class="smoke-sticky-image-wrapper" data-feature-img="1">
+                            <img src="/accessories-stores/accessories_social_sync.png" alt="Social online sales sync">
+                        </div>
+                        <div class="smoke-sticky-image-wrapper" data-feature-img="2">
+                            <img src="/accessories-stores/accessories_loyalty.png" alt="Loyalty points app screen">
+                        </div>
+                        <div class="smoke-sticky-image-wrapper" data-feature-img="3">
+                            <img src="/accessories-stores/accessories_bnpl.png" alt="Buy now pay later counter terminal">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Scrolling Feature Content Blocks -->
+                <div class="smoke-sticky-right">
+                    
+                    <!-- Block 1: Product Variants -->
+                    <div class="smoke-sticky-content-block" data-feature-index="0">
+                        <div class="smoke-sticky-mobile-image">
+                            <img src="/accessories-stores/accessories_variants.png" alt="Product variants matrix">
+                        </div>
+                        <div class="smoke-panel__badge">
+                            <i class="fa-solid fa-table-cells"></i>
+                            <span>Variant Matrix</span>
+                        </div>
+                        <h3 class="smoke-panel__title">Product Variants in Your Accessories Store POS System</h3>
+                        <p class="smoke-panel__text">Track every version of every product. Our accessories store POS system organizes size, color, and style variants so you always know exactly what's in stock down to the SKU.</p>
+                        <ul class="smoke-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Variant matrix for size, color, style, and material</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Per-variant stock counts and pricing</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Quick lookup so staff find the right item instantly</li>
+                        </ul>
+                    </div>
+
+                    <!-- Block 2: Social & Online Sales Sync -->
+                    <div class="smoke-sticky-content-block" data-feature-index="1">
+                        <div class="smoke-sticky-mobile-image">
+                            <img src="/accessories-stores/accessories_social_sync.png" alt="Social online sales sync">
+                        </div>
+                        <div class="smoke-panel__badge">
+                            <i class="fa-solid fa-arrows-spin"></i>
+                            <span>Omnichannel Sync</span>
+                        </div>
+                        <h3 class="smoke-panel__title">Social and Online Sales Sync</h3>
+                        <p class="smoke-panel__text">Sell where your customers scroll. VizionPOS syncs inventory and sales with Instagram, TikTok, and Google, so a sale on social instantly updates your in-store stock.</p>
+                        <ul class="smoke-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Sell directly through Instagram, TikTok, and Google Shops</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Real-time inventory sync across every digital channel</li>
+                            <li><i class="fa-solid fa-circle-check"></i> One catalog powers your store, site, and social shops</li>
+                        </ul>
+                    </div>
+
+                    <!-- Block 3: Loyalty Programs -->
+                    <div class="smoke-sticky-content-block" data-feature-index="2">
+                        <div class="smoke-sticky-mobile-image">
+                            <img src="/accessories-stores/accessories_loyalty.png" alt="Loyalty points app screen">
+                        </div>
+                        <div class="smoke-panel__badge">
+                            <i class="fa-solid fa-heart"></i>
+                            <span>Loyalty Engine</span>
+                        </div>
+                        <h3 class="smoke-panel__title">Loyalty Programs That Drive Repeat Visits</h3>
+                        <p class="smoke-panel__text">Turn one-time buyers into regulars. Our built-in loyalty program rewards purchases automatically and gives you the data to bring shoppers back.</p>
+                        <ul class="smoke-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Points and tiered rewards tied to a phone number</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Automated offers to re-engage lapsed customers</li>
+                            <li><i class="fa-solid fa-circle-check"></i> See which rewards drive the most repeat sales</li>
+                        </ul>
+                    </div>
+
+                    <!-- Block 4: BNPL Checkout -->
+                    <div class="smoke-sticky-content-block" data-feature-index="3">
+                        <div class="smoke-sticky-mobile-image">
+                            <img src="/accessories-stores/accessories_bnpl.png" alt="Buy now pay later counter terminal">
+                        </div>
+                        <div class="smoke-panel__badge">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <span>Boutique Checkout</span>
+                        </div>
+                        <h3 class="smoke-panel__title">Buy-Now-Pay-Later Checkout</h3>
+                        <p class="smoke-panel__text">Close bigger sales at the counter. VizionPOS offers buy-now-pay-later options so customers can split payments and you still get paid in full upfront.</p>
+                        <ul class="smoke-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Integrated buy-now-pay-later at boutique checkout</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Higher average order value on premium fashion items</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Fast approval that keeps the checkout line moving</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SOCIAL PROOF ===================== -->
+    <section class="smoke-testimonials">
+        <div class="container smoke-testimonials__container">
+            <div class="smoke-testimonials-left gsap-reveal">
+                <span class="accessories-section-tag smoke-section-tag--light">Success Stories</span>
+                <h2 class="smoke-testimonials__title">Proven in <span class="text-accent-light">Fashion Boutique Retail</span></h2>
+                <p class="smoke-testimonials__subtitle">Hear from accessories and boutique shop owners who scaled their sales channels.</p>
+                
+                <!-- Interactive Deck Controls -->
+                <div class="deck-controls">
+                    <button class="deck-ctrl-btn active" data-deck-card="0">
+                        <span class="ctrl-num">01</span>
+                        <div class="ctrl-info">
+                            <strong>Aisha Kapoor</strong>
+                            <span>Lume Accessories</span>
+                        </div>
+                    </button>
+                    <button class="deck-ctrl-btn" data-deck-card="1">
+                        <span class="ctrl-num">02</span>
+                        <div class="ctrl-info">
+                            <strong>Noah Sterling</strong>
+                            <span>The Trinket Shop</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="smoke-testimonials-right gsap-reveal">
+                <div class="testimonial-deck">
+                    <!-- Card 1: Aisha Kapoor -->
+                    <div class="smoke-testi-card active" data-deck-idx="0">
+                        <div class="smoke-testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+                        <p class="smoke-testi-text">"Selling on Instagram used to mean overselling. Now everything syncs to VizionPOS in real time and we haven't oversold a single item since."</p>
+                        <div class="smoke-testi-author">
+                            <strong>Aisha Kapoor</strong>
+                            <span>Owner, Lume Accessories</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Noah Sterling -->
+                    <div class="smoke-testi-card back" data-deck-idx="1">
+                        <div class="smoke-testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+                        <p class="smoke-testi-text">"Buy-now-pay-later bumped our average ticket by about 22%. Customers grab the matching set instead of just one piece."</p>
+                        <div class="smoke-testi-author">
+                            <strong>Noah Sterling</strong>
+                            <span>Manager, The Trinket Shop</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ SECTION ===================== -->
+    <section class="smoke-faq">
+        <div class="container smoke-faq__container">
+            <div class="smoke-faq-left gsap-reveal">
+                <span class="accessories-section-tag">FAQ</span>
+                <h2 class="smoke-faq__title">Frequently Asked <span class="text-accent">Questions</span></h2>
+                <p class="smoke-faq__subtitle">Clear answers to variant configurations and catalog synchronization queries.</p>
+                
+                <!-- Premium Interactive FAQ Monitor Shield Badge -->
+                <div class="faq-status-panel">
+                    <div class="faq-status-panel__header">
+                        <span class="status-pulse-dot"></span>
+                        <span class="status-panel-title" id="faq-monitor-title">SYSTEM MONITOR: STANDBY</span>
+                    </div>
+                    <div class="faq-status-panel__screen">
+                        <div class="faq-status-icon-wrap">
+                            <div class="faq-status-icon active" id="faq-icon-default">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div class="faq-status-icon" id="faq-icon-0">
+                                <i class="fa-solid fa-table-cells"></i>
+                            </div>
+                            <div class="faq-status-icon" id="faq-icon-1">
+                                <i class="fa-solid fa-arrows-spin"></i>
+                            </div>
+                            <div class="faq-status-icon" id="faq-icon-2">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <div class="faq-status-icon" id="faq-icon-3">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                        </div>
+                        <div class="faq-status-details">
+                            <h4 class="faq-status-heading" id="faq-status-header">VizionPOS Core Engine</h4>
+                            <p class="faq-status-text" id="faq-status-desc">Click any frequency-asked question on the right to query the live system modules.</p>
+                        </div>
+                    </div>
+                    <div class="faq-status-footer">
+                        <span class="footer-code">SECURE COMS // SHIELD-ENG-ACTIVE // VIZION_POS</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="smoke-faq-right gsap-reveal">
+                <!-- Q1 -->
+                <div class="faq-row" data-faq-index="0">
+                    <button class="faq-toggle" aria-expanded="false">
+                        <span>Can the accessories store POS system track sizes and colors?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            <p>Yes. A variant matrix organizes every size, color, style, and material with its own stock count and pricing, so you always know exactly what's available and staff can find any item in seconds.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="faq-row" data-faq-index="1">
+                    <button class="faq-toggle" aria-expanded="false">
+                        <span>Does VizionPOS sync with Instagram and TikTok shops?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            <p>It does. Your inventory and sales sync in real time across Instagram, TikTok, and Google, so a sale in any channel instantly updates your stock everywhere — no more overselling.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="faq-row" data-faq-index="2">
+                    <button class="faq-toggle" aria-expanded="false">
+                        <span>Can I offer buy-now-pay-later to customers?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            <p>Yes. Integrated buy-now-pay-later lets customers split payments at checkout while you receive the full amount upfront, which typically raises average order value on premium items.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="faq-row" data-faq-index="3">
+                    <button class="faq-toggle" aria-expanded="false">
+                        <span>Does it include a loyalty program?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            <p>Absolutely. A built-in loyalty program rewards purchases automatically with points or tiers tied to a phone number, plus automated offers to bring lapsed shoppers back.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA SECTION ===================== -->
+    <section class="accessories-cta">
+        <!-- Background image stuck at background -->
+        <div class="accessories-cta__bg"></div>
+        <!-- Overlay -->
+        <div class="accessories-cta__overlay"></div>
+
+        <div class="container accessories-cta__container">
+            <div class="smoke-cta-grid">
+                <div class="smoke-cta-left gsap-reveal">
+                    <span class="accessories-section-tag smoke-section-tag--light">Protect Your Business</span>
+                    <h2 class="smoke-cta__title">Ready to Automate <br>Your <span class="text-accent">Omnichannel Boutique?</span></h2>
+                </div>
+                <div class="smoke-cta-right gsap-reveal">
+                    <p class="smoke-cta__desc">
+                        Today's shoppers buy everywhere, and your POS should keep up. VizionPOS unifies your variants, loyalty, and social selling so you sell more without ever overselling. See it connect your channels when you book a free demo at vizionpos.com. Or start your free trial today and run your boutique on an accessories store POS system built for omnichannel retail.
+                    </p>
+                    <div class="smoke-cta__actions">
+                        <button class="cta-btn yellow" id="cta-demo-final">Book a Free Demo <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/js/loader.js"></script>
+
+    <!-- Cal.com Embed Integration -->
+    <script type="text/javascript">
+        (function (C, A, L) {
+            let p = function (a, ar) { a.q.push(ar); };
+            let d = C.document;
+            C.Cal = C.Cal || function () {
+                let cal = C.Cal;
+                let ar = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    d.head.appendChild(d.createElement("script")).src = A;
+                    cal.loaded = true;
+                }
+                if (ar[0] === L) {
+                    const api = function () { p(api, arguments); };
+                    const namespace = ar[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = cal.ns[namespace] || api;
+                        p(cal.ns[namespace], ar);
+                        p(cal, ["initNamespace", namespace]);
+                    } else p(cal, ar);
+                    return;
+                }
+                p(cal, ar);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", { origin: "https://cal.com" });
+        Cal("ui", {
+            styles: { branding: { brandColor: "#308e98" } },
+            hideEventTypeDetails: false,
+            layout: "month_view"
+        });
+        function bindCalButtons() {
+            const ctas = document.querySelectorAll('.cta-btn');
+            ctas.forEach(cta => {
+                if (cta.textContent.includes('Demo') || cta.id.includes('demo')) {
+                    cta.addEventListener('click', (e) => e.preventDefault());
+                    cta.setAttribute('data-cal-link', 'piyushchandak/30min');
+                    cta.setAttribute('data-cal-config', '{"layout":"month_view"}');
+                } else if (cta.textContent.includes('Trial') || cta.id.includes('trial')) {
+                    cta.addEventListener('click', () => {
+                        window.location.href = '/contact/index.html';
+                    });
+                }
+            });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bindCalButtons);
+        } else {
+            bindCalButtons();
+        }
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="/accessories-stores/animations.js"></script>
+</body>
+
+</html>

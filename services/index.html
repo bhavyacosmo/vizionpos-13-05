@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS System for Service Business | Booking | VizionPOS</title>
+    <meta name="description"
+        content="A POS system for service businesses with online booking, client profiles & automated reminders. Cut no-shows, fill your calendar. Book a demo.">
+    <link rel="canonical" href="https://vizionpos.com/services">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="/services/style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+</head>
+
+<body class="services-page">
+    <!-- Page Scroll Progress Bar -->
+    <div class="page-scroll-progress-line-wrapper">
+        <div class="page-scroll-progress-line"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="svc-hero">
+        <!-- Background video -->
+        <video autoplay muted loop playsinline preload="auto" class="svc-hero__video">
+              <source src="/5975283-uhd_2160_3840_24fps (1).mp4" type="video/mp4" media="(max-width: 768px)">
+            <source src="/5103997-uhd_3840_2160_30fps (1).mp4" type="video/mp4">
+        </video>
+        <!-- Dark overlay over video -->
+        <div class="svc-hero__overlay"></div>
+        <!-- Animated canvas particle overlay -->
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <!-- Floating gradient orbs -->
+        <div class="svc-hero__orb orb-1"></div>
+        <div class="svc-hero__orb orb-2"></div>
+        <div class="svc-hero__orb orb-3"></div>
+
+        <div class="container svc-hero__container">
+            <div class="svc-hero__badge">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>VizionPOS Service Solution</span>
+            </div>
+            <h1 class="svc-hero__h1">
+                The POS System for <br>
+                <span class="svc-hero__typewriter" id="typewriter-target">Service Businesses</span><br>
+                <span class="svc-hero__sub-accent">That Fills Your Calendar</span>
+            </h1>
+            <p class="svc-hero__desc">
+                Online booking, client tracking, and automated reminders — built for salons, studios, and professional firms.
+            </p>
+            <div class="svc-hero__actions">
+                <button class="cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i class="fa-solid fa-arrow-right"></i></button>
+
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="svc-hero__scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </header>
+
+    <!-- ===================== INTRO SECTION ===================== -->
+    <section class="svc-intro" id="svc-intro">
+        <div class="container">
+            <div class="svc-intro__grid">
+                <!-- Left: Text -->
+                <div class="svc-intro__text gsap-reveal-left">
+                    <span class="section-tag">The Challenge</span>
+                    <h2>Your <span class="heading-accent">calendar</span> is your revenue. Every empty slot <span class="heading-accent">costs you.</span></h2>
+                    <div class="svc-intro__text-body">
+                        <p>For a service business, your calendar is your revenue. Every empty chair, every no-show, and every hour lost to phone-tag scheduling is money you'll never get back.</p>
+                        <p>VizionPOS is the POS system for service businesses that brings booking, payments, and client relationships into one place — designed for salons, spas, barbershops, and professional firms.</p>
+                        <p>From the first booking to the final tip, VizionPOS keeps your calendar full and your front desk free.</p>
+                    </div>
+                    <div class="svc-intro__stats">
+                        <div class="svc-intro__stat">
+                            <div class="svc-intro__stat-num">30<span>%</span></div>
+                            <div class="svc-intro__stat-label">Fewer no-shows</div>
+                        </div>
+                        <div class="svc-intro__stat">
+                            <div class="svc-intro__stat-num">24<span>/7</span></div>
+                            <div class="svc-intro__stat-label">Online booking</div>
+                        </div>
+                        <div class="svc-intro__stat">
+                            <div class="svc-intro__stat-num">1<span>x</span></div>
+                            <div class="svc-intro__stat-label">Platform for all</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: 3D Calendar Visual -->
+                <div class="svc-intro__visual gsap-reveal-right">
+                    <div class="svc-calendar-card" id="calendar-3d">
+                        <div class="svc-cal__header">
+                            <div class="svc-cal__month">
+                                <i class="fa-solid fa-chevron-left"></i>
+                                <span>June 2025</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                            <div class="svc-cal__dot-row">
+                                <span class="dot dot-green"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-red"></span>
+                            </div>
+                        </div>
+                        <div class="svc-cal__days-header">
+                            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                        </div>
+                        <div class="svc-cal__grid">
+                            <!-- Week 1 -->
+                            <span class="prev-month">26</span><span class="prev-month">27</span><span class="prev-month">28</span><span class="prev-month">29</span><span class="prev-month">30</span><span class="prev-month">31</span><span class="cal-day has-booking">1</span>
+                            <!-- Week 2 -->
+                            <span class="cal-day has-booking booked-full">2</span><span class="cal-day has-booking">3</span><span class="cal-day has-booking booked-full">4</span><span class="cal-day has-booking">5</span><span class="cal-day has-booking booked-full">6</span><span class="cal-day has-booking">7</span><span class="cal-day">8</span>
+                            <!-- Week 3 -->
+                            <span class="cal-day has-booking booked-full">9</span><span class="cal-day has-booking booked-full">10</span><span class="cal-day has-booking">11</span><span class="cal-day today">12</span><span class="cal-day has-booking">13</span><span class="cal-day has-booking booked-full">14</span><span class="cal-day">15</span>
+                            <!-- Week 4 -->
+                            <span class="cal-day has-booking">16</span><span class="cal-day has-booking booked-full">17</span><span class="cal-day has-booking">18</span><span class="cal-day has-booking booked-full">19</span><span class="cal-day has-booking">20</span><span class="cal-day has-booking booked-full">21</span><span class="cal-day">22</span>
+                            <!-- Week 5 -->
+                            <span class="cal-day has-booking booked-full">23</span><span class="cal-day has-booking">24</span><span class="cal-day has-booking booked-full">25</span><span class="cal-day has-booking">26</span><span class="cal-day has-booking booked-full">27</span><span class="cal-day has-booking">28</span><span class="cal-day">29</span>
+                            <!-- Week 6 -->
+                            <span class="cal-day has-booking booked-full">30</span><span class="next-month">1</span><span class="next-month">2</span><span class="next-month">3</span><span class="next-month">4</span><span class="next-month">5</span><span class="next-month">6</span>
+                        </div>
+                        <!-- Floating booking popover -->
+                        <div class="svc-cal__popover">
+                            <div class="popover-avatar"><i class="fa-solid fa-user"></i></div>
+                            <div class="popover-info">
+                                <strong>Sarah M.</strong>
+                                <span>Haircut + Color · 2:00 PM</span>
+                            </div>
+                            <span class="popover-badge confirmed">Confirmed</span>
+                        </div>
+                    </div>
+
+                    <!-- Floating stat pills around the calendar -->
+                    <div class="svc-float-pill pill-1 gsap-float">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>24/7 Online Booking</span>
+                    </div>
+                    <div class="svc-float-pill pill-2 gsap-float">
+                        <i class="fa-solid fa-bell-slash"></i>
+                        <span>30% Fewer No-Shows</span>
+                    </div>
+                    <div class="svc-float-pill pill-3 gsap-float">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>Auto Reminders</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES SECTION ===================== -->
+    <section class="svc-features" id="svc-features">
+        <div class="svc-features__bg-mesh"></div>
+        <div class="container">
+            <div class="section-header gsap-reveal-up">
+                <span class="section-tag">Key Features</span>
+                <h2>Everything Your Service Business Needs</h2>
+                <p>From the first online booking to the final tip — one platform that handles it all.</p>
+            </div>
+
+            <!-- Feature 1: Online Booking -->
+            <div class="svc-feature-row svc-feature-row--ltr">
+                <div class="svc-feature-row__visual gsap-reveal-left">
+                    <div class="svc-feature-visual booking-visual">
+                        <div class="bk-device">
+                            <div class="bk-device__screen">
+                                <div class="bk-screen__topbar">
+                                    <span class="bk-dot"></span><span class="bk-dot"></span><span class="bk-dot"></span>
+                                    <span class="bk-url">vizionpos.com/book</span>
+                                </div>
+                                <div class="bk-screen__body">
+                                    <p class="bk-label">Select a Service</p>
+                                    <div class="bk-service-pill active">✂ Haircut &amp; Style</div>
+                                    <div class="bk-service-pill">💆 Deep Conditioning</div>
+                                    <div class="bk-service-pill">🎨 Color &amp; Highlights</div>
+                                    <p class="bk-label" style="margin-top: 1rem;">Pick a Time Slot</p>
+                                    <div class="bk-time-grid">
+                                        <span class="bk-time booked">9:00</span>
+                                        <span class="bk-time booked">10:00</span>
+                                        <span class="bk-time selected">11:00</span>
+                                        <span class="bk-time">12:00</span>
+                                        <span class="bk-time">1:00</span>
+                                        <span class="bk-time">2:00</span>
+                                    </div>
+                                    <button class="bk-confirm-btn">Confirm Booking</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Live pulse notification -->
+                        <div class="bk-notif gsap-float-slow">
+                            <i class="fa-solid fa-bell"></i>
+                            <span>New booking from Instagram!</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="svc-feature-row__text gsap-reveal-right">
+                    <div class="svc-feature-row__number">01</div>
+                    <h3>Online Booking in Your Service Business POS System</h3>
+                    <p>Let clients book themselves, anytime. Our service business POS system puts a 24/7 booking page on your website, app, and social profiles, so you capture appointments even while you're with a client or closed for the night.</p>
+                    <ul class="svc-checklist">
+                        <li><i class="fa-solid fa-circle-check"></i> 24/7 online booking from your site, app, and social channels</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Real-time staff availability and service-duration logic</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Collect deposits or prepayment to secure every slot</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 2: Automated Reminders -->
+            <div class="svc-feature-row svc-feature-row--rtl">
+                <div class="svc-feature-row__text gsap-reveal-left">
+                    <div class="svc-feature-row__number">02</div>
+                    <h3>Automated Reminders That Cut No-Shows</h3>
+                    <p>Empty chairs drain profit. VizionPOS automatically sends SMS and email reminders before every appointment and nudges clients to rebook, helping reduce no-shows by up to 30%.</p>
+                    <ul class="svc-checklist">
+                        <li><i class="fa-solid fa-circle-check"></i> Automated SMS and email appointment reminders</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Smart rebooking prompts for recurring services</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Waitlist auto-fill when a slot opens up</li>
+                    </ul>
+                </div>
+                <div class="svc-feature-row__visual gsap-reveal-right">
+                    <div class="svc-feature-visual reminder-visual">
+                        <!-- SMS message bubbles -->
+                        <div class="sms-phone">
+                            <div class="sms-phone__notch"></div>
+                            <div class="sms-phone__screen">
+                                <div class="sms-header">
+                                    <i class="fa-solid fa-comment-sms"></i>
+                                    <span>VizionPOS Reminders</span>
+                                </div>
+                                <div class="sms-msg system">
+                                    <span>📅 Reminder: You have a <strong>Haircut</strong> with Alex tomorrow at <strong>2:00 PM</strong>. Reply CONFIRM to keep or CANCEL to reschedule.</span>
+                                </div>
+                                <div class="sms-msg client">
+                                    <span>CONFIRM ✓</span>
+                                </div>
+                                <div class="sms-msg system">
+                                    <span>✅ Great! We'll see you tomorrow. <a>Add to Calendar</a></span>
+                                </div>
+                                <div class="sms-msg system">
+                                    <span>💜 Hey! It's been 6 weeks. Ready for your next visit? <a>Book Now</a></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- No-show stat badge -->
+                        <div class="reminder-stat-badge gsap-float-slow">
+                            <div class="badge-icon"><i class="fa-solid fa-chart-line"></i></div>
+                            <div>
+                                <strong>−30%</strong>
+                                <span>No-Show Rate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 3: Client Profiles -->
+            <div class="svc-feature-row svc-feature-row--ltr">
+                <div class="svc-feature-row__visual gsap-reveal-left">
+                    <div class="svc-feature-visual profile-visual">
+                        <div class="client-card-3d" id="client-card-3d">
+                            <div class="client-card-3d__inner">
+                                <div class="cc-header">
+                                    <div class="cc-avatar"><i class="fa-solid fa-user-tie"></i></div>
+                                    <div class="cc-info">
+                                        <strong>Marcus T.</strong>
+                                        <span>Client since Jan 2023</span>
+                                    </div>
+                                    <span class="cc-badge vip">VIP</span>
+                                </div>
+                                <div class="cc-stats">
+                                    <div class="cc-stat">
+                                        <strong>24</strong><span>Visits</span>
+                                    </div>
+                                    <div class="cc-stat">
+                                        <strong>$1,840</strong><span>Lifetime</span>
+                                    </div>
+                                    <div class="cc-stat">
+                                        <strong>4.8★</strong><span>Rating</span>
+                                    </div>
+                                </div>
+                                <div class="cc-history">
+                                    <p class="cc-history__label">Last Services</p>
+                                    <div class="cc-history__item">
+                                        <i class="fa-solid fa-scissors"></i>
+                                        <span>Haircut + Beard Trim</span>
+                                        <span class="cc-date">May 12</span>
+                                    </div>
+                                    <div class="cc-history__item">
+                                        <i class="fa-solid fa-spa"></i>
+                                        <span>Deep Clean Facial</span>
+                                        <span class="cc-date">Apr 28</span>
+                                    </div>
+                                </div>
+                                <div class="cc-note">
+                                    <i class="fa-solid fa-sticky-note"></i>
+                                    <span>Prefers low fade. Uses Paul Mitchell product.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="svc-feature-row__text gsap-reveal-right">
+                    <div class="svc-feature-row__number">03</div>
+                    <h3>Client Profiles and Service History</h3>
+                    <p>Make every client feel like a regular. VizionPOS stores each client's preferences, service history, and notes, so your team delivers personalized service and smarter upsells every visit.</p>
+                    <ul class="svc-checklist">
+                        <li><i class="fa-solid fa-circle-check"></i> Detailed client profiles with notes and preferences</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Full visit and purchase history at a glance</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Personalized offers based on past services</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 4: Staff & Payments -->
+            <div class="svc-feature-row svc-feature-row--rtl">
+                <div class="svc-feature-row__text gsap-reveal-left">
+                    <div class="svc-feature-row__number">04</div>
+                    <h3>Staff Management, Tips, and Payments</h3>
+                    <p>Run the business side with ease. Track each team member's schedule, commissions, and performance, and accept every modern payment your clients want to use.</p>
+                    <ul class="svc-checklist">
+                        <li><i class="fa-solid fa-circle-check"></i> Staff scheduling, role permissions, and commission tracking</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Accurate tip tracking and fast payouts</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Apple Pay, Google Pay, tap-to-pay, and contactless checkout</li>
+                    </ul>
+                </div>
+                <div class="svc-feature-row__visual gsap-reveal-right">
+                    <div class="svc-feature-visual payment-visual">
+                        <!-- Payment terminal mockup -->
+                        <div class="pay-terminal">
+                            <div class="pay-terminal__screen">
+                                <div class="pay-amount">$85.00</div>
+                                <div class="pay-tip-label">Add a Tip?</div>
+                                <div class="pay-tips">
+                                    <span class="tip-opt">15%</span>
+                                    <span class="tip-opt active">20%</span>
+                                    <span class="tip-opt">25%</span>
+                                    <span class="tip-opt custom">Custom</span>
+                                </div>
+                                <div class="pay-methods">
+                                    <div class="pay-method"><i class="fa-brands fa-apple-pay"></i></div>
+                                    <div class="pay-method"><i class="fa-brands fa-google-pay"></i></div>
+                                    <div class="pay-method tap"><i class="fa-solid fa-wifi"></i><span>Tap</span></div>
+                                    <div class="pay-method chip"><i class="fa-solid fa-credit-card"></i><span>Chip</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Staff commission badge -->
+                        <div class="pay-staff-badge gsap-float-slow">
+                            <i class="fa-solid fa-users"></i>
+                            <div>
+                                <strong>Alex · Commission</strong>
+                                <span>$34.00 this appointment</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== STATS SECTION ===================== -->
+    <section class="svc-stats" id="svc-stats">
+        <div class="svc-stats__glow"></div>
+        <div class="container">
+            <div class="section-header gsap-reveal-up">
+                <span class="section-tag" style="color: var(--secondary);">By The Numbers</span>
+                <h2 style="color: var(--primary);">Results That Speak for Themselves</h2>
+            </div>
+            <div class="svc-stats__grid">
+                <div class="svc-stat-card gsap-stat-card">
+                    <div class="svc-stat-card__icon"><i class="fa-solid fa-ban"></i></div>
+                    <div class="svc-stat-card__num" data-target="30" data-suffix="%">0%</div>
+                    <div class="svc-stat-card__label">Fewer No-Shows</div>
+                </div>
+                <div class="svc-stat-card gsap-stat-card">
+                    <div class="svc-stat-card__icon"><i class="fa-solid fa-clock"></i></div>
+                    <div class="svc-stat-card__num" data-target="24" data-suffix="/7">0/7</div>
+                    <div class="svc-stat-card__label">Online Booking</div>
+                </div>
+                <div class="svc-stat-card gsap-stat-card">
+                    <div class="svc-stat-card__icon"><i class="fa-solid fa-rotate"></i></div>
+                    <div class="svc-stat-card__num" data-target="2.5" data-suffix="x" data-decimals="1">0x</div>
+                    <div class="svc-stat-card__label">Repeat Visits</div>
+                </div>
+                <div class="svc-stat-card gsap-stat-card">
+                    <div class="svc-stat-card__icon"><i class="fa-solid fa-server"></i></div>
+                    <div class="svc-stat-card__num" data-target="99.9" data-suffix="%" data-decimals="1">0%</div>
+                    <div class="svc-stat-card__label">Platform Uptime</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== BUILT FOR YOUR KIND ===================== -->
+    <section class="svc-categories" id="svc-categories">
+        <div class="container">
+            <div class="section-header gsap-reveal-up">
+                <span class="section-tag">Industry Solutions</span>
+                <h2>Built for Your Kind of Service</h2>
+                <p>VizionPOS adapts to how your business books, serves, and gets paid.</p>
+            </div>
+
+            <!-- Horizontal Fan Deck -->
+            <div class="svc-deck" id="svc-deck">
+
+                <!-- Card 1: Salons & Spas -->
+                <div class="svc-deck-card" style="--card-accent:#308e98; --card-bg:linear-gradient(145deg,#0a425d,#002d42);">
+                    <!-- Collapsed strip: always visible -->
+                    <div class="svc-deck-card__strip">
+                        <div class="svc-deck-card__strip-icon"><i class="fa-solid fa-scissors"></i></div>
+                        <span class="svc-deck-card__strip-title">Salons &amp; Spas</span>
+                    </div>
+                    <!-- Expanded content: revealed on hover -->
+                    <div class="svc-deck-card__expanded">
+                        <div class="svc-deck-card__exp-icon"><i class="fa-solid fa-scissors"></i></div>
+                        <h3>Salons &amp; Spas</h3>
+                        <p>Appointment booking, service menus, and client retention tools that keep every chair full — 24/7.</p>
+                        <ul class="svc-deck-card__list">
+                            <li><i class="fa-solid fa-check"></i>Online booking &amp; deposits</li>
+                            <li><i class="fa-solid fa-check"></i>Client history &amp; notes</li>
+                            <li><i class="fa-solid fa-check"></i>Loyalty &amp; rebooking</li>
+                        </ul>
+                        <div class="svc-deck-card__tags">
+                            <span>Booking</span><span>Profiles</span><span>Loyalty</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Barbershops -->
+                <div class="svc-deck-card" style="--card-accent:#19828e; --card-bg:linear-gradient(145deg,#0a425d,#002d42);">
+                    <div class="svc-deck-card__strip">
+                        <div class="svc-deck-card__strip-icon"><i class="fa-solid fa-user-tie"></i></div>
+                        <span class="svc-deck-card__strip-title">Barbershops</span>
+                    </div>
+                    <div class="svc-deck-card__expanded">
+                        <div class="svc-deck-card__exp-icon"><i class="fa-solid fa-user-tie"></i></div>
+                        <h3>Barbershops &amp; Grooming</h3>
+                        <p>Fast rebooking, walk-in queues, and tip tracking built for the pace of a busy grooming shop.</p>
+                        <ul class="svc-deck-card__list">
+                            <li><i class="fa-solid fa-check"></i>Walk-in queue manager</li>
+                            <li><i class="fa-solid fa-check"></i>Fast rebooking prompts</li>
+                            <li><i class="fa-solid fa-check"></i>Tip tracking &amp; payouts</li>
+                        </ul>
+                        <div class="svc-deck-card__tags">
+                            <span>Walk-ins</span><span>Tips</span><span>Rebooking</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Beauty & Nail -->
+                <div class="svc-deck-card" style="--card-accent:#308e98; --card-bg:linear-gradient(145deg,#0a425d,#002d42);">
+                    <div class="svc-deck-card__strip">
+                        <div class="svc-deck-card__strip-icon"><i class="fa-solid fa-star"></i></div>
+                        <span class="svc-deck-card__strip-title">Beauty &amp; Nail</span>
+                    </div>
+                    <div class="svc-deck-card__expanded">
+                        <div class="svc-deck-card__exp-icon"><i class="fa-solid fa-star"></i></div>
+                        <h3>Beauty &amp; Nail Studios</h3>
+                        <p>Staff commissions, packages, and loyalty rewards for studios that run on repeat business.</p>
+                        <ul class="svc-deck-card__list">
+                            <li><i class="fa-solid fa-check"></i>Staff commission tracking</li>
+                            <li><i class="fa-solid fa-check"></i>Service packages</li>
+                            <li><i class="fa-solid fa-check"></i>Loyalty rewards</li>
+                        </ul>
+                        <div class="svc-deck-card__tags">
+                            <span>Commissions</span><span>Packages</span><span>Rewards</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Fitness & Wellness -->
+                <div class="svc-deck-card" style="--card-accent:#19828e; --card-bg:linear-gradient(145deg,#0a425d,#002d42);">
+                    <div class="svc-deck-card__strip">
+                        <div class="svc-deck-card__strip-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                        <span class="svc-deck-card__strip-title">Fitness &amp; Wellness</span>
+                    </div>
+                    <div class="svc-deck-card__expanded">
+                        <div class="svc-deck-card__exp-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                        <h3>Fitness &amp; Wellness Studios</h3>
+                        <p>Class scheduling, memberships, and deposits for studios that fill spots and keep members engaged.</p>
+                        <ul class="svc-deck-card__list">
+                            <li><i class="fa-solid fa-check"></i>Class &amp; session booking</li>
+                            <li><i class="fa-solid fa-check"></i>Membership management</li>
+                            <li><i class="fa-solid fa-check"></i>Deposit collection</li>
+                        </ul>
+                        <div class="svc-deck-card__tags">
+                            <span>Classes</span><span>Memberships</span><span>Deposits</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Professional Services -->
+                <div class="svc-deck-card" style="--card-accent:#308e98; --card-bg:linear-gradient(145deg,#0a425d,#002d42);">
+                    <div class="svc-deck-card__strip">
+                        <div class="svc-deck-card__strip-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <span class="svc-deck-card__strip-title">Professional Services</span>
+                    </div>
+                    <div class="svc-deck-card__expanded">
+                        <div class="svc-deck-card__exp-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3>Professional &amp; Home Services</h3>
+                        <p>Quotes, recurring jobs, and on-site payments for firms that work in the field or at the client's location.</p>
+                        <ul class="svc-deck-card__list">
+                            <li><i class="fa-solid fa-check"></i>Quote &amp; estimate tools</li>
+                            <li><i class="fa-solid fa-check"></i>Recurring job scheduling</li>
+                            <li><i class="fa-solid fa-check"></i>On-site payment capture</li>
+                        </ul>
+                        <div class="svc-deck-card__tags">
+                            <span>Quotes</span><span>Recurring</span><span>On-Site Pay</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /svc-deck -->
+        </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section class="svc-testimonials" id="svc-testimonials">
+        <div class="svc-testimonials__bg"></div>
+        <div class="container">
+            <div class="section-header gsap-reveal-up">
+                <span class="section-tag">Social Proof</span>
+                <h2>Trusted by Service Businesses Like Yours</h2>
+            </div>
+            <div class="svc-testimonials__grid">
+                <div class="svc-testi-card gsap-testi-card">
+                    <div class="svc-testi-card__stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote>"Online booking and automated reminders cut our no-shows almost in half. Our chairs stay full, and the front desk finally stops playing phone tag."</blockquote>
+                    <div class="svc-testi-card__author">
+                        <div class="svc-testi-card__avatar"><span>RC</span></div>
+                        <div>
+                            <strong>Renata Cruz</strong>
+                            <span>Owner, Luxe Hair Studio</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="svc-testi-card gsap-testi-card">
+                    <div class="svc-testi-card__stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote>"Client profiles changed how we serve. Stylists see every client's history and preferences instantly, and our rebooking rate has never been higher."</blockquote>
+                    <div class="svc-testi-card__author">
+                        <div class="svc-testi-card__avatar"><span>DO</span></div>
+                        <div>
+                            <strong>Daniel Okoro</strong>
+                            <span>Manager, The Grooming Room</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ SECTION ===================== -->
+    <section class="svc-faq" id="svc-faq">
+        <div class="container">
+            <div class="section-header gsap-reveal-up">
+                <span class="section-tag">FAQ</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Have questions? We have answers. If you don't find what you're looking for, reach out to our team.</p>
+            </div>
+            <div class="svc-faq__wrapper">
+                <div class="svc-faq__item gsap-faq-item">
+                    <button class="svc-faq__question" aria-expanded="false">
+                        <span>What types of service businesses can use the VizionPOS service business POS system?</span>
+                        <span class="svc-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="svc-faq__answer">
+                        <p>VizionPOS is built for appointment- and service-based businesses, including salons, spas, barbershops, nail and beauty studios, fitness and wellness studios, and professional or home-service firms. The booking, client, and payment tools adapt to how each business operates.</p>
+                    </div>
+                </div>
+                <div class="svc-faq__item gsap-faq-item">
+                    <button class="svc-faq__question" aria-expanded="false">
+                        <span>Can clients book appointments online themselves?</span>
+                        <span class="svc-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="svc-faq__answer">
+                        <p>Yes. VizionPOS gives you a 24/7 online booking page that lives on your website, app, and social profiles. It shows real-time staff availability, respects each service's duration, and can collect a deposit or prepayment to secure the slot.</p>
+                    </div>
+                </div>
+                <div class="svc-faq__item gsap-faq-item">
+                    <button class="svc-faq__question" aria-expanded="false">
+                        <span>How does VizionPOS help reduce no-shows?</span>
+                        <span class="svc-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="svc-faq__answer">
+                        <p>The system automatically sends SMS and email reminders before every appointment and prompts clients to rebook recurring services. Combined with deposits and waitlist auto-fill, most businesses see no-shows drop significantly — often by around 30%.</p>
+                    </div>
+                </div>
+                <div class="svc-faq__item gsap-faq-item">
+                    <button class="svc-faq__question" aria-expanded="false">
+                        <span>Does it handle staff commissions and tips?</span>
+                        <span class="svc-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="svc-faq__answer">
+                        <p>It does. VizionPOS tracks each team member's schedule, commissions, and performance, and records tips accurately for fast, fair payouts — all from the same system that runs your bookings and payments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA ===================== -->
+    <section class="svc-cta" id="svc-cta">
+        <div class="container svc-cta__grid">
+            <div class="svc-cta__left">
+                <h2 class="gsap-reveal-up-cta">Your calendar should <span class="highlight-text">work as hard as you do.</span></h2>
+            </div>
+            <div class="svc-cta__right">
+                <p class="gsap-reveal-up-cta">VizionPOS fills it with 24/7 online booking, keeps it full with automated reminders, and turns every client into a regular — all from one platform. See how many more appointments you can capture.</p>
+                <div class="svc-cta__actions gsap-reveal-up-cta">
+                    <button class="cta-btn yellow svc-cta__primary" id="cta-demo-final">Book a Free Demo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/js/loader.js"></script>
+
+    <!-- Cal.com Embed -->
+    <script type="text/javascript">
+        (function (C, A, L) {
+            let p = function (a, ar) { a.q.push(ar); };
+            let d = C.document;
+            C.Cal = C.Cal || function () {
+                let cal = C.Cal;
+                let ar = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    d.head.appendChild(d.createElement("script")).src = A;
+                    cal.loaded = true;
+                }
+                if (ar[0] === L) {
+                    const api = function () { p(api, arguments); };
+                    const namespace = ar[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = cal.ns[namespace] || api;
+                        p(cal.ns[namespace], ar);
+                        p(cal, ["initNamespace", namespace]);
+                    } else p(cal, ar);
+                    return;
+                }
+                p(cal, ar);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", { origin: "https://cal.com" });
+        Cal("ui", {
+            styles: { branding: { brandColor: "#308e98" } },
+            hideEventTypeDetails: false,
+            layout: "month_view"
+        });
+        function bindCalButtons() {
+            const ctas = document.querySelectorAll('.cta-btn');
+            ctas.forEach(cta => {
+                cta.addEventListener('click', (e) => e.preventDefault());
+                cta.setAttribute('data-cal-link', 'piyushchandak/30min');
+                cta.setAttribute('data-cal-config', '{"layout":"month_view"}');
+            });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bindCalButtons);
+        } else {
+            bindCalButtons();
+        }
+    </script>
+
+    <!-- Page Animations Script -->
+    <script src="/services/animations.js"></script>
+
+</body>
+</html>

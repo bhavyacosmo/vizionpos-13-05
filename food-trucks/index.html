@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Truck POS System | Works Offline | VizionPOS</title>
+    <meta name="description"
+        content="A food truck POS system that works offline and fits any window. Take payments anywhere, anytime. Book a free demo with VizionPOS today.">
+    <link rel="canonical" href="https://vizionpos.com/food-trucks">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="/food-trucks/style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="food-trucks-page">
+    <!-- Page Scroll Progress Bar -->
+    <div class="page-scroll-progress-line-wrapper">
+        <div class="page-scroll-progress-line"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="truck-hero">
+        <div class="truck-hero__bg" style="background-image: url('/food-trucks/food_truck_hero_bg.png');"></div>
+        <div class="truck-hero__overlay"></div>
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <!-- Floating gradient orbs -->
+        <div class="truck-hero__orb orb-1"></div>
+        <div class="truck-hero__orb orb-2"></div>
+        <div class="truck-hero__orb orb-3"></div>
+
+        <div class="container truck-hero__container">
+            <div class="truck-hero__content">
+                <div class="truck-hero__badge">
+                    <i class="fa-solid fa-truck"></i>
+                    <span>VizionPOS Mobile Solution</span>
+                </div>
+                <h1 class="truck-hero__h1">
+                    The Food Truck POS <br>
+                    System That Never <br>
+                    <span class="truck-hero__accent-text">Drops a Sale</span>
+                </h1>
+                <p class="truck-hero__desc">
+                    Take orders and payments anywhere — even when the signal disappears.
+                </p>
+            </div>
+            <div class="truck-hero__actions">
+                <button class="cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i
+                        class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== INTRO / PROBLEM SECTION ===================== -->
+    <section class="truck-intro" id="truck-intro">
+        <div class="truck-intro__inner">
+            <!-- Left: Bold headline + text -->
+            <div class="truck-intro__text gsap-reveal-left">
+                <span class="truck-section-tag">The Challenge</span>
+                <h2 class="truck-intro__heading">
+                    On a food truck, your spot changes daily <span class="truck-heading-teal">and so does your
+                        connection.</span>
+                </h2>
+                <!-- Dynamic trust ticker badge -->
+                <div class="truck-intro__trust-ticker">
+                    <div class="truck-trust-badge active">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>No setup fee</span>
+                    </div>
+                    <div class="truck-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Free onboarding</span>
+                    </div>
+                    <div class="truck-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Works offline</span>
+                    </div>
+                </div>
+                <p>A dead Wi-Fi zone at a festival or a crowded parking lot shouldn't cost you a single sale. Bulky
+                    hardware and a POS that freezes when the signal drops are the last things you need with a line of
+                    hungry customers.</p>
+                <p>VizionPOS is the food truck POS system built for life on the move. Our offline POS keeps ringing up
+                    orders and accepting payments even with zero internet, then syncs everything the moment you
+                    reconnect. With compact, portable hardware and a portable payment terminal that fits any window,
+                    VizionPOS lets you serve fast, get paid instantly, and track inventory in real time — wherever the
+                    road takes you.</p>
+            </div>
+            <!-- Right: Interactive Offline POS Simulator -->
+            <div class="truck-intro__visual gsap-reveal-right">
+                <div class="truck-widget">
+                    <div class="truck-widget__header">
+                        <div class="widget-network-status online">
+                            <span class="status-dot"></span>
+                            <span class="status-text">SYSTEM ONLINE (Wi-Fi)</span>
+                        </div>
+                        <button class="toggle-connection-btn" id="toggle-network">Simulate Offline Mode</button>
+                    </div>
+                    <div class="truck-widget__body">
+                        <!-- Terminal Mockup -->
+                        <div class="terminal-mockup">
+                            <div class="terminal-screen">
+                                <div class="terminal-header">
+                                    <span class="terminal-brand"><i class="fa-solid fa-bolt"></i> VizionTerminal</span>
+                                    <span class="network-indicator"><i class="fa-solid fa-wifi"></i></span>
+                                </div>
+                                <div class="terminal-display">
+                                    <div class="terminal-default-view">
+                                        <div class="terminal-cart-title">Current Order</div>
+                                        <div class="terminal-item-row">
+                                            <span>2x Spicy Street Tacos</span>
+                                            <span>$9.00</span>
+                                        </div>
+                                        <div class="terminal-item-row">
+                                            <span>1x Horchata Drink</span>
+                                            <span>$3.00</span>
+                                        </div>
+                                        <div class="terminal-divider"></div>
+                                        <div class="terminal-total-row">
+                                            <span>Total Due</span>
+                                            <span class="terminal-amount">$12.00</span>
+                                        </div>
+                                    </div>
+                                    <div class="terminal-status-view" style="display: none;">
+                                        <div class="terminal-status-spinner"></div>
+                                        <div class="terminal-status-msg">Insert, Tap, or Swipe Card</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Swipe simulator control -->
+                        <div class="payment-action-area">
+                            <button class="payment-swipe-btn" id="simulate-card-pay">Tap to Pay Card ($12.00)</button>
+                        </div>
+
+                        <!-- Local database offline sync logs queue -->
+                        <div class="sync-logs-container">
+                            <div class="sync-logs-title">Offline Queue Logs: <span class="sync-count">0 sales
+                                    stored</span></div>
+                            <div class="sync-logs-list">
+                                <div class="empty-sync-msg">Logs are empty. Toggle Offline Mode to test local storage!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES — EXPANDING ACCORDION GRID ===================== -->
+    <section class="fd-features" id="truck-features">
+        <div class="container">
+            <div class="fd-features__header gsap-reveal-up">
+                <span class="fd-section-tag">POS Features</span>
+                <h2 class="fd-features__title">Built for life <span class="fd-features__title-accent">on the move</span></h2>
+                <p class="fd-features__subtitle">From offline mode to battery-powered countertop handhelds, manage your entire shifting business on the go.</p>
+            </div>
+
+            <div class="fd-accordion-grid gsap-reveal-up">
+                <!-- Panel 1: Offline Mode -->
+                <div class="fd-panel active" style="background-image: url('/food-trucks/food_truck_offline.png');" id="panel-offline">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">01</span>
+                        <span class="label-text">Offline Mode</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">01</span>
+                        <h2>Offline Mode</h2>
+                        <p>No signal? No problem. Our offline POS processes orders and accepts cards even when you're completely off the grid, then syncs all sales and inventory automatically once you're back online.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Ring up orders and take payments with zero internet connection</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Sales, tips, and inventory sync automatically on reconnect</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Never lose a transaction to a dropped signal again</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Compact Hardware -->
+                <div class="fd-panel" style="background-image: url('/food-trucks/food_truck_hardware.png');" id="panel-hardware">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">02</span>
+                        <span class="label-text">Compact Hardware</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">02</span>
+                        <h2>Compact Hardware</h2>
+                        <p>Counter space is precious on a truck. VizionPOS runs on sleek, all-in-one hardware and handhelds that tuck into tight service windows without crowding your prep area.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Lightweight handheld and countertop options</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Battery-powered units for events with no outlets</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Rugged build that handles heat, bumps, and busy shifts</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Fast Checkout -->
+                <div class="fd-panel" style="background-image: url('/food-trucks/food_truck_payment.png');" id="panel-checkout">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">03</span>
+                        <span class="label-text">Fast Checkout</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">03</span>
+                        <h2>Fast Checkout</h2>
+                        <p>Keep the line moving. Our mobile POS for food trucks rings up orders in seconds and takes every payment type your customers carry — tap, chip, or digital wallet.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Accept tap-to-pay, Apple Pay, Google Pay, chip, and swipe</li>
+                            <li><i class="fa-solid fa-circle-check"></i> One-tap reorder for your most popular items</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Email or text receipts to skip the paper roll</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 4: Live Inventory -->
+                <div class="fd-panel" style="background-image: url('/food-trucks/food_truck_inventory.png');" id="panel-inventory">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">04</span>
+                        <span class="label-text">Live Inventory</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">04</span>
+                        <h2>Inventory Depletion</h2>
+                        <p>Know exactly what's left before you sell out. VizionPOS tracks ingredient and item counts in real time so you can call your last taco before a customer is disappointed.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Live item counts that update with every sale</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Sell-out alerts pushed to your screen</li>
+                            <li><i class="fa-solid fa-circle-check"></i> End-of-day reports show what moved and what didn't</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SOCIAL PROOF / TESTIMONIALS ===================== -->
+    <section class="truck-testimonials">
+        <div class="container">
+            <div class="section-header gsap-reveal-up" style="text-align: center; margin-bottom: 4rem;">
+                <span class="truck-section-tag">Testimonials</span>
+                <h2
+                    style="font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight:900; color:var(--accent); text-transform:uppercase;">
+                    Trusted by Food Trucks Everywhere</h2>
+            </div>
+            <div class="truck-testimonials__grid">
+                <div class="truck-testimonial-card gsap-reveal-left">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="quote-text">“We work festivals with terrible signal. VizionPOS offline mode meant we
+                        didn't lose a single sale all weekend — that's never happened with our old system.”</p>
+                    <div class="quote-author">
+                        <div class="author-info">
+                            <h4 class="author-name">Carlos Mendez</h4>
+                            <p class="author-role">Owner, El Camino Tacos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="truck-testimonial-card gsap-reveal-right">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="quote-text">“It fits our tiny window perfectly and the battery lasts a full event. We're
+                        checking out customers twice as fast now.”</p>
+                    <div class="quote-author">
+                        <div class="author-info">
+                            <h4 class="author-name">Renee Okafor</h4>
+                            <p class="author-role">Co-Owner, The Rolling Biscuit</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ ACCORDION SECTION ===================== -->
+    <section class="truck-faq" id="truck-faq">
+        <div class="container">
+            <div class="truck-faq__layout">
+                <div class="truck-faq__sidebar gsap-reveal-left">
+                    <span class="truck-section-tag">Got Questions?</span>
+                    <h2 class="truck-faq__title">Frequently Asked Questions</h2>
+                    <p class="truck-faq__subtitle">Everything you need to know about our food truck POS system offline
+                        transactions and hardware.</p>
+                </div>
+                <div class="truck-faq__accordion gsap-reveal-right">
+                    <div class="truck-faq__item gsap-faq-item">
+                        <button class="truck-faq__question" aria-expanded="false">
+                            <span>Does the food truck POS system really work without internet?</span>
+                            <span class="truck-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="truck-faq__answer">
+                            <p>Yes. Our offline POS processes orders and accepts card payments with no connection at
+                                all. Every sale, tip, and inventory change syncs automatically the moment you're back
+                                online, so nothing is ever lost.</p>
+                        </div>
+                    </div>
+                    <div class="truck-faq__item gsap-faq-item">
+                        <button class="truck-faq__question" aria-expanded="false">
+                            <span>What hardware works best for a food truck?</span>
+                            <span class="truck-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="truck-faq__answer">
+                            <p>VizionPOS runs on compact handhelds and all-in-one countertop units, including
+                                battery-powered options for events without outlets. The hardware is rugged and small
+                                enough to fit even the tightest service window.</p>
+                        </div>
+                    </div>
+                    <div class="truck-faq__item gsap-faq-item">
+                        <button class="truck-faq__question" aria-expanded="false">
+                            <span>Can I take Apple Pay and tap-to-pay on the truck?</span>
+                            <span class="truck-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="truck-faq__answer">
+                            <p>You can. The portable payment terminal accepts tap-to-pay, Apple Pay, Google Pay, chip,
+                                and swipe, so you'll never turn away a customer based on how they want to pay.</p>
+                        </div>
+                    </div>
+                    <div class="truck-faq__item gsap-faq-item">
+                        <button class="truck-faq__question" aria-expanded="false">
+                            <span>How do I know when I'm about to sell out of an item?</span>
+                            <span class="truck-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="truck-faq__answer">
+                            <p>VizionPOS tracks live inventory with every sale and pushes sell-out alerts straight to
+                                your screen, so you can update customers before the last order goes out.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA SECTION ===================== -->
+    <section class="truck-cta">
+        <div class="truck-cta__bg" style="background-image: url('/food-trucks/food_truck_cta_bg.png');"></div>
+        <div class="truck-cta__overlay"></div>
+        <div class="container truck-cta__grid">
+            <div class="truck-cta__left gsap-reveal-up-cta">
+                <h2>Take Payments Anywhere,<br><span class="highlight-text">Online or Off</span></h2>
+                <div class="truck-cta__trust">
+                    <span><i class="fa-solid fa-circle-check"></i> Works Offline</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Free Onboarding</span>
+                    <span><i class="fa-solid fa-circle-check"></i> No Setup Fees</span>
+                </div>
+            </div>
+            <div class="truck-cta__right gsap-reveal-up-cta">
+                <p>VizionPOS keeps your food truck taking orders and payments anywhere — online or off — with hardware
+                    built to move. See how it handles your busiest event when you book a free demo at vizionpos.com. Or
+                    start your free trial today and serve your next crowd on a food truck POS system that never drops a
+                    sale.</p>
+                <div class="truck-cta__actions">
+                    <button class="cta-btn yellow" id="cta-trial-final">Start Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- GSAP Animations & Page Logic Script -->
+    <script src="/food-trucks/animations.js"></script>
+    <!-- Shared Loader (includes header and footer render) -->
+    <script src="/js/loader.js"></script>
+</body>
+
+</html>

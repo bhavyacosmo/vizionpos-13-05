@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Ordering System for Restaurants | VizionPOS</title>
+    <meta name="description"
+        content="A commission-free online ordering system for restaurants with DoorDash, UberEats & Grubhub sync. Manage one menu everywhere. Book a free demo.">
+    <link rel="canonical" href="https://vizionpos.com/online-ordering">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="/online-ordering/style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+</head>
+
+<body class="oo-page">
+    <!-- Page Scroll Progress Bar -->
+    <div class="oo-progress-wrapper">
+        <div class="oo-progress-bar"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="oo-hero">
+        <div class="oo-container oo-hero__grid">
+            <div class="oo-hero__content">
+                <div class="oo-badge">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span>Commission-Free Restaurant POS</span>
+                </div>
+                <h1 class="oo-hero__h1">
+                    The Online Ordering System for Restaurants <span class="text-glow">That Keeps Your Profit</span>
+                </h1>
+                <p class="oo-hero__desc">
+                    Take commission-free orders and sync every delivery app from one menu. Flow every ticket straight to
+                    your kitchen.
+                </p>
+                <div class="oo-hero__actions">
+                    <button class="oo-btn primary cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i
+                            class="fa-solid fa-calendar-days"></i></button>
+                    <button class="oo-btn secondary cta-btn" id="hero-cta-trial">Start Free Trial <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="oo-hero__visual">
+                <!-- Premium Isometric Restaurant SVG -->
+                <svg class="isometric-restaurant-svg" viewBox="0 0 600 500" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ground Grid Plane -->
+                    <path d="M300 80 L520 200 L300 320 L80 200 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2" />
+                    <path d="M190 140 L410 260" stroke="#cbd5e1" stroke-dasharray="4 4" />
+                    <path d="M410 140 L190 260" stroke="#cbd5e1" stroke-dasharray="4 4" />
+
+                    <!-- Road Paths -->
+                    <path d="M80 200 L250 290 L300 260 L140 170 Z" fill="#94a3b8" />
+                    <path d="M520 200 L350 290 L300 260 L460 170 Z" fill="#94a3b8" />
+
+                    <!-- Delivery Driver Scooter Animation -->
+                    <g transform="translate(160, 230)" class="car-move">
+                        <ellipse cx="20" cy="20" rx="12" ry="6" fill="#0f172a" />
+                        <rect x="10" y="8" width="20" height="10" fill="#308e98" rx="2" />
+                        <rect x="22" y="3" width="6" height="8" fill="#19828e" />
+                        <circle cx="25" cy="3" r="2" fill="#ffffff" />
+                        <!-- Courier Box -->
+                        <rect x="5" y="4" width="7" height="7" fill="#fcca33" />
+                    </g>
+
+                    <!-- Dine-in Guest Car -->
+                    <g transform="translate(420, 220)" class="car-move">
+                        <ellipse cx="20" cy="20" rx="14" ry="7" fill="#0f172a" />
+                        <path d="M6 16 L12 8 L28 8 L34 16 Z" fill="#19828e" />
+                        <rect x="8" y="14" width="24" height="6" fill="#308e98" rx="2" />
+                    </g>
+
+                    <!-- Restaurant Main Building structure -->
+                    <!-- Back walls -->
+                    <path d="M300 130 L450 205 L450 325 L300 250 Z" fill="#cbd5e1" />
+                    <path d="M300 130 L150 205 L150 325 L300 250 Z" fill="#94a3b8" />
+
+                    <!-- Floor inside building -->
+                    <path d="M300 250 L450 205 L300 160 L150 205 Z" fill="#ffffff" stroke="#cbd5e1" />
+
+                    <!-- Kitchen Counter Section -->
+                    <path d="M220 210 L280 180 L280 205 L220 235 Z" fill="#19828e" />
+                    <path d="M280 180 L330 205 L330 230 L280 205 Z" fill="#308e98" />
+                    <!-- Chef Icon representation -->
+                    <circle cx="270" cy="180" r="8" fill="#0a425d" />
+                    <path d="M262 195 L278 195 L274 185 L266 185 Z" fill="#ffffff" />
+
+                    <!-- Dine-In Table Section -->
+                    <ellipse cx="370" cy="210" rx="16" ry="8" fill="#0a425d" />
+                    <line x1="370" y1="210" x2="370" y2="225" stroke="#0a425d" stroke-width="3" />
+                    <!-- Dine-in Guests -->
+                    <circle cx="350" cy="210" r="5" fill="#fcca33" />
+                    <circle cx="390" cy="210" r="5" fill="#fcca33" />
+
+                    <!-- Kiosk Terminal -->
+                    <rect x="315" y="220" width="10" height="15" fill="#0f172a" rx="1" transform="skewY(20)" />
+
+                    <!-- Front transparent Glass Walls for isometric preview -->
+                    <path d="M300 250 L450 325 L450 315 L300 240 Z" fill="rgba(48, 142, 152, 0.2)" />
+                    <path d="M300 250 L150 325 L150 315 L300 240 Z" fill="rgba(48, 142, 152, 0.3)" />
+
+                    <!-- Roof structure -->
+                    <path d="M300 130 L450 205 L300 160 L150 205 Z" fill="#308e98" />
+                    <path d="M300 120 L460 200 L300 150 L140 200 Z" fill="#19828e" />
+
+                    <!-- Glowing Signal Indicators pointing to cloud sync -->
+                    <g transform="translate(300, 100)" class="pulse-glow">
+                        <circle cx="0" cy="0" r="16" fill="rgba(48, 142, 152, 0.15)" />
+                        <circle cx="0" cy="0" r="8" fill="#308e98" />
+                        <!-- Antennas -->
+                        <line x1="0" y1="0" x2="0" y2="-40" stroke="#308e98" stroke-width="2" />
+                    </g>
+
+                    <!-- Dotted pathways representing incoming web orders -->
+                    <path d="M 300 100 Q 150 50 160 230" fill="none" stroke="#308e98" stroke-width="2"
+                        class="dash-flow" />
+                    <path d="M 300 100 Q 450 50 420 220" fill="none" stroke="#308e98" stroke-width="2"
+                        class="dash-flow" />
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== INTRO SECTION ===================== -->
+    <section class="oo-intro">
+        <div class="oo-container oo-intro__grid">
+            <div class="oo-intro__left">
+                <span class="oo-badge">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Protecting Restaurant Margins</span>
+                </span>
+                <h2 class="oo-intro__heading">
+                    Online Ordering Built to Keep Control in Your Kitchen
+                </h2>
+            </div>
+            
+            <div class="oo-intro__right oo-intro__text">
+                <p>
+                    Online orders are now a huge slice of restaurant revenue — but third-party platforms can take 15–30% of
+                    every sale, quietly eroding already thin margins. Juggling separate tablets for DoorDash, UberEats, and
+                    Grubhub leads to missed orders, menu mismatches, and chaos on the line.
+                </p>
+                <p>
+                    <strong>VizionPOS</strong> is the online ordering system for restaurants that puts profit and control
+                    back in your hands. With commission-free online ordering through your own site and app, plus direct
+                    DoorDash, UberEats, and Grubhub sync, you manage a single menu across every platform. Real-time
+                    out-of-stock updates and QR table ordering round it out, so every order — wherever it comes from — flows
+                    straight to your kitchen, accurately and on time.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE SAVINGS CALCULATOR (PROFIT VAULT) ===================== -->
+    <section class="oo-calculator">
+        <div class="oo-container">
+            <div class="oo-calculator__header">
+                <h2>Calculate Your Delivery <span style="color:#ffffff; border-bottom:3px solid #ffffff;">App
+                        Losses</span></h2>
+                <p>See exactly how much revenue you are giving away to third-party commissions, and how much VizionPOS
+                    locks back into your bank account.</p>
+            </div>
+
+            <div class="oo-calculator__grid">
+                <div class="calc-controls">
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span>Monthly Online Sales</span>
+                            <span class="slider-value" id="rev-val">$25,000</span>
+                        </div>
+                        <input type="range" min="5000" max="100000" step="500" value="25000" class="oo-slider"
+                            id="rev-slider">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span>% of Orders from Delivery Apps</span>
+                            <span class="slider-value" id="delivery-val">60%</span>
+                        </div>
+                        <input type="range" min="10" max="100" step="5" value="60" class="oo-slider"
+                            id="delivery-slider">
+                    </div>
+                </div>
+
+                <div class="calc-visualizer">
+                    <div class="vault-container">
+                        <!-- CSS 3D Vault/Jar -->
+                        <div class="vault-3d">
+                            <div class="vault-face front"></div>
+                            <div class="vault-face back"></div>
+                            <div class="vault-face left"></div>
+                            <div class="vault-face right"></div>
+                            <div class="vault-face top"></div>
+                            <div class="vault-face bottom"></div>
+                            <div class="vault-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="savings-display">
+                        <div class="savings-label">Your Annual Profit Saved</div>
+                        <div class="savings-amount" id="savings-amount">$45,000</div>
+                        <div class="savings-subtext">kept with VizionPOS Commission-Free platform</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE LIVE ORDER DISPATCH HUB ===================== -->
+    <section class="oo-hub">
+        <div class="oo-container">
+            <div class="oo-hub__header">
+                <h2>Eliminate Tablet Clutter. <span style="color:var(--oo-primary);">One Unified Queue.</span></h2>
+                <p>Compare the chaos of juggling separate screens on the line vs. the streamlined control of VizionPOS
+                    unified order routing.</p>
+            </div>
+
+            <div class="hub-toggle-row">
+                <div class="toggle-board">
+                    <button class="toggle-board-btn active" id="toggle-onequeue">Unified Queue (VizionPOS)</button>
+                    <button class="toggle-board-btn" id="toggle-chaos">Tablet Juggling (Chaos)</button>
+                </div>
+            </div>
+
+            <div class="hub-console">
+                <!-- Chaos Alert Mode Overlays -->
+                <div class="chaos-overlay"></div>
+                <div class="chaos-tablet" style="top:10%; left:40%;">[!] DoorDash: tablet printer offline!</div>
+                <div class="chaos-tablet" style="bottom:20%; left:30%;">[!] UberEats: missed ticket alert!</div>
+
+                <div class="hub-console__grid">
+                    <!-- Left Column: Source triggers -->
+                    <div class="hub-sources">
+                        <div class="source-card" data-source="web">
+                            <div class="source-info">
+                                <div class="source-icon"><i class="fa-solid fa-globe"></i></div>
+                                <div class="source-details">
+                                    <strong>Branded Site/App</strong>
+                                    <span>Direct Order (0% Fee)</span>
+                                </div>
+                            </div>
+                            <button class="hub-btn" aria-label="Simulate website order"><i
+                                    class="fa-solid fa-play"></i></button>
+                        </div>
+
+                        <div class="source-card" data-source="doordash">
+                            <div class="source-info">
+                                <div class="source-icon"><i class="fa-solid fa-person-biking"></i></div>
+                                <div class="source-details">
+                                    <strong>DoorDash App</strong>
+                                    <span>Delivery Sync</span>
+                                </div>
+                            </div>
+                            <button class="hub-btn" aria-label="Simulate DoorDash order"><i
+                                    class="fa-solid fa-play"></i></button>
+                        </div>
+
+                        <div class="source-card" data-source="ubereats">
+                            <div class="source-info">
+                                <div class="source-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                                <div class="source-details">
+                                    <strong>UberEats App</strong>
+                                    <span>Delivery Sync</span>
+                                </div>
+                            </div>
+                            <button class="hub-btn" aria-label="Simulate UberEats order"><i
+                                    class="fa-solid fa-play"></i></button>
+                        </div>
+
+                        <div class="source-card" data-source="grubhub">
+                            <div class="source-info">
+                                <div class="source-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                                <div class="source-details">
+                                    <strong>Grubhub App</strong>
+                                    <span>Delivery Sync</span>
+                                </div>
+                            </div>
+                            <button class="hub-btn" aria-label="Simulate Grubhub order"><i
+                                    class="fa-solid fa-play"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Center Column: Animated pathways -->
+                    <div class="hub-pathways">
+                        <svg class="hub-svg-paths" viewBox="0 0 200 300" preserveAspectRatio="none">
+                            <!-- Paths mapping left card vertical slots to center-right terminal input -->
+                            <path id="path-web" class="active-path" d="M 10,40 C 90,40 110,150 190,150" />
+                            <path id="path-doordash" class="active-path" d="M 10,110 C 90,110 110,150 190,150" />
+                            <path id="path-ubereats" class="active-path" d="M 10,180 C 90,180 110,150 190,150" />
+                            <path id="path-grubhub" class="active-path" d="M 10,250 C 90,250 110,150 190,150" />
+                        </svg>
+                    </div>
+
+                    <!-- Right Column: Receiver POS Terminal -->
+                    <div class="hub-receiver">
+                        <div class="receiver-terminal">
+                            <div class="receiver-terminal__header">
+                                <span class="receiver-title">VizionPOS Core Queue</span>
+                                <span class="receiver-status-dot"></span>
+                            </div>
+
+                            <div class="terminal-display">
+                                <div class="terminal-placeholder">
+                                    <i class="fa-solid fa-cash-register"></i>
+                                    <span>Kitchen screen empty.<br>Click play next to any app on the left to route an
+                                        order.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE MENU DISTRIBUTOR & SYNC ===================== -->
+    <section class="oo-sync">
+        <div class="oo-container oo-sync__grid">
+            <div class="oo-sync__content">
+                <span class="oo-badge light">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Omnichannel Dispatch</span>
+                </span>
+                <h2>One Menu Managed Everywhere Simultaneously</h2>
+                <p class="oo-sync__desc">
+                    No more logging into three separate dashboards just to update a price or mark an item out of stock.
+                    Manage a single menu inside VizionPOS and push updates instantly to your website, branded app, and
+                    every delivery app.
+                </p>
+                <ul class="oo-sync__list">
+                    <li><i class="fa-solid fa-circle-check"></i> Single menu catalog management across all platforms
+                    </li>
+                    <li><i class="fa-solid fa-circle-check"></i> Update prices, images, and items everywhere in one
+                        click</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Consistent menu availability prevents awkward order
+                        cancellations</li>
+                </ul>
+            </div>
+
+            <div class="sync-visual">
+                <!-- Rippling animation layer -->
+                <div class="sync-ripple-layer"></div>
+
+                <!-- Central Edit Card -->
+                <div class="editor-card">
+                    <div class="editor-header">
+                        <span class="editor-title"><strong>VIZION_POS Catalog</strong></span>
+                        <span class="editor-badge">Active Item</span>
+                    </div>
+
+                    <div class="item-fields">
+                        <div class="field-group">
+                            <span class="field-label">Item Name:</span>
+                            <span style="font-weight: 800; color: #ffffff;">Brick Oven Pizza</span>
+                        </div>
+                        <div class="field-group">
+                            <span class="field-label">Catalog Price:</span>
+                            <div>
+                                <span style="color: rgba(255,255,255,0.7); font-weight:800; margin-right: 2px;">$</span>
+                                <input type="number" id="menu-item-price" class="field-input-price" value="18.99"
+                                    step="0.50">
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <span class="field-label">Stock Status:</span>
+                            <label class="switch-container">
+                                <input type="checkbox" id="menu-item-stock" checked>
+                                <span class="slider-switch"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub Distribution Channels -->
+                <div class="targets-panel">
+                    <span class="targets-title">Propagated API Channels:</span>
+                    <div class="targets-grid">
+                        <div class="target-tablet" data-channel="web">
+                            <div class="target-logo"><i class="fa-solid fa-globe"></i></div>
+                            <span class="target-item-price">$18.99</span>
+                            <span class="target-item-stock in">In Stock</span>
+                        </div>
+
+                        <div class="target-tablet" data-channel="doordash">
+                            <div class="target-logo"><i class="fa-solid fa-person-biking"></i></div>
+                            <span class="target-item-price">$18.99</span>
+                            <span class="target-item-stock in">In Stock</span>
+                        </div>
+
+                        <div class="target-tablet" data-channel="ubereats">
+                            <div class="target-logo"><i class="fa-solid fa-bag-shopping"></i></div>
+                            <span class="target-item-price">$18.99</span>
+                            <span class="target-item-stock in">In Stock</span>
+                        </div>
+
+                        <div class="target-tablet" data-channel="grubhub">
+                            <div class="target-logo"><i class="fa-solid fa-bowl-food"></i></div>
+                            <span class="target-item-price">$18.99</span>
+                            <span class="target-item-stock in">In Stock</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES GRID ===================== -->
+    <section class="oo-features">
+        <div class="oo-container">
+            <div class="oo-features__header">
+                <h2>Designed Around Your <span style="color:var(--oo-primary);">Kitchen Workflow</span></h2>
+                <p>Everything you need to capture online sales, sync aggregators, and prevent line delays.</p>
+            </div>
+
+            <div class="showcase-console">
+                <!-- Left Side: Interactive tabs -->
+                <div class="showcase-tabs">
+                    <!-- Tab 1 -->
+                    <div class="showcase-tab active" data-showcase-id="1">
+                        <div class="showcase-tab-icon"><i class="fa-solid fa-percent"></i></div>
+                        <div class="showcase-tab-content">
+                            <h3>Commission-Free Ordering</h3>
+                            <p>Direct orders through your branded site & app with 0% cut.</p>
+                        </div>
+                        <span class="showcase-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                    </div>
+
+                    <!-- Tab 2 -->
+                    <div class="showcase-tab" data-showcase-id="2">
+                        <div class="showcase-tab-icon"><i class="fa-solid fa-shuffle"></i></div>
+                        <div class="showcase-tab-content">
+                            <h3>Delivery App Sync</h3>
+                            <p>Pull DoorDash, UberEats & Grubhub into one kitchen screen.</p>
+                        </div>
+                        <span class="showcase-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                    </div>
+
+                    <!-- Tab 3 -->
+                    <div class="showcase-tab" data-showcase-id="3">
+                        <div class="showcase-tab-icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="showcase-tab-content">
+                            <h3>One Menu Management</h3>
+                            <p>Update items once, sync website, apps & tablets instantly.</p>
+                        </div>
+                        <span class="showcase-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                    </div>
+
+                    <!-- Tab 4 -->
+                    <div class="showcase-tab" data-showcase-id="4">
+                        <div class="showcase-tab-icon"><i class="fa-solid fa-qrcode"></i></div>
+                        <div class="showcase-tab-content">
+                            <h3>Inventory & Table QR</h3>
+                            <p>Real-time out-of-stock sync + dine-in table ordering.</p>
+                        </div>
+                        <span class="showcase-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                    </div>
+                </div>
+
+                <!-- Right Side: The live simulation viewport screen -->
+                <div class="showcase-simulator">
+                    <div class="sim-screen-header">
+                        <div class="sim-dots">
+                            <span class="sim-dot red"></span>
+                            <span class="sim-dot yellow"></span>
+                            <span class="sim-dot green"></span>
+                        </div>
+                        <span class="sim-title" id="sim-screen-title">Live Simulator: Commission-Free</span>
+                        <span class="sim-status">ACTIVE</span>
+                    </div>
+                    
+                    <div class="sim-viewport">
+                        <!-- Screen 1: Commission-Free Simulation -->
+                        <div class="sc-screen sc-commission active" id="sc-screen-1">
+                            <div class="sim-receipt-box">
+                                <div class="sim-receipt-inner">
+                                    <div class="sim-receipt-header">ORDER CHECKOUT</div>
+                                    <div class="sim-receipt-item">
+                                        <span>1x Cheese Pizza Special</span>
+                                        <span>$32.00</span>
+                                    </div>
+                                    <div class="sim-receipt-item">
+                                        <span>1x Garlic Bread Sticks</span>
+                                        <span>$13.00</span>
+                                    </div>
+                                    <div class="sim-receipt-divider">-----------------------</div>
+                                    <div class="sim-receipt-item fee-line">
+                                        <span class="strike-text">3rd Party Commission (25%)</span>
+                                        <span class="strike-text">$11.25</span>
+                                    </div>
+                                    <div class="sim-receipt-divider">-----------------------</div>
+                                    <div class="sim-receipt-item total-line">
+                                        <span>TOTAL PROFIT KEPT</span>
+                                        <span class="highlight-val">$45.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="sim-shield-box">
+                                <div class="sim-shield-glow">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <span>100% SECURE</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Screen 2: Delivery App Sync Simulation -->
+                        <div class="sc-screen sc-sync" id="sc-screen-2">
+                            <!-- Track channels -->
+                            <div class="sync-tracks-box">
+                                <div class="track-row" data-app="doordash">
+                                    <div class="app-logo dd"><i class="fa-solid fa-person-biking"></i></div>
+                                    <div class="track-line"><div class="flow-dot dd"></div></div>
+                                </div>
+                                <div class="track-row" data-app="ubereats">
+                                    <div class="app-logo ue"><i class="fa-solid fa-bag-shopping"></i></div>
+                                    <div class="track-line"><div class="flow-dot ue"></div></div>
+                                </div>
+                                <div class="track-row" data-app="grubhub">
+                                    <div class="app-logo gh"><i class="fa-solid fa-bowl-food"></i></div>
+                                    <div class="track-line"><div class="flow-dot gh"></div></div>
+                                </div>
+                            </div>
+                            <!-- Central Receiver Screen -->
+                            <div class="sync-receiver-box">
+                                <div class="receiver-screen">
+                                    <div class="rec-title">KITCHEN QUEUE</div>
+                                    <div class="rec-counter" id="rec-order-count">24</div>
+                                    <div class="rec-sub">Active Sync</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Screen 3: One Menu Sync Simulation -->
+                        <div class="sc-screen sc-menu" id="sc-screen-3">
+                            <div class="central-menu-node">
+                                <i class="fa-solid fa-file-invoice"></i>
+                                <span>Master Menu</span>
+                                <div class="ping-ring"></div>
+                            </div>
+                            
+                            <div class="sync-targets-box">
+                                <div class="sync-target-item" data-target="web">
+                                    <i class="fa-solid fa-globe"></i>
+                                    <strong>Website</strong>
+                                    <span class="sync-price" id="sync-price-web">$18.99</span>
+                                </div>
+                                <div class="sync-target-item" data-target="doordash">
+                                    <i class="fa-solid fa-person-biking"></i>
+                                    <strong>DoorDash</strong>
+                                    <span class="sync-price" id="sync-price-dd">$18.99</span>
+                                </div>
+                                <div class="sync-target-item" data-target="ubereats">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <strong>UberEats</strong>
+                                    <span class="sync-price" id="sync-price-ue">$18.99</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Screen 4: Inventory & QR Simulation -->
+                        <div class="sc-screen sc-inventory" id="sc-screen-4">
+                            <div class="qr-scanner-box">
+                                <div class="qr-code-graphic">
+                                    <i class="fa-solid fa-qrcode"></i>
+                                    <div class="scan-laser-beam"></div>
+                                </div>
+                                <span class="qr-text">Scan Dine-In QR</span>
+                            </div>
+                            
+                            <div class="inventory-status-box">
+                                <div class="stock-item-panel">
+                                    <span class="item-title">BRICK OVEN PIZZA</span>
+                                    <div class="stock-status-badge out" id="stock-badge">OUT OF STOCK</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SOCIAL PROOF (DASHBOARD HUB) ===================== -->
+    <section class="oo-testimonials">
+        <div class="testimonials-grid-bg"></div>
+        <div class="oo-container oo-testimonials__grid">
+            <div class="oo-testimonials__intro">
+                <span class="oo-badge">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Success Stories</span>
+                </span>
+                <h2>Proven in Busy Kitchens</h2>
+                <p>Hear from restaurant operators who ditched the high aggregator commissions and took control of their orders.</p>
+
+                <div class="testimonial-selectors">
+                    <div class="selector-bar active" data-operator-id="1">
+                        <div class="selector-avatar">AR</div>
+                        <div class="selector-meta">
+                            <strong>Anthony Russo</strong>
+                            <span>Brick Oven Co.</span>
+                        </div>
+                        <span class="selector-tag">Savings Active</span>
+                    </div>
+
+                    <div class="selector-bar" data-operator-id="2">
+                        <div class="selector-avatar">WC</div>
+                        <div class="selector-meta">
+                            <strong>Wei Chen</strong>
+                            <span>Golden Bowl</span>
+                        </div>
+                        <span class="selector-tag">Queue Synced</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Live Dashboard screen Mockup -->
+            <div class="dashboard-mockup">
+                <!-- Monitor Screen Bezel top bar -->
+                <div class="db-header">
+                    <div class="db-header-left">
+                        <span class="db-brand">VizionPOS Partner Portal</span>
+                        <span class="db-divider">/</span>
+                        <span class="db-store-name" id="db-store-title">Brick Oven Co.</span>
+                    </div>
+                    <div class="db-header-right">
+                        <span class="db-status-badge">
+                            <span class="db-status-dot pulse"></span>
+                            Live Metrics
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Dashboard screen content -->
+                <div class="db-body">
+                    <!-- Metric Cards Row -->
+                    <div class="db-metrics-grid">
+                        <div class="db-metric-card">
+                            <span class="db-metric-label">Monthly Savings</span>
+                            <div class="db-metric-val-wrap">
+                                <span class="db-metric-val" id="db-metric-savings">$4,850</span>
+                                <span class="db-metric-badge up"><i class="fa-solid fa-arrow-trend-up"></i> 100% Kept</span>
+                            </div>
+                        </div>
+                        
+                        <div class="db-metric-card">
+                            <span class="db-metric-label">Direct Order Share</span>
+                            <div class="db-metric-val-wrap">
+                                <span class="db-metric-val" id="db-metric-share">40%</span>
+                                <span class="db-metric-badge text-primary">Takeout</span>
+                            </div>
+                        </div>
+
+                        <div class="db-metric-card">
+                            <span class="db-metric-label">Tablet Errors</span>
+                            <div class="db-metric-val-wrap">
+                                <span class="db-metric-val" id="db-metric-accuracy">0</span>
+                                <span class="db-metric-badge ok">Optimal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial Quote display panel -->
+                    <div class="db-quote-pane">
+                        <div class="db-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                        <p class="db-quote-text" id="db-quote-content">
+                            "Direct online ordering now makes up 40% of our takeout, and it's all commission-free. We're keeping money we used to hand straight to the apps."
+                        </p>
+                        <div class="db-quote-footer">
+                            <div class="db-author-info">
+                                <strong id="db-author-name">Anthony Russo</strong>
+                                <span id="db-author-sub">Owner, Brick Oven Co.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ SECTION ===================== -->
+    <section class="oo-faq">
+        <div class="oo-container oo-faq__grid">
+            <div class="oo-faq__intro">
+                <span class="oo-badge light">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>FAQ</span>
+                </span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Get clear details on how VizionPOS protects your restaurant profits while simplifying delivery
+                    aggregation.</p>
+            </div>
+
+            <div class="faq-terminal-wrap">
+                <!-- Bezel frame for a physical POS Terminal Mockup -->
+                <div class="faq-terminal-frame">
+                    <!-- Top bezel status bar -->
+                    <div class="pos-screen-header">
+                        <div class="pos-header-left">
+                            <span class="pos-status-light online"></span>
+                            <span class="pos-header-title">VizionPOS Cashier Console v4.2</span>
+                        </div>
+                        <div class="pos-header-right">
+                            <span class="pos-header-time" id="pos-time">12:54 PM</span>
+                            <span class="pos-header-operator">Terminal #01</span>
+                        </div>
+                    </div>
+
+                    <!-- Screen internal content -->
+                    <div class="pos-screen-body">
+                        <!-- Left Side: Receipt Slot and Rolled Receipt -->
+                        <div class="pos-printer-pane">
+                            <div class="printer-slot-bezel">
+                                <div class="printer-slot"></div>
+                            </div>
+                            <div class="receipt-viewport">
+                                <!-- The thermal receipt that prints out -->
+                                <div class="thermal-receipt" id="pos-receipt">
+                                    <div class="receipt-decor-top"></div>
+                                    <div class="receipt-header">
+                                        <h3>VIZIONPOS SYSTEMS</h3>
+                                        <p class="receipt-sub">ONLINE ORDERING FAQ TICKET</p>
+                                        <p class="receipt-date" id="receipt-date">06/03/2026 12:54 PM</p>
+                                        <p class="receipt-meta">CASHIER: BOT #18 | SHIFT: A</p>
+                                    </div>
+                                    <div class="receipt-divider">==========================</div>
+                                    
+                                    <div class="receipt-content">
+                                        <div class="receipt-question-label">CUSTOMER INQUIRY:</div>
+                                        <div class="receipt-question" id="receipt-question">IS THE ONLINE ORDERING SYSTEM FOR RESTAURANTS REALLY COMMISSION-FREE?</div>
+                                        
+                                        <div class="receipt-divider">--------------------------</div>
+                                        
+                                        <div class="receipt-answer-label">SYSTEM ANSWER:</div>
+                                        <div class="receipt-answer" id="receipt-answer">Yes. Orders placed through your own branded site and app carry zero per-order commission, so you keep the full revenue and gain the customer data that third-party platforms typically hide from you.</div>
+                                    </div>
+
+                                    <div class="receipt-divider">==========================</div>
+                                    
+                                    <div class="receipt-summary">
+                                        <div class="summary-line">
+                                            <span>3RD-PARTY FEES</span>
+                                            <span>$0.00</span>
+                                        </div>
+                                        <div class="summary-line font-bold">
+                                            <span>NET MARGIN KEPT</span>
+                                            <span>100.0%</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="receipt-divider">==========================</div>
+                                    
+                                    <div class="receipt-barcode-wrap">
+                                        <div class="receipt-barcode">
+                                            <!-- CSS barcodes -->
+                                            <div class="barcode-line w1"></div>
+                                            <div class="barcode-line w2"></div>
+                                            <div class="barcode-line w1"></div>
+                                            <div class="barcode-line w3"></div>
+                                            <div class="barcode-line w2"></div>
+                                            <div class="barcode-line w1"></div>
+                                            <div class="barcode-line w2"></div>
+                                            <div class="barcode-line w3"></div>
+                                            <div class="barcode-line w1"></div>
+                                            <div class="barcode-line w2"></div>
+                                        </div>
+                                        <span class="barcode-number">VIZION-FAQ-100-PROFIT</span>
+                                    </div>
+                                    <div class="receipt-decor-bottom"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Cashier Touchscreen Buttons -->
+                        <div class="pos-touch-pane">
+                            <div class="touchscreen-instructions">
+                                QUICK ACTION MENU
+                            </div>
+                            <div class="pos-touch-grid">
+                                <button class="pos-menu-btn active" data-faq-id="1">
+                                    <div class="pos-btn-icon"><i class="fa-solid fa-percent"></i></div>
+                                    <div class="pos-btn-text">
+                                        <strong>COMMISSION FREE?</strong>
+                                        <span>Click to print</span>
+                                    </div>
+                                </button>
+                                
+                                <button class="pos-menu-btn" data-faq-id="2">
+                                    <div class="pos-btn-icon"><i class="fa-solid fa-cubes"></i></div>
+                                    <div class="pos-btn-text">
+                                        <strong>ONE CONSOLE?</strong>
+                                        <span>Click to print</span>
+                                    </div>
+                                </button>
+                                
+                                <button class="pos-menu-btn" data-faq-id="3">
+                                    <div class="pos-btn-icon"><i class="fa-solid fa-file-pen"></i></div>
+                                    <div class="pos-btn-text">
+                                        <strong>SINGLE MENU?</strong>
+                                        <span>Click to print</span>
+                                    </div>
+                                </button>
+                                
+                                <button class="pos-menu-btn" data-faq-id="4">
+                                    <div class="pos-btn-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                                    <div class="pos-btn-text">
+                                        <strong>OUT OF STOCK?</strong>
+                                        <span>Click to print</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA SECTION ===================== -->
+    <section class="oo-cta">
+        <div class="oo-container">
+            <div class="oo-cta__card">
+                <!-- Background Animated Gradient Blobs -->
+                <div class="cta-blob cta-blob-1"></div>
+                <div class="cta-blob cta-blob-2"></div>
+                
+                <div class="oo-cta__grid">
+                    <div class="oo-cta__left">
+                        <div class="oo-badge">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Secure Your Revenue</span>
+                        </div>
+                        <h2 class="oo-cta__title">Take Control of Your Profits Today</h2>
+                        <p class="oo-cta__desc">
+                            Stop giving away your margins to third-party platforms. VizionPOS lets you take commission-free orders and manage every delivery app from one menu, with everything flowing straight to your kitchen. See how much you'll keep when you book a free demo at vizionpos.com. Or start your free trial today and take control with an online ordering system for restaurants built to protect your profit.
+                        </p>
+                        <div class="oo-cta__actions">
+                            <button class="oo-btn primary cta-btn white" id="cta-demo-final">Book a Free Demo <i class="fa-solid fa-calendar-days"></i></button>
+                           
+                        </div>
+                    </div>
+                    
+                    <div class="oo-cta__right">
+                        <!-- Floating Parallax 3D Card Stack -->
+                        <div class="parallax-scene" id="cta-parallax-scene">
+                            <!-- Central Shield -->
+                            <div class="parallax-layer layer-shield" data-depth="15">
+                                <div class="shield-glow-wrap">
+                                    <div class="shield-glow-core"><i class="fa-solid fa-shield-halved"></i></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Floating app badges -->
+                            <div class="parallax-layer layer-card dd-card" data-depth="30">
+                                <div class="floating-app-badge dd">
+                                    <i class="fa-solid fa-person-biking" style="color: #ff3008;"></i>
+                                    <span>DoorDash</span>
+                                    <span class="badge-status-synced">Synced</span>
+                                </div>
+                            </div>
+                            
+                            <div class="parallax-layer layer-card ue-card" data-depth="-20">
+                                <div class="floating-app-badge ue">
+                                    <i class="fa-solid fa-bag-shopping" style="color: #06c167;"></i>
+                                    <span>UberEats</span>
+                                    <span class="badge-status-synced">Synced</span>
+                                </div>
+                            </div>
+                            
+                            <div class="parallax-layer layer-card web-card" data-depth="25">
+                                <div class="floating-app-badge web">
+                                    <i class="fa-solid fa-globe" style="color: #00f2fe;"></i>
+                                    <span>Website</span>
+                                    <span class="badge-status-synced">Active</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Core Scripts -->
+    <script src="/js/loader.js"></script>
+
+    <!-- Cal.com Embed Integration -->
+    <script type="text/javascript">
+        (function (C, A, L) {
+            let p = function (a, ar) { a.q.push(ar); };
+            let d = C.document;
+            C.Cal = C.Cal || function () {
+                let cal = C.Cal;
+                let ar = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    d.head.appendChild(d.createElement("script")).src = A;
+                    cal.loaded = true;
+                }
+                if (ar[0] === L) {
+                    const api = function () { p(api, arguments); };
+                    const namespace = ar[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = cal.ns[namespace] || api;
+                        p(cal.ns[namespace], ar);
+                        p(cal, ["initNamespace", namespace]);
+                    } else p(cal, ar);
+                    return;
+                }
+                p(cal, ar);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", { origin: "https://cal.com" });
+        Cal("ui", {
+            styles: { branding: { brandColor: "#308e98" } },
+            hideEventTypeDetails: false,
+            layout: "month_view"
+        });
+
+        function bindCalButtons() {
+            const ctas = document.querySelectorAll('.cta-btn');
+            ctas.forEach(cta => {
+                if (cta.textContent.includes('Demo') || cta.id.includes('demo')) {
+                    cta.addEventListener('click', (e) => e.preventDefault());
+                    cta.setAttribute('data-cal-link', 'piyushchandak/30min');
+                    cta.setAttribute('data-cal-config', '{"layout":"month_view"}');
+                } else if (cta.textContent.includes('Trial') || cta.id.includes('trial')) {
+                    cta.addEventListener('click', () => {
+                        window.location.href = '/contact/index.html';
+                    });
+                }
+            });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bindCalButtons);
+        } else {
+            bindCalButtons();
+        }
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="/online-ordering/animations.js"></script>
+</body>
+
+</html>

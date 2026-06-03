@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Decor Store POS System | Big Items, Easy | VizionPOS</title>
+    <meta name="description"
+        content="A home decor store POS system for furniture, special orders, and vendor management. Track big-ticket inventory with ease. Book a free demo.">
+    <link rel="canonical" href="https://vizionpos.com/home-decor">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+    
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="/home-decor/style.css">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="decor-page">
+    <!-- Page Scroll Progress Bar -->
+    <div class="scroll-progress-wrapper">
+        <div class="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="decor-hero">
+        <!-- Background image stuck at background -->
+        <div class="decor-hero__bg"></div>
+        <!-- Overlay -->
+        <div class="decor-hero__overlay"></div>
+        
+        <!-- Floating blueprint outlines representing "Big Items, Easy" -->
+        <div class="hero-blueprints">
+            <div class="blueprint-item bp-sofa" title="Sofa Layout"><i class="fa-solid fa-couch"></i></div>
+            <div class="blueprint-item bp-chair" title="Armchair Layout"><i class="fa-solid fa-chair"></i></div>
+            <div class="blueprint-item bp-lamp" title="Lighting Layout"><i class="fa-solid fa-lightbulb"></i></div>
+            <div class="blueprint-item bp-table" title="Table Layout"><i class="fa-solid fa-table"></i></div>
+            <div class="blueprint-item bp-bed" title="Bed Layout"><i class="fa-solid fa-bed"></i></div>
+            <div class="blueprint-item bp-truck" title="Delivery Logistics"><i class="fa-solid fa-truck"></i></div>
+        </div>
+        
+        <div class="container decor-hero__container">
+            <div class="decor-hero__content">
+                <div class="decor-hero__badge">
+                    <i class="fa-solid fa-couch"></i>
+                    <span>Specialty Furniture Retail POS</span>
+                </div>
+                <h1 class="decor-hero__h1">
+                    The Home Decor Store <br>POS System for <br><span class="text-accent">Big-Ticket Retail</span>
+                </h1>
+                <p class="decor-hero__desc">
+                    Manage large-item inventory, special orders, and vendors across every location with ease.
+                </p>
+                <div class="decor-hero__actions">
+                    <button class="cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== INTRO SECTION ===================== -->
+    <section class="decor-intro">
+        <div class="container decor-intro__container">
+            <div class="decor-intro__content">
+                <span class="decor-section-tag">Specialty Showrooms</span>
+                <h2 class="decor-intro__heading typewriter-heading">
+                    Big-ticket sales <br>simplified from showroom <br><span class="text-accent">to warehouse.</span>
+                </h2>
+                <div class="decor-intro__trust-row">
+                    <div class="smoke-trust-badge dynamic-trust-badge" id="rotating-trust-badge">
+                        <i class="fa-solid fa-truck-ramp-box"></i> <span>Oversized Stock Tracking</span>
+                    </div>
+                </div>
+                <div class="decor-intro__desc gsap-reveal">
+                    <p>Home decor and furniture retail come with unique challenges: oversized inventory, long lead times, special orders, and customers who research for weeks before they buy. A generic register can't track a custom sofa order or remember a returning customer's purchase history.</p>
+                    <p>VizionPOS is the home decor store POS system designed for big-ticket, specialty retail. As a purpose-built décor retail point of sale, it manages large-item inventory and special orders, keeps detailed customer purchase history, and streamlines vendor management. With multi-store catalog sync, your entire showroom network shares one accurate catalog. Whether you sell furniture, lighting, or curated home goods, VizionPOS helps you close high-value sales and deliver service customers remember.</p>
+                </div>
+            </div>
+            <div class="decor-intro__visual">
+                <!-- Interactive Kiosk Simulator -->
+                <div class="kiosk-card">
+                    <div class="kiosk-card__header">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span>Special Order & Delivery Tracker</span>
+                    </div>
+                    <div class="kiosk-screen" id="kiosk-display">
+                        <!-- Laser Scan Line -->
+                        <div class="kiosk-scan-line" id="kiosk-scan-line"></div>
+                        
+                        <!-- Screen State 1: Awaiting Input -->
+                        <div class="kiosk-screen-state active" id="state-awaiting">
+                            <div class="screen-status-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                            <h4 class="screen-title">Showroom Active Tasks</h4>
+                            <p class="screen-desc">Select a specialty retail workflow below to simulate tracking big-ticket transactions in real-time.</p>
+                        </div>
+                        
+                        <!-- Screen State 2: Scanning Mode -->
+                        <div class="kiosk-screen-state" id="state-scanning">
+                            <div class="kiosk-radar"></div>
+                            <h4 class="screen-title scanning-text">Querying Core Modules...</h4>
+                            <p class="screen-desc">Connecting showroom networks, purchase orders, and delivery schedules.</p>
+                        </div>
+
+                        <!-- Screen State 3: Result Mode -->
+                        <div class="kiosk-screen-state" id="state-result">
+                            <!-- Visual Mock Register Receipt Screen -->
+                            <div class="mock-id-card" id="mock-id-card">
+                                <div class="mock-id-header">
+                                    <span class="mock-id-gov">FURNITURE SPECIFICATION LOG</span>
+                                    <span class="mock-id-class">LIVE QUEUE</span>
+                                </div>
+                                <div class="mock-id-body">
+                                    <div class="mock-id-photo">
+                                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                                    </div>
+                                    <div class="mock-id-info">
+                                        <div class="mock-id-row"><strong>WORK ORDER:</strong> <span id="mock-card-name">CUSTOM LEATHER SOFA</span></div>
+                                        <div class="mock-id-row"><strong>DEPOSIT VALUE:</strong> <span id="mock-card-dob">$500.00 DEPOSIT</span></div>
+                                        <div class="mock-id-row"><strong>STATUS:</strong> <span class="badge-status" id="mock-card-status">WORK ORDERED</span></div>
+                                    </div>
+                                </div>
+                                <div class="mock-id-stamp" id="mock-card-stamp">APPROVED</div>
+                            </div>
+                            <p class="screen-desc" id="kiosk-message-text" style="margin-top: 1rem;"></p>
+                        </div>
+                    </div>
+                    <div class="kiosk-actions">
+                        <button class="kiosk-btn" data-scan="special">
+                            <i class="fa-solid fa-file-signature"></i> Capture Special Order Deposit
+                        </button>
+                        <button class="kiosk-btn" data-scan="delivery">
+                            <i class="fa-solid fa-truck"></i> Schedule Furniture Delivery
+                        </button>
+                        <button class="kiosk-btn" data-scan="sync">
+                            <i class="fa-solid fa-arrows-rotate"></i> Sync Multi-Showroom Inventory
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURE PANELS (Sticky Image Stack) ===================== -->
+    <section class="smoke-features-sticky">
+        <div class="container">
+            <div class="smoke-features__header gsap-reveal">
+                <span class="decor-section-tag">Key Modules</span>
+                <h2 class="smoke-features__title">Built Around Your <span class="text-accent">Showroom Workflow</span></h2>
+                <p class="smoke-features__subtitle">Say goodbye to vendor mismatches and messy special order delivery logistics.</p>
+            </div>
+
+            <div class="smoke-features-sticky__container">
+                <!-- Left Column: Pinned Overlapping Images (Desktop Only) -->
+                <div class="smoke-sticky-left">
+                    <div class="smoke-sticky-image-container">
+                        <div class="smoke-sticky-image-wrapper active" data-feature-img="0">
+                            <img src="/home-decor/decor_large_item.png" alt="Large-Item Inventory and floor models">
+                        </div>
+                        <div class="smoke-sticky-image-wrapper" data-feature-img="1">
+                            <img src="/home-decor/decor_special_order.png" alt="Special orders deposits custom couch builder">
+                        </div>
+                        <div class="smoke-sticky-image-wrapper" data-feature-img="2">
+                            <img src="/home-decor/decor_customer.png" alt="Customer purchase history profiling">
+                        </div>
+                        <div class="smoke-sticky-image-wrapper" data-feature-img="3">
+                            <img src="/home-decor/decor_vendor.png" alt="Vendor and multi store catalog sync metrics">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Scrolling Feature Content Blocks -->
+                <div class="smoke-sticky-right">
+                    
+                    <!-- Block 1: Large-Item Inventory -->
+                    <div class="smoke-sticky-content-block" data-feature-index="0">
+                        <div class="smoke-sticky-mobile-image">
+                            <img src="/home-decor/decor_large_item.png" alt="Large-Item Inventory and floor models">
+                        </div>
+                        <div class="smoke-panel__badge">
+                            <i class="fa-solid fa-box-open"></i>
+                            <span>Bulky Stock</span>
+                        </div>
+                        <h3 class="smoke-panel__title">Large-Item Inventory in Your Home Decor Store POS</h3>
+                        <p class="smoke-panel__text">Track oversized products with precision. Our home decor store POS system handles bulky, high-value items with delivery scheduling, floor-model tracking, and warehouse-to-showroom visibility.</p>
+                        <ul class="smoke-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Track floor models, warehouse stock, and in-transit items</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Delivery scheduling tied to each large-item sale</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Serial and dimension tracking for furniture and fixtures</li>
+                        </ul>
+                    </div>
+
+                    <!-- Block 2: Special Orders -->
+                    <div class="smoke-sticky-content-block" data-feature-index="1">
+                        <div class="smoke-sticky-mobile-image">
+                            <img src="/home-decor/decor_special_order.png" alt="Special orders deposits custom couch builder">
+                        </div>
+                        <div class="smoke-panel__badge">
+                            <i class="fa-solid fa-file-contract"></i>
+                            <span>Custom Orders</span>
+                        </div>
+                        <h3 class="smoke-panel__title">Special Orders Made Simple</h3>
+                        <p class="smoke-panel__text">Sell what's not on the floor. VizionPOS captures special orders with deposits, lead times, and customer details, so custom and made-to-order purchases stay on track.</p>
+                        <ul class="smoke-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Capture deposits, specs, and lead times per order</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Automated status updates for staff and customers</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Convert quotes to orders without re-entering details</li>
+                        </ul>
+                    </div>
+
+                    <!-- Block 3: Customer History -->
+                    <div class="smoke-sticky-content-block" data-feature-index="2">
+                        <div class="smoke-sticky-mobile-image">
+                            <img src="/home-decor/decor_customer.png" alt="Customer purchase history profiling">
+                        </div>
+                        <div class="smoke-panel__badge">
+                            <i class="fa-solid fa-users-viewfinder"></i>
+                            <span>Customer Profiles</span>
+                        </div>
+                        <h3 class="smoke-panel__title">Customer Purchase History and Service</h3>
+                        <p class="smoke-panel__text">Know your customers and their homes. VizionPOS stores complete purchase history so your team can recommend matching pieces and follow up on big-ticket sales.</p>
+                        <ul class="smoke-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Full purchase history and contact details per customer</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Personalized follow-up and matching-product suggestions</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Quote and wishlist tracking for high-consideration buyers</li>
+                        </ul>
+                    </div>
+
+                    <!-- Block 4: Vendor & Multi-Store -->
+                    <div class="smoke-sticky-content-block" data-feature-index="3">
+                        <div class="smoke-sticky-mobile-image">
+                            <img src="/home-decor/decor_vendor.png" alt="Vendor and multi store catalog sync metrics">
+                        </div>
+                        <div class="smoke-panel__badge">
+                            <i class="fa-solid fa-cubes"></i>
+                            <span>Logistics Sync</span>
+                        </div>
+                        <h3 class="smoke-panel__title">Vendor Management and Multi-Store Catalog Sync</h3>
+                        <p class="smoke-panel__text">Keep every showroom in sync. VizionPOS centralizes vendor management and syncs one catalog across all locations, so pricing and availability are always consistent.</p>
+                        <ul class="smoke-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Centralized vendor and purchase-order management</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Multi-store catalog sync for consistent pricing</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Store-to-store stock visibility and transfers</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SOCIAL PROOF ===================== -->
+    <section class="smoke-testimonials">
+        <div class="container smoke-testimonials__container">
+            <div class="smoke-testimonials-left gsap-reveal">
+                <span class="decor-section-tag smoke-section-tag--light">Success Stories</span>
+                <h2 class="smoke-testimonials__title">Proven in <span class="text-accent-light">Furniture Retail</span></h2>
+                <p class="smoke-testimonials__subtitle">Hear from showroom operations directors who streamlined custom special orders.</p>
+                
+                <!-- Interactive Deck Controls -->
+                <div class="deck-controls">
+                    <button class="deck-ctrl-btn active" data-deck-card="0">
+                        <span class="ctrl-num">01</span>
+                        <div class="ctrl-info">
+                            <strong>Marissa Cole</strong>
+                            <span>Hearth & Home Furnishings</span>
+                        </div>
+                    </button>
+                    <button class="deck-ctrl-btn" data-deck-card="1">
+                        <span class="ctrl-num">02</span>
+                        <div class="ctrl-info">
+                            <strong>Devon Walsh</strong>
+                            <span>Nordic Living Co.</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="smoke-testimonials-right gsap-reveal">
+                <div class="testimonial-deck">
+                    <!-- Card 1: Marissa Cole -->
+                    <div class="smoke-testi-card active" data-deck-idx="0">
+                        <div class="smoke-testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+                        <p class="smoke-testi-text">"Special orders used to slip through the cracks constantly. Now every deposit, spec, and lead time is tracked and customers get automatic updates. Complaints dropped to almost nothing."</p>
+                        <div class="smoke-testi-author">
+                            <strong>Marissa Cole</strong>
+                            <span>Owner, Hearth & Home Furnishings</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Devon Walsh -->
+                    <div class="smoke-testi-card back" data-deck-idx="1">
+                        <div class="smoke-testi-quote"><i class="fa-solid fa-quote-left"></i></div>
+                        <p class="smoke-testi-text">"Having one catalog across our three showrooms means pricing is finally consistent. No more awkward conversations about a different price at another store."</p>
+                        <div class="smoke-testi-author">
+                            <strong>Devon Walsh</strong>
+                            <span>Operations Director, Nordic Living Co.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ SECTION ===================== -->
+    <section class="smoke-faq">
+        <div class="container smoke-faq__container">
+            <div class="smoke-faq-left gsap-reveal">
+                <span class="decor-section-tag">FAQ</span>
+                <h2 class="smoke-faq__title">Frequently Asked <span class="text-accent">Questions</span></h2>
+                <p class="smoke-faq__subtitle">Clear answers to custom furniture measurements and inventory routing inquiries.</p>
+                
+                <!-- Premium Interactive FAQ Monitor Shield Badge -->
+                <div class="faq-status-panel">
+                    <div class="faq-status-panel__header">
+                        <span class="status-pulse-dot"></span>
+                        <span class="status-panel-title" id="faq-monitor-title">SYSTEM MONITOR: STANDBY</span>
+                    </div>
+                    <div class="faq-status-panel__screen">
+                        <div class="faq-status-icon-wrap">
+                            <div class="faq-status-icon active" id="faq-icon-default">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div class="faq-status-icon" id="faq-icon-0">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </div>
+                            <div class="faq-status-icon" id="faq-icon-1">
+                                <i class="fa-solid fa-warehouse"></i>
+                            </div>
+                            <div class="faq-status-icon" id="faq-icon-2">
+                                <i class="fa-solid fa-user-gear"></i>
+                            </div>
+                            <div class="faq-status-icon" id="faq-icon-3">
+                                <i class="fa-solid fa-arrows-to-dot"></i>
+                            </div>
+                        </div>
+                        <div class="faq-status-details">
+                            <h4 class="faq-status-heading" id="faq-status-header">VizionPOS Core Engine</h4>
+                            <p class="faq-status-text" id="faq-status-desc">Click any frequency-asked question on the right to query the live system modules.</p>
+                        </div>
+                    </div>
+                    <div class="faq-status-footer">
+                        <span class="footer-code">SECURE COMS // SHIELD-ENG-ACTIVE // VIZION_POS</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="smoke-faq-right gsap-reveal">
+                <!-- Q1 -->
+                <div class="faq-row" data-faq-index="0">
+                    <button class="faq-toggle" aria-expanded="false">
+                        <span>Can the home decor store POS system handle special orders?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            <p>Yes. VizionPOS captures special orders with deposits, specifications, and lead times, then sends automated status updates to staff and customers so custom purchases stay on track from quote to delivery.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="faq-row" data-faq-index="1">
+                    <button class="faq-toggle" aria-expanded="false">
+                        <span>How does it manage large furniture inventory?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            <p>The system tracks floor models, warehouse stock, and in-transit items, with delivery scheduling and serial or dimension tracking tied to each large-item sale — so you always know where every piece is.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="faq-row" data-faq-index="2">
+                    <button class="faq-toggle" aria-expanded="false">
+                        <span>Does VizionPOS keep customer purchase history?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            <p>It does. Complete purchase history and contact details are stored per customer, enabling personalized follow-up and matching-product recommendations that help close more high-value sales.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="faq-row" data-faq-index="3">
+                    <button class="faq-toggle" aria-expanded="false">
+                        <span>Can I keep pricing consistent across multiple showrooms?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            <p>Yes. Multi-store catalog sync ensures one consistent catalog and pricing across every location, along with store-to-store stock visibility and transfers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA SECTION ===================== -->
+    <section class="decor-cta">
+        <!-- Background image stuck at background -->
+        <div class="decor-cta__bg"></div>
+        <!-- Overlay -->
+        <div class="decor-cta__overlay"></div>
+
+        <div class="container decor-cta__container">
+            <div class="smoke-cta-grid">
+                <div class="smoke-cta-left gsap-reveal">
+                    <span class="decor-section-tag smoke-section-tag--light">Protect Your Business</span>
+                    <h2 class="smoke-cta__title">Ready to Automate <br>Your <span class="text-accent">Showroom Network?</span></h2>
+                </div>
+                <div class="smoke-cta-right gsap-reveal">
+                    <p class="smoke-cta__desc">
+                        Big-ticket retail demands a system that handles complexity with ease. VizionPOS manages your large-item inventory, special orders, and vendors across every showroom from one platform. See how it streamlines your sales floor when you book a free demo at vizionpos.com. Or start your free trial today and run your showroom on a home decor store POS system built for specialty retail.
+                    </p>
+                    <div class="smoke-cta__actions">
+                        <button class="cta-btn yellow" id="cta-demo-final">Book a Free Demo <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/js/loader.js"></script>
+
+    <!-- Cal.com Embed Integration -->
+    <script type="text/javascript">
+        (function (C, A, L) {
+            let p = function (a, ar) { a.q.push(ar); };
+            let d = C.document;
+            C.Cal = C.Cal || function () {
+                let cal = C.Cal;
+                let ar = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    d.head.appendChild(d.createElement("script")).src = A;
+                    cal.loaded = true;
+                }
+                if (ar[0] === L) {
+                    const api = function () { p(api, arguments); };
+                    const namespace = ar[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = cal.ns[namespace] || api;
+                        p(cal.ns[namespace], ar);
+                        p(cal, ["initNamespace", namespace]);
+                    } else p(cal, ar);
+                    return;
+                }
+                p(cal, ar);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", { origin: "https://cal.com" });
+        Cal("ui", {
+            styles: { branding: { brandColor: "#308e98" } },
+            hideEventTypeDetails: false,
+            layout: "month_view"
+        });
+        function bindCalButtons() {
+            const ctas = document.querySelectorAll('.cta-btn');
+            ctas.forEach(cta => {
+                if (cta.textContent.includes('Demo') || cta.id.includes('demo')) {
+                    cta.addEventListener('click', (e) => e.preventDefault());
+                    cta.setAttribute('data-cal-link', 'piyushchandak/30min');
+                    cta.setAttribute('data-cal-config', '{"layout":"month_view"}');
+                } else if (cta.textContent.includes('Trial') || cta.id.includes('trial')) {
+                    cta.addEventListener('click', () => {
+                        window.location.href = '/contact/index.html';
+                    });
+                }
+            });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bindCalButtons);
+        } else {
+            bindCalButtons();
+        }
+    </script>
+
+    <!-- Page Specific Script -->
+    <script src="/home-decor/animations.js"></script>
+</body>
+
+</html>

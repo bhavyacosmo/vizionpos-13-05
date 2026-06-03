@@ -1,0 +1,1402 @@
+/* ==========================================================================
+   Retail POS Page Specific Styles
+   ========================================================================== */
+
+.retail-page {
+    --primary: #308e98;
+    --secondary: #19828e;
+    --accent: #0a425d;
+    --lime: #308e98;
+    background-color: var(--bg-light);
+}
+
+/* Page Scroll Progress */
+.page-scroll-progress-line-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    z-index: 2000;
+    background: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+
+.page-scroll-progress-line {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--secondary) 100%);
+    box-shadow: 0 0 10px var(--accent);
+    transition: width 0.1s ease-out;
+}
+
+/* Hero Section */
+.retail-hero {
+    position: relative;
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    overflow: hidden;
+    padding-top: 120px;
+    padding-bottom: 80px;
+}
+
+.retail-hero .hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.retail-hero .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 45, 66, 0.7);
+    /* Deep overlay for optimal text readability */
+    z-index: 1;
+    pointer-events: none;
+}
+
+.retail-hero .hero-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+}
+
+.retail-hero .hero-content {
+    max-width: 800px;
+    margin: 0;
+    text-align: left;
+}
+
+.retail-hero .hero-tag {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    background: rgba(48, 142, 152, 0.1);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+}
+
+.retail-hero h1 {
+    font-size: 3.8rem;
+    line-height: 1.15;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+}
+
+.retail-hero h1 .text-gradient {
+    background: linear-gradient(90deg, #ffffff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.retail-hero p {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 2.5rem;
+    max-width: 650px;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.retail-hero .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-start;
+}
+
+/* Sections Base Styling */
+.retail-page section {
+    padding: 100px 0;
+    position: relative;
+}
+
+.retail-page .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--secondary);
+    margin-bottom: 1rem;
+}
+
+.retail-page .section-header {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.retail-page .section-header h2 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+}
+
+.retail-page .section-header p {
+    font-size: 1.15rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Intro Section */
+.retail-intro {
+    background-color: #ffffff;
+    background-image: radial-gradient(rgba(48, 142, 152, 0.05) 1.5px, transparent 1.5px),
+                      radial-gradient(rgba(48, 142, 152, 0.05) 1.5px, #ffffff 1.5px);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.retail-intro::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    top: 10%;
+    left: -10%;
+    background: radial-gradient(circle, rgba(48, 142, 152, 0.08) 0%, transparent 70%);
+    filter: blur(50px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.retail-intro::after {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    bottom: -10%;
+    right: -10%;
+    background: radial-gradient(circle, rgba(10, 66, 93, 0.06) 0%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Pain points layout */
+.intro-sub-tag {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
+}
+
+.pain-points-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.pain-point-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: var(--transition);
+}
+
+.pain-point-item:hover {
+    transform: translateX(5px);
+}
+
+.pain-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(48, 142, 152, 0.08);
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+    box-shadow: 0 4px 10px rgba(48, 142, 152, 0.05);
+}
+
+.pain-content strong {
+    display: block;
+    font-size: 1.05rem;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.pain-content span {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Solution Callout Card */
+.solution-callout {
+    background: linear-gradient(135deg, rgba(48, 142, 152, 0.06) 0%, rgba(10, 66, 93, 0.02) 100%);
+    border: 1px dashed rgba(48, 142, 152, 0.35);
+    padding: 1.8rem;
+    border-radius: 16px;
+    position: relative;
+    margin-top: 2rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.01);
+}
+
+.solution-badge {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background: var(--secondary);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(25, 130, 142, 0.2);
+}
+
+.solution-callout .highlight-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--primary);
+    line-height: 1.5;
+    margin: 0;
+    border: none;
+    padding: 0;
+}
+
+/* Sync Animation Visual - Redesigned Dark Dashboard */
+.retail-intro .intro-glass-card {
+    background: linear-gradient(135deg, #002d42 0%, #001a26 100%);
+    border: 1px solid rgba(48, 142, 152, 0.25);
+    border-radius: 28px;
+    padding: 3rem;
+    box-shadow: 0 25px 50px rgba(0, 20, 30, 0.45),
+                0 0 40px rgba(48, 142, 152, 0.1) inset;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+/* Add a background grid inside the dashboard card */
+.retail-intro .intro-glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+}
+
+.sync-animation-wrapper {
+    position: relative;
+    height: 250px;
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.sync-node {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+    padding: 0.8rem 1rem;
+    z-index: 3;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--primary);
+    transition: var(--transition);
+}
+
+.sync-node img {
+    height: 35px;
+    margin-bottom: 0.4rem;
+}
+
+.sync-node.center-node {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--accent);
+    padding: 1.2rem;
+    box-shadow: 0 10px 30px rgba(48, 142, 152, 0.35);
+}
+
+.sync-node.center-node img {
+    height: 45px;
+}
+
+/* Pulsing halo behind center node */
+.sync-node.center-node::after {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    right: -12px;
+    bottom: -12px;
+    border-radius: 20px;
+    background: rgba(48, 142, 152, 0.3);
+    z-index: -1;
+    animation: pulse-halo 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-halo {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.05;
+    }
+}
+
+.sync-channel {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    border-radius: 50px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+    font-size: 0.75rem;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 3;
+    transition: var(--transition);
+}
+
+.sync-channel i {
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+.sync-channel.channel-1 {
+    top: 10%;
+    left: 10%;
+}
+
+.sync-channel.channel-2 {
+    top: 10%;
+    right: 10%;
+}
+
+.sync-channel.channel-3 {
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.sync-channel:hover {
+    background: rgba(48, 142, 152, 0.2);
+    border-color: var(--accent);
+    transform: translate(0, 0) scale(1.05);
+    box-shadow: 0 0 20px rgba(48, 142, 152, 0.4);
+}
+
+/* Adjust layout on hover based on position */
+.sync-channel.channel-1:hover {
+    transform: scale(1.05) translate(-2px, -2px);
+}
+.sync-channel.channel-2:hover {
+    transform: scale(1.05) translate(2px, -2px);
+}
+.sync-channel.channel-3:hover {
+    transform: translateX(-50%) scale(1.05) translate(0, 2px);
+}
+
+.sync-lines-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Dual Layer Connector Lines */
+.connector-base {
+    stroke: rgba(48, 142, 152, 0.2);
+    stroke-width: 2;
+}
+
+.connector-pulse {
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 10 50;
+    animation: flow-pulse 2s linear infinite;
+}
+
+.pulse-1 {
+    animation-direction: reverse;
+    animation-delay: 0s;
+}
+
+.pulse-2 {
+    animation-direction: normal;
+    animation-delay: 0.5s;
+}
+
+.pulse-3 {
+    animation-direction: reverse;
+    animation-delay: 1s;
+}
+
+@keyframes flow-pulse {
+    to {
+        stroke-dashoffset: -60;
+    }
+}
+
+.retail-intro .card-caption {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: fit-content;
+    margin: 1.5rem auto 0 auto;
+}
+
+.retail-intro .card-caption i {
+    color: var(--accent);
+    font-size: 0.9rem;
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Premium Quote layout for bottom description */
+.retail-intro .intro-full-desc {
+    margin-top: 5rem;
+    padding: 3.5rem;
+    border-top: none;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.5) 100%);
+    border: 1px solid rgba(10, 66, 93, 0.05);
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(10, 66, 93, 0.03);
+    position: relative;
+    max-width: 950px;
+    margin-left: auto;
+    margin-right: auto;
+    backdrop-filter: blur(10px);
+}
+
+.retail-intro .intro-full-desc::before {
+    content: '“';
+    position: absolute;
+    top: 5px;
+    left: 25px;
+    font-size: 9rem;
+    font-family: Georgia, serif;
+    color: rgba(48, 142, 152, 0.08);
+    line-height: 1;
+}
+
+.retail-intro .intro-full-desc p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--primary);
+    font-weight: 500;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Features Grid */
+.retail-features-section {
+    background: var(--bg-light);
+}
+
+.retail-features-section .features-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 2.5rem;
+    padding: 20px 0 30px 0;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; /* Hide scrollbar in Firefox */
+    -ms-overflow-style: none; /* Hide scrollbar in IE/Edge */
+    -webkit-overflow-scrolling: touch;
+}
+
+.retail-features-section .features-grid::-webkit-scrollbar {
+    display: none; /* Hide scrollbar in Chrome/Safari/Webkit */
+}
+
+/* Custom slider controls */
+.features-slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding: 10px 0;
+}
+
+.slider-arrow {
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    color: var(--primary);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slider-arrow:hover:not(:disabled) {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.08);
+    box-shadow: 0 6px 16px rgba(10, 66, 93, 0.15);
+}
+
+.slider-arrow:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.slider-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    background: #f5f5f5;
+    box-shadow: none;
+    color: #999;
+}
+
+.slider-progress-track {
+    flex: 0 1 400px;
+    height: 4px;
+    background: rgba(0, 45, 66, 0.1);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.slider-progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: var(--secondary);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.retail-feature-card {
+    flex: 0 0 460px;
+    /* Wider card to fit content horizontally */
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 2rem 2.2rem;
+    /* Reduced padding from 3.5rem */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.015);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: start;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+        box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.retail-feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0, 45, 66, 0.06);
+}
+
+.retail-feature-card .card-icon-wrapper {
+    width: 50px;
+    /* Reduced from 60px */
+    height: 50px;
+    border-radius: 12px;
+    background: rgba(48, 142, 152, 0.08);
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1.2rem;
+    /* Reduced from 2rem */
+    transition: var(--transition);
+}
+
+.retail-feature-card:hover .card-icon-wrapper {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.05);
+}
+
+.retail-feature-card h3 {
+    font-size: 1.2rem;
+    /* Reduced from 1.4rem */
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.8rem;
+    /* Reduced from 1.2rem */
+    line-height: 1.3;
+}
+
+.retail-feature-card p {
+    font-size: 0.95rem;
+    /* Reduced from 1rem */
+    line-height: 1.5;
+    color: #555;
+    margin-bottom: 1.2rem;
+    /* Reduced from 2rem */
+}
+
+.retail-feature-card .feature-checklist {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    /* Reduced from 0.8rem */
+}
+
+.retail-feature-card .feature-checklist li {
+    font-size: 0.85rem;
+    /* Reduced from 0.9rem */
+    font-weight: 600;
+    color: #444;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    /* Reduced from 0.8rem */
+}
+
+.retail-feature-card .feature-checklist li i {
+    color: var(--secondary);
+    font-size: 0.9rem;
+}
+
+/* Stats Section */
+.retail-stats {
+    background: var(--bg-light);
+    padding: 80px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.retail-stats .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.retail-stats .stat-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.retail-stats .stat-num {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    line-height: 1;
+    font-family: 'Geist', sans-serif;
+    letter-spacing: -0.03em;
+}
+
+.retail-stats .stat-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #666;
+}
+
+/* Built for your type of store */
+.retail-store-types {
+    background: #ffffff;
+}
+
+.retail-store-types .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.retail-store-types .category-card {
+    background: transparent;
+    perspective: 1000px;
+    height: 300px;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    transition: transform 0.4s ease;
+}
+
+.retail-store-types .category-card:hover {
+    transform: translateY(-5px);
+}
+
+.retail-store-types .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.retail-store-types .category-card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.retail-store-types .card-front,
+.retail-store-types .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    padding: 2.2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.retail-store-types .card-front {
+    background: var(--bg-light);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    justify-content: center;
+}
+
+.retail-store-types .card-back {
+    background: var(--primary);
+    color: white;
+    transform: rotateY(180deg);
+    justify-content: space-between;
+    box-shadow: 0 15px 30px rgba(0, 45, 66, 0.1);
+    text-decoration: none;
+}
+
+.retail-store-types .category-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(0, 45, 66, 0.05);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1.2rem;
+}
+
+.retail-store-types .card-front h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.3;
+}
+
+.retail-store-types .card-back p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 1.5rem;
+}
+
+.retail-store-types .card-back .category-link {
+    margin-top: auto;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+
+.retail-store-types .card-back:hover .category-link {
+    color: #ffffff;
+}
+
+/* Testimonials Section Base Style */
+.testimonials-pin-wrapper {
+    background: var(--bg-light);
+    position: relative;
+}
+
+.retail-testimonials {
+    background: var(--bg-light);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (min-width: 769px) {
+    .testimonials-pin-wrapper {
+        position: relative;
+    }
+    
+    .retail-testimonials {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        align-items: start;
+        padding: 0;
+        background: var(--bg-light);
+    }
+    
+    .testimonials-layout-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 5rem;
+        align-items: start; /* Align to start to prevent stuck alignment */
+        position: relative;
+        width: 100%;
+        padding-top: 120px; /* Spacious top padding so Card 1 is not stuck at the top */
+    }
+    
+    .testimonials-left {
+        text-align: left;
+        padding-top: 20px; /* Minor offset to align header with the top card */
+    }
+    
+    .testimonials-left h2 {
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: var(--primary);
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+    }
+    
+    .testimonials-left p {
+        font-size: 1.15rem;
+        color: #555;
+        line-height: 1.6;
+    }
+    
+    .testimonials-right {
+        display: flex;
+        flex-direction: column;
+        gap: 3.5rem;
+        will-change: transform;
+        transition: transform 0.1s ease-out;
+        padding: 0; /* Remove padding to match exact JS scroll dimensions */
+    }
+}
+
+.retail-testimonials .testimonial-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 3rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.01);
+    border: 1px solid rgba(0, 0, 0, 0.015);
+    display: flex;
+    flex-direction: column;
+}
+
+.retail-testimonials .testimonial-stars {
+    display: flex;
+    gap: 0.3rem;
+    color: #ffb800;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.retail-testimonials .quote {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--primary);
+    font-weight: 500;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.retail-testimonials .author-info {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.retail-testimonials .author-info strong {
+    font-size: 1rem;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.retail-testimonials .author-info span {
+    font-size: 0.85rem;
+    color: #777;
+    margin-top: 0.2rem;
+}
+
+/* FAQ Accordion Section */
+.retail-faq {
+    background: #ffffff;
+    padding: 120px 0;
+}
+
+@media (min-width: 992px) {
+    .retail-faq .container {
+        display: grid;
+        grid-template-columns: 1fr 1.6fr;
+        gap: 5rem;
+        align-items: start;
+    }
+    .retail-faq .section-header {
+        text-align: left;
+        margin: 0;
+        position: sticky;
+        top: 150px;
+    }
+}
+
+.retail-faq .section-header .section-tag,
+.retail-faq .section-header p {
+    display: none;
+}
+
+.retail-faq .section-header h2 {
+    text-transform: uppercase;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    text-align: left;
+    margin: 0;
+}
+
+.retail-faq .faq-accordion-wrapper {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.retail-faq .faq-item {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 0;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.retail-faq .faq-item.active,
+.retail-faq .faq-item:hover {
+    background: transparent;
+    border-bottom-color: rgba(0, 0, 0, 0.15);
+    box-shadow: none;
+}
+
+.retail-faq .faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.6rem 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+    transition: var(--transition);
+}
+
+.retail-faq .faq-question:hover {
+    color: var(--primary);
+}
+
+.retail-faq .faq-icon {
+    width: auto;
+    height: auto;
+    background: none !important;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.retail-faq .faq-question:hover .faq-icon {
+    color: var(--primary);
+}
+
+.retail-faq .faq-item.active .faq-icon {
+    transform: rotate(45deg);
+    color: var(--primary);
+}
+
+.retail-faq .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.retail-faq .faq-answer p {
+    padding: 0 0 1.6rem 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #555;
+    margin: 0;
+}
+
+/* Closing CTA Section */
+.retail-closing-cta {
+    position: relative;
+    padding: 8rem 0;
+    background: linear-gradient(135deg, rgba(10, 66, 93, 0.9) 0%, rgba(0, 26, 38, 0.95) 100%), 
+                url('retail_cta_bg.png') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #ffffff;
+    overflow: hidden;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.retail-closing-cta .container.retail-cta__grid {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 4rem;
+    align-items: center;
+    text-align: left;
+}
+
+.retail-closing-cta h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    text-align: left;
+}
+
+.retail-closing-cta h2 .highlight-text {
+    color: var(--primary);
+    display: inline-block;
+}
+
+.retail-closing-cta p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0;
+    max-width: none;
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.retail-closing-cta .cta-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 991px) {
+    .retail-closing-cta .container.retail-cta__grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+    }
+    .retail-closing-cta h2 {
+        text-align: center;
+    }
+    .retail-closing-cta p {
+        text-align: center;
+    }
+    .retail-closing-cta .cta-actions {
+        justify-content: center;
+    }
+}
+
+.retail-closing-cta .cta-btn.yellow {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 1.1rem 2.8rem;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border-radius: 50px;
+    box-shadow: 0 10px 25px rgba(48, 142, 152, 0.3);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.retail-closing-cta .cta-btn.yellow:hover {
+    background: #ffffff;
+    color: var(--accent);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(48, 142, 152, 0.5);
+}
+
+/* Premium Scroll Reveal Animation Rules specifically for Closing CTA */
+.retail-closing-cta .reveal-element {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s cubic-bezier(0.165, 0.84, 0.44, 1),
+                transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    will-change: opacity, transform;
+}
+
+.retail-closing-cta .reveal-element.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.retail-closing-cta h2.reveal-element {
+    transition-delay: 0.1s;
+}
+
+.retail-closing-cta p.reveal-element {
+    transition-delay: 0.25s;
+}
+
+.retail-closing-cta .cta-actions.reveal-element {
+    transition-delay: 0.4s;
+}
+
+/* Mobile Responsiveness Override */
+@media (max-width: 768px) {
+    .retail-hero {
+        min-height: 90vh;
+        padding-top: 100px;
+        padding-bottom: 60px;
+        text-align: left;
+    }
+
+    .retail-hero h1 {
+        font-size: 2.3rem;
+        line-height: 1.25;
+    }
+
+    .retail-hero p {
+        font-size: 1.05rem;
+        margin-bottom: 2rem;
+    }
+
+    .retail-hero .hero-actions {
+        justify-content: flex-start;
+    }
+
+    .retail-page section {
+        padding: 60px 0;
+    }
+
+    .retail-page .section-header {
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+
+    .retail-page .section-header h2 {
+        font-size: 1.95rem;
+    }
+
+    .retail-page .section-header p {
+        font-size: 1rem;
+    }
+
+    .retail-intro .grid-left h2 {
+        font-size: 1.85rem;
+        text-align: center;
+    }
+
+    .retail-intro .grid-left p {
+        font-size: 1rem;
+    }
+
+    .retail-intro .intro-glass-card {
+        padding: 1.8rem;
+    }
+
+    .sync-animation-wrapper {
+        height: 220px;
+    }
+
+    .sync-node.center-node {
+        padding: 0.8rem;
+    }
+
+    .sync-node.center-node img {
+        height: 38px;
+    }
+
+    .sync-channel {
+        padding: 0.5rem 1rem;
+        font-size: 0.7rem;
+    }
+
+    .retail-intro .intro-full-desc {
+        margin-top: 2rem;
+        padding-top: 2rem;
+    }
+
+    .retail-intro .intro-full-desc p {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .retail-features-section .features-grid {
+        flex-direction: column;
+        gap: 1.5rem;
+        overflow-x: visible;
+    }
+
+    .retail-feature-card {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 100%;
+        padding: 2.2rem;
+    }
+
+    .features-slider-controls {
+        display: none;
+    }
+
+    .retail-feature-card h3 {
+        font-size: 1.25rem;
+    }
+
+    .retail-stats {
+        padding: 50px 0;
+    }
+
+    .retail-stats .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .retail-stats .stat-num {
+        font-size: 2.6rem;
+    }
+
+    .retail-stats .stat-label {
+        font-size: 0.75rem;
+    }
+
+    .retail-store-types .categories-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .retail-store-types .category-card {
+        padding: 1.8rem;
+    }
+
+    .testimonials-layout-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+
+    .testimonials-left {
+        text-align: center;
+        position: static;
+    }
+
+    .testimonials-right {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .retail-testimonials .testimonial-card {
+        padding: 2rem;
+    }
+
+    .retail-testimonials .quote {
+        font-size: 1.05rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .retail-faq .faq-question {
+        padding: 1.2rem 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .retail-faq .faq-answer p {
+        padding: 0 1.5rem 1.5rem 1.5rem;
+        font-size: 0.85rem;
+    }
+
+    .retail-closing-cta {
+        background-attachment: scroll;
+        padding: 5rem 0;
+    }
+
+    .retail-closing-cta h2 {
+        font-size: 2rem;
+    }
+
+    .retail-closing-cta p {
+        font-size: 1rem;
+        padding: 0 1rem;
+    }
+}

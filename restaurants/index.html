@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant POS System | Faster Tables | VizionPOS</title>
+    <meta name="description"
+        content="The restaurant POS system built for speed. Manage tables, route kitchen orders, and split bills in seconds. Book a free demo today.">
+    <link rel="canonical" href="https://vizionpos.com/restaurants">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="/restaurants/style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="restaurants-page">
+    <!-- Page Scroll Progress Bar -->
+    <div class="page-scroll-progress-line-wrapper">
+        <div class="page-scroll-progress-line"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="rst-hero">
+        <!-- Background video -->
+        <video autoplay muted loop playsinline preload="auto" class="rst-hero__video">
+            <source src="/kitchen section vdo.mp4" type="video/mp4">
+            <source src="/6601984-hd_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+        <!-- Dark overlay over video -->
+        <div class="rst-hero__overlay"></div>
+        <!-- Animated canvas particle overlay -->
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <!-- Floating gradient orbs -->
+        <div class="rst-hero__orb orb-1"></div>
+        <div class="rst-hero__orb orb-2"></div>
+        <div class="rst-hero__orb orb-3"></div>
+
+        <div class="container rst-hero__container">
+            <div class="rst-hero__badge">
+                <i class="fa-solid fa-utensils"></i>
+                <span>VizionPOS Restaurant Solution</span>
+            </div>
+            <h1 class="rst-hero__h1">
+                The Restaurant POS <br>
+                System That Turns <span class="rst-hero__accent-text">Tables Faster</span><br>
+                <span class="rst-hero__sub-accent">and Guests Happier</span>
+            </h1>
+            <p class="rst-hero__desc">
+                Run your floor, kitchen, and online orders from one platform built for busy service.
+            </p>
+            <div class="rst-hero__actions">
+                <button class="cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i
+                        class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="rst-hero__scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </header>
+
+    <!-- ===================== INTRO / PROBLEM SECTION ===================== -->
+    <section class="rst-intro" id="rst-intro">
+        <div class="rst-intro__inner">
+            <!-- Left: Bold headline + text -->
+            <div class="rst-intro__text gsap-reveal-left">
+                <span class="rst-section-tag">The Challenge</span>
+                <h2 class="rst-intro__heading">
+                    Every minute a table sits idle <span class="rst-heading-teal">costs you money.</span>
+                </h2>
+                <p>Slow ticket times, missed modifiers, and clunky split checks frustrate guests and burn out your staff. If your current restaurant point of sale can't keep up with a Friday-night rush, it's holding your revenue hostage.</p>
+                <p>VizionPOS is the restaurant POS system designed to move at the speed of your service. From the moment a guest sits down to the final tip-out, VizionPOS connects your front-of-house, kitchen, and delivery channels in real time.</p>
+                <div class="rst-intro__trust-row">
+                    <div class="rst-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>No setup fee</span>
+                    </div>
+                    <div class="rst-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Free onboarding</span>
+                    </div>
+                    <div class="rst-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Works offline</span>
+                    </div>
+                </div>
+                <button class="cta-btn yellow rst-intro__cta" id="intro-cta-demo">
+                    See VizionPOS in Action <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            <!-- Right: Photo with floating badges -->
+            <div class="rst-intro__visual gsap-reveal-right">
+                <div class="rst-intro__img-wrap">
+                    <img src="/restaurants/rst_intro_photo.png" alt="Busy restaurant dining room" class="rst-intro__photo" loading="lazy">
+                    <div class="rst-intro__overlay-gradient"></div>
+                </div>
+                <!-- Floating stat badges over image -->
+                <div class="rst-stat-float rst-stat-float--1 gsap-float">
+                    <div class="rst-stat-float__num">−14<span>min</span></div>
+                    <div class="rst-stat-float__label">Avg table-turn reduction</div>
+                </div>
+                <div class="rst-stat-float rst-stat-float--2 gsap-float">
+                    <div class="rst-stat-float__num">30<span>%</span></div>
+                    <div class="rst-stat-float__label">Faster ticket times</div>
+                </div>
+                <div class="rst-stat-float rst-stat-float--3 gsap-float">
+                    <i class="fa-solid fa-wifi"></i>
+                    <span>Works Offline</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES — ALTERNATING ROWS ===================== -->
+    <section class="rst-features" id="rst-features">
+
+        <!-- Feature 01: Table Management -->
+        <div class="rst-feat-row rst-feat-row--img-left" id="rst-feat-floor">
+            <div class="rst-feat-row__img gsap-reveal-left">
+                <div class="rst-feat-img-frame">
+                    <img src="/restaurants/rst_feature_floor.png" alt="Table management floor plan" loading="lazy">
+                    <!-- Interactive floor widget overlay -->
+                    <div class="rst-feat-widget floor-widget">
+                        <div class="rst-floor-card" id="floor-3d">
+                            <div class="rst-floor__header">
+                                <div class="rst-floor__title">
+                                    <i class="fa-solid fa-map"></i>
+                                    <span>Main Dining Floor</span>
+                                </div>
+                                <div class="rst-floor__dot-row">
+                                    <span class="dot dot-green"></span>
+                                    <span class="dot dot-yellow"></span>
+                                    <span class="dot dot-red"></span>
+                                </div>
+                            </div>
+                            <div class="rst-floor__grid">
+                                <div class="table-node table-1 open" data-num="10">T10</div>
+                                <div class="table-node table-2 occupied" data-num="12">T12</div>
+                                <div class="table-node table-3 billing" data-num="14">T14</div>
+                                <div class="table-node table-4 dirty" data-num="16">T16</div>
+                                <div class="table-node table-5 occupied" data-num="20">T20</div>
+                                <div class="table-node table-6 open" data-num="22">T22</div>
+                            </div>
+                            <div class="rst-floor__legend">
+                                <span><span class="leg-dot open"></span>Open</span>
+                                <span><span class="leg-dot occupied"></span>Dining</span>
+                                <span><span class="leg-dot billing"></span>Paid</span>
+                                <span><span class="leg-dot dirty"></span>Dirty</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rst-feat-row__text gsap-reveal-right">
+                <div class="rst-feat-num">01</div>
+                <span class="rst-section-tag">Table Management</span>
+                <h2>Table Management Software That Reads Your Floor</h2>
+                <p>Our restaurant POS system gives you a live, drag-and-drop view of your entire dining room. See which tables are open, which are waiting on food, and which need to be bussed — all at a glance, so you never lose a covers count.</p>
+                <ul class="rst-feat-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Color-coded table status that updates the second an order is fired or paid</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Server section assignment and table merging for large parties in two taps</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Average table-turn tracking so you can cut wait times by 10–15 minutes</li>
+                </ul>
+                <button class="rst-feat-cta cta-btn yellow" id="feat-cta-floor">See Floor Management <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Feature 02: Kitchen Display -->
+        <div class="rst-feat-row rst-feat-row--img-right rst-feat-row--alt-bg" id="rst-feat-kds">
+            <div class="rst-feat-row__text gsap-reveal-left">
+                <div class="rst-feat-num">02</div>
+                <span class="rst-section-tag">Kitchen Display</span>
+                <h2>Kitchen Display System With Multi-Station Routing</h2>
+                <p>VizionPOS sends every item to the right station automatically. Apps go to the grill, salads to prep, desserts to pastry — no more lost tickets or shouted orders. Our kitchen display system keeps your line synced and your tickets moving.</p>
+                <ul class="rst-feat-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Route items to grill, fry, sauté, and prep screens independently</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Color-coded ticket aging so cooks tackle the oldest orders first</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Real-time fire and hold timing for perfectly paced courses</li>
+                </ul>
+                <button class="rst-feat-cta cta-btn yellow" id="feat-cta-kds">See Kitchen Display <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="rst-feat-row__img gsap-reveal-right">
+                <div class="rst-feat-img-frame">
+                    <img src="/restaurants/rst_feature_kds.png" alt="Kitchen display system" loading="lazy">
+                    <div class="rst-feat-widget kds-widget">
+                        <div class="kds-screen">
+                            <div class="kds-header">
+                                <i class="fa-solid fa-fire-burner"></i>
+                                <span>KDS Grill Station</span>
+                            </div>
+                            <div class="kds-tickets">
+                                <div class="kds-ticket warning">
+                                    <div class="kds-ticket__meta">
+                                        <strong>T12 (Seat 2)</strong>
+                                        <span class="timer">14:02</span>
+                                    </div>
+                                    <ul class="kds-ticket__items">
+                                        <li>1× NY Strip (Med Rare)</li>
+                                        <li class="modifier">+ Truffle Butter</li>
+                                        <li>1× Garlic Fries</li>
+                                    </ul>
+                                </div>
+                                <div class="kds-ticket normal">
+                                    <div class="kds-ticket__meta">
+                                        <strong>T14 (Seat 1)</strong>
+                                        <span class="timer">03:45</span>
+                                    </div>
+                                    <ul class="kds-ticket__items">
+                                        <li>1× Salmon Fillet</li>
+                                        <li>1× Roasted Asparagus</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 03: QR Ordering -->
+        <div class="rst-feat-row rst-feat-row--img-left" id="rst-feat-qr">
+            <div class="rst-feat-row__img gsap-reveal-left">
+                <div class="rst-feat-img-frame">
+                    <img src="/restaurants/rst_feature_qr.png" alt="QR code ordering at restaurant table" loading="lazy">
+                    <div class="rst-feat-widget qr-widget">
+                        <div class="phone-frame">
+                            <div class="phone-frame__screen">
+                                <div class="phone-header">
+                                    <i class="fa-solid fa-qrcode"></i>
+                                    <span>Vizion QR Menu</span>
+                                </div>
+                                <div class="phone-body">
+                                    <div class="phone-dish">
+                                        <div class="dish-info">
+                                            <strong>Smoked Old Fashioned</strong>
+                                            <span>Bourbon, orange bitters, wood smoke</span>
+                                        </div>
+                                        <span class="dish-price">$14</span>
+                                    </div>
+                                    <div class="phone-action-box">
+                                        <span class="drink-active">Qty: 1</span>
+                                        <button class="phone-order-btn">Order Now</button>
+                                    </div>
+                                    <div class="phone-success-box">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>Order Sent to Grill!</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rst-feat-row__text gsap-reveal-right">
+                <div class="rst-feat-num">03</div>
+                <span class="rst-section-tag">QR Ordering</span>
+                <h2>QR Code Ordering and Tableside Service</h2>
+                <p>Let guests browse the menu, order, and pay from their phones with QR code ordering. Servers cover more tables while guests stay in control, and you collect contact data for future marketing.</p>
+                <ul class="rst-feat-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Branded QR menus that update instantly when items sell out</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Guests reorder drinks without flagging a server</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Pay-at-table reduces checkout time by up to 4 minutes per table</li>
+                </ul>
+                <button class="rst-feat-cta cta-btn yellow" id="feat-cta-qr">See QR Ordering <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Feature 04: Split Bills -->
+        <div class="rst-feat-row rst-feat-row--img-right rst-feat-row--alt-bg" id="rst-feat-split">
+            <div class="rst-feat-row__text gsap-reveal-left">
+                <div class="rst-feat-num">04</div>
+                <span class="rst-section-tag">Split & Pay</span>
+                <h2>Split Bills, Tenders, and Delivery in One Tap</h2>
+                <p>Splitting a check shouldn't take ten minutes. Our split bill POS divides any ticket by seat, item, or evenly across guests instantly. And with native DoorDash, UberEats, and Grubhub integration, delivery orders flow straight to your kitchen.</p>
+                <ul class="rst-feat-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Split by seat, by item, or by custom dollar amount in seconds</li>
+                    <li><i class="fa-solid fa-circle-check"></i> DoorDash, UberEats, and Grubhub orders sync directly to your KDS</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Accept tap-to-pay, chip, swipe, Apple Pay, and Google Pay at the table</li>
+                </ul>
+                <button class="rst-feat-cta cta-btn yellow" id="feat-cta-split">See Split & Pay <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="rst-feat-row__img gsap-reveal-right">
+                <div class="rst-feat-img-frame">
+                    <img src="/restaurants/rst_feature_split.png" alt="Split bill payment at restaurant" loading="lazy">
+                    <div class="rst-feat-widget split-widget">
+                        <div class="split-calculator">
+                            <div class="split-screen">
+                                <div class="split-total">Total: $96.50</div>
+                                <div class="split-rows">
+                                    <div class="split-row">
+                                        <span>Seat 1 (NY Strip)</span>
+                                        <strong>$34.50</strong>
+                                    </div>
+                                    <div class="split-row">
+                                        <span>Seat 2 (Salmon)</span>
+                                        <strong>$28.00</strong>
+                                    </div>
+                                    <div class="split-row font-active">
+                                        <span>Seat 3 (Drinks + Fries)</span>
+                                        <strong>$34.00</strong>
+                                    </div>
+                                </div>
+                                <div class="split-pay-bar">
+                                    <span class="pay-method"><i class="fa-brands fa-apple-pay"></i></span>
+                                    <span class="pay-method active"><i class="fa-solid fa-wifi"></i> Tap</span>
+                                    <span class="pay-method"><i class="fa-solid fa-credit-card"></i> Chip</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===================== STATS BAND ===================== -->
+    <section class="rst-stats" id="rst-stats">
+        <div class="container">
+            <div class="section-header gsap-reveal-up">
+                <span class="rst-section-tag">Performance Metrics</span>
+                <h2>Results That Speak For Themselves</h2>
+            </div>
+            <div class="rst-stats__grid">
+                <div class="rst-stat-card gsap-stat-card">
+                    <div class="rst-stat-card__icon"><i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="rst-stat-card__num" data-target="14" data-suffix=" min">0 min</div>
+                    <div class="rst-stat-card__label">Average Table-Turn Reduction</div>
+                </div>
+                <div class="rst-stat-card gsap-stat-card">
+                    <div class="rst-stat-card__icon"><i class="fa-solid fa-fire"></i></div>
+                    <div class="rst-stat-card__num" data-target="30" data-suffix="%">0%</div>
+                    <div class="rst-stat-card__label">Faster Ticket Times</div>
+                </div>
+                <div class="rst-stat-card gsap-stat-card">
+                    <div class="rst-stat-card__icon"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="rst-stat-card__num" data-target="4" data-suffix=" min">0 min</div>
+                    <div class="rst-stat-card__label">Checkout Time Saved Per Table</div>
+                </div>
+                <div class="rst-stat-card gsap-stat-card">
+                    <div class="rst-stat-card__icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="rst-stat-card__num" data-target="99.9" data-suffix="%" data-decimals="1">0%</div>
+                    <div class="rst-stat-card__label">Platform Uptime During Rushes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section class="rst-testimonials" id="rst-testimonials">
+        <div class="container">
+            <div class="section-header gsap-reveal-up">
+                <span class="rst-section-tag">Social Proof</span>
+                <h2>Trusted by Busy Kitchens &amp; Floor Managers</h2>
+            </div>
+            <div class="rst-testimonials__grid">
+                <div class="rst-testi-card gsap-testi-card">
+                    <div class="rst-testi-card__accent"></div>
+                    <div class="rst-testi-card__stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote>"We cut our average table turn from 72 minutes to 58 minutes in our first month. That's
+                        an extra seating almost every night on weekends."</blockquote>
+                    <div class="rst-testi-card__author">
+                        <div class="rst-testi-card__avatar"><span>MR</span></div>
+                        <div>
+                            <strong>Marcus Reyes</strong>
+                            <span>Owner, The Copper Skillet</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="rst-testi-card gsap-testi-card">
+                    <div class="rst-testi-card__accent"></div>
+                    <div class="rst-testi-card__stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote>"The kitchen display routing alone saved us. Our ticket times dropped by 30% and the
+                        line stopped shouting at each other."</blockquote>
+                    <div class="rst-testi-card__author">
+                        <div class="rst-testi-card__avatar"><span>DW</span></div>
+                        <div>
+                            <strong>Dana Whitfield</strong>
+                            <span>General Manager, Harborline Grill</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ SECTION ===================== -->
+    <section class="rst-faq" id="rst-faq">
+        <div class="container">
+            <div class="rst-faq__layout">
+                <div class="rst-faq__header gsap-reveal-up">
+                    <span class="rst-section-tag">FAQ</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Have questions? We have answers. If you don't find what you're looking for, reach out to our team.</p>
+                </div>
+                <div class="rst-faq__wrapper">
+                    <div class="rst-faq__item gsap-faq-item">
+                        <button class="rst-faq__question" aria-expanded="false">
+                            <span>Can VizionPOS handle a high-volume Friday-night rush?</span>
+                            <span class="rst-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="rst-faq__answer">
+                            <p>Absolutely. The system is built for peak service, syncing your floor, kitchen, and online
+                                orders in real time. Most restaurants see ticket times drop within the first two weeks of
+                                using our kitchen display system.</p>
+                        </div>
+                    </div>
+                    <div class="rst-faq__item gsap-faq-item">
+                        <button class="rst-faq__question" aria-expanded="false">
+                            <span>Does the restaurant POS system integrate with DoorDash and UberEats?</span>
+                            <span class="rst-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="rst-faq__answer">
+                            <p>Yes. DoorDash, UberEats, and Grubhub orders flow directly into your VizionPOS kitchen
+                                display, so your team manages every order from one screen with no extra tablets cluttering
+                                the line.</p>
+                        </div>
+                    </div>
+                    <div class="rst-faq__item gsap-faq-item">
+                        <button class="rst-faq__question" aria-expanded="false">
+                            <span>How fast can my staff learn VizionPOS?</span>
+                            <span class="rst-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="rst-faq__answer">
+                            <p>Most servers are confident within a single shift. The interface is built to be intuitive, and
+                                our onboarding team trains your full staff before go-live so you launch without missing a
+                                beat.</p>
+                        </div>
+                    </div>
+                    <div class="rst-faq__item gsap-faq-item">
+                        <button class="rst-faq__question" aria-expanded="false">
+                            <span>Can guests split the check themselves?</span>
+                            <span class="rst-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="rst-faq__answer">
+                            <p>They can. With QR code ordering and pay-at-table, guests split bills by seat or item right
+                                from their phones, freeing your servers to focus on hospitality.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA ===================== -->
+    <section class="rst-cta" id="rst-cta">
+        <div class="rst-cta__bg-img"></div>
+        <div class="rst-cta__overlay"></div>
+        <div class="container rst-cta__content">
+            <span class="rst-section-tag rst-section-tag--light gsap-reveal-up-cta">Get Started</span>
+            <h2 class="gsap-reveal-up-cta">Stop letting slow service <span class="rst-cta__highlight">cap your revenue.</span></h2>
+            <p class="gsap-reveal-up-cta">VizionPOS gives your restaurant the speed, accuracy, and insight to turn more tables and delight more guests every night.</p>
+            <div class="rst-cta__actions gsap-reveal-up-cta">
+                <button class="cta-btn yellow rst-cta__primary" id="cta-demo-final">Book a Free Demo</button>
+                <div class="rst-cta__trust">
+                    <span><i class="fa-solid fa-circle-check"></i> Free onboarding</span>
+                    <span><i class="fa-solid fa-circle-check"></i> No contracts</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/js/loader.js"></script>
+
+    <!-- Cal.com Embed -->
+    <script type="text/javascript">
+        (function (C, A, L) {
+            let p = function (a, ar) { a.q.push(ar); };
+            let d = C.document;
+            C.Cal = C.Cal || function () {
+                let cal = C.Cal;
+                let ar = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    d.head.appendChild(d.createElement("script")).src = A;
+                    cal.loaded = true;
+                }
+                if (ar[0] === L) {
+                    const api = function () { p(api, arguments); };
+                    const namespace = ar[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = cal.ns[namespace] || api;
+                        p(cal.ns[namespace], ar);
+                        p(cal, ["initNamespace", namespace]);
+                    } else p(cal, ar);
+                    return;
+                }
+                p(cal, ar);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", { origin: "https://cal.com" });
+        Cal("ui", {
+            styles: { branding: { brandColor: "#308e98" } },
+            hideEventTypeDetails: false,
+            layout: "month_view"
+        });
+        function bindCalButtons() {
+            const ctas = document.querySelectorAll('.cta-btn');
+            ctas.forEach(cta => {
+                cta.addEventListener('click', (e) => e.preventDefault());
+                cta.setAttribute('data-cal-link', 'piyushchandak/30min');
+                cta.setAttribute('data-cal-config', '{"layout":"month_view"}');
+            });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bindCalButtons);
+        } else {
+            bindCalButtons();
+        }
+    </script>
+
+    <!-- Page Animations Script -->
+    <script src="/restaurants/animations.js"></script>
+
+</body>
+
+</html>

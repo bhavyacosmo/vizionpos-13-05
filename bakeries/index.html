@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery POS System | Pre-Orders & Inventory | VizionPOS</title>
+    <meta name="description"
+        content="A bakery POS system for pre-orders, custom cakes, and ingredient tracking. Sell out smart, never short. Book a free demo with VizionPOS.">
+    <link rel="canonical" href="https://vizionpos.com/bakeries">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="/bakeries/style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="bakery-page">
+    <!-- Page Scroll Progress Bar -->
+    <div class="page-scroll-progress-line-wrapper">
+        <div class="page-scroll-progress-line"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="bakery-hero">
+        <div class="bakery-hero__bg" style="background-image: url('/bakeries/bakery_hero_bg.png');"></div>
+        <div class="bakery-hero__overlay"></div>
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <!-- Floating warm ambient orbs -->
+        <div class="bakery-hero__orb orb-1"></div>
+        <div class="bakery-hero__orb orb-2"></div>
+        <div class="bakery-hero__orb orb-3"></div>
+
+        <div class="container bakery-hero__container">
+            <div class="bakery-hero__content">
+                <div class="bakery-hero__badge">
+                    <i class="fa-solid fa-cake-candles"></i>
+                    <span>VizionPOS Bakery Solution</span>
+                </div>
+                <h1 class="bakery-hero__h1">
+                    The Bakery POS System <br>
+                    That Manages Every <br>
+                    <span class="bakery-hero__accent-text">Order and Ingredient</span>
+                </h1>
+                <p class="bakery-hero__desc">
+                    Track pre-orders, custom cakes, and ingredients down to the gram — all in one place.
+                </p>
+            </div>
+            <div class="bakery-hero__actions">
+                <button class="cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i
+                        class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== INTRO / PROBLEM SECTION ===================== -->
+    <section class="bakery-intro" id="bakery-intro">
+        <div class="bakery-intro__inner">
+            <!-- Left: Bold headline + text -->
+            <div class="bakery-intro__text gsap-reveal-left">
+                <span class="bakery-section-tag">The Challenge</span>
+                <h2 class="bakery-intro__heading">
+                    A bakery runs on <span class="bakery-heading-teal">timing and precision.</span>
+                </h2>
+                <!-- Dynamic trust ticker badge -->
+                <div class="bakery-intro__trust-ticker">
+                    <div class="bakery-trust-badge active">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Works Offline</span>
+                    </div>
+                    <div class="bakery-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>No Setup Fees</span>
+                    </div>
+                    <div class="bakery-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Custom Cake Tracker</span>
+                    </div>
+                </div>
+                <p>A missed custom cake order, a sold-out morning rush with no warning, or a surprise shortage of flour
+                    can throw off your entire day. Sticky notes and spreadsheets can't keep pace with pre-orders,
+                    walk-ins, and an oven schedule all at once.</p>
+                <p>VizionPOS is the bakery POS system that brings order to the chaos. Built as a true bakery point of
+                    sale, it manages every pre-order and custom cake from deposit to pickup, tracks ingredient-level
+                    inventory so you always know when to reorder, and counts down daily items so you sell out smart
+                    instead of disappointing customers. Add online ordering and loyalty, and VizionPOS helps your bakery
+                    sell more while wasting less.</p>
+            </div>
+            <!-- Right: Interactive Bakery Production Board Widget -->
+            <div class="bakery-intro__visual gsap-reveal-right">
+                <div class="bakery-widget">
+                    <div class="bakery-widget__header">
+                        <div class="widget-production-status">
+                            <i class="fa-solid fa-fire-burner"></i>
+                            <span class="status-text">BAKERY PRODUCTION BOARD</span>
+                        </div>
+                        <button class="add-order-btn" id="simulate-order-btn">Simulate Pre-Order</button>
+                    </div>
+                    <div class="bakery-widget__body">
+                        <!-- Kanban columns -->
+                        <div class="bakery-board">
+                            <!-- Column 1: Deposit Paid -->
+                            <div class="board-col" id="col-deposit">
+                                <div class="col-header">Deposit Paid</div>
+                                <div class="col-list">
+                                    <div class="order-card" id="order-1204" data-status="deposit">
+                                        <div class="order-id">Order #1204</div>
+                                        <div class="order-title">3x Custom Wedding Cake</div>
+                                        <div class="order-meta">Pickup: Sat, 2:00 PM</div>
+                                        <div class="order-badge deposit">Paid 50%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Column 2: Oven Baking -->
+                            <div class="board-col" id="col-baking">
+                                <div class="col-header">Oven Baking</div>
+                                <div class="col-list">
+                                    <div class="order-card" id="order-1205" data-status="baking">
+                                        <div class="order-id">Order #1205</div>
+                                        <div class="order-title">2 Dozen Butter Croissants</div>
+                                        <div class="order-meta">Pickup: Today, 11:30 AM</div>
+                                        <div class="order-badge baking">In Oven</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Column 3: Ready for Pickup -->
+                            <div class="board-col" id="col-ready">
+                                <div class="col-header">Ready</div>
+                                <div class="col-list">
+                                    <div class="order-card" id="order-1206" data-status="ready">
+                                        <div class="order-id">Order #1206</div>
+                                        <div class="order-title">1x Fresh Sourdough Loaf</div>
+                                        <div class="order-meta">Pickup: Today, 9:00 AM</div>
+                                        <div class="order-badge ready">Ready</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="widget-help-text"><i class="fa-solid fa-circle-info"></i> Click any order card to
+                            advance its production stage!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES — EXPANDING ACCORDION GRID ===================== -->
+    <section class="fd-features" id="bakery-features">
+        <div class="container">
+            <div class="fd-features__header gsap-reveal-up">
+                <span class="fd-section-tag">POS Features</span>
+                <h2 class="fd-features__title">Built for <span class="fd-features__title-accent">Timing & Precision</span></h2>
+                <p class="fd-features__subtitle">From pre-orders to recipe ingredient depletion, keep your oven schedule and storefront fully aligned.</p>
+            </div>
+
+            <div class="fd-accordion-grid gsap-reveal-up">
+                <!-- Panel 1: Pre-Order Management -->
+                <div class="fd-panel active" style="background-image: url('/bakeries/bakery_preorder.png');" id="panel-preorder">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">01</span>
+                        <span class="label-text">Pre-Orders</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">01</span>
+                        <h2>Pre-Order Management</h2>
+                        <p>Custom cakes and holiday orders shouldn't live on paper. Our pre-order POS captures every detail, deposit, and pickup time, so nothing slips through the cracks during your busiest weeks.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Capture order details, deposits, and pickup dates in one record</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Automated reminders for staff and customers before pickup</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Production calendar shows the full day's custom order load</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Ingredient Inventory -->
+                <div class="fd-panel" style="background-image: url('/bakeries/bakery_ingredient_inventory.png');" id="panel-inventory">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">02</span>
+                        <span class="label-text">Inventory</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">02</span>
+                        <h2>Ingredient-Level Tracking</h2>
+                        <p>Know your true costs and never get caught short. VizionPOS deducts ingredients automatically as items sell, flagging low stock before it stops production.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Recipe-based ingredient depletion with every sale</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Low-stock alerts on flour, butter, sugar, and specialty items</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Accurate food-cost reporting per product</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Sell-Out Alerts -->
+                <div class="fd-panel" style="background-image: url('/bakeries/bakery_countdown_alerts.png');" id="panel-alerts">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">03</span>
+                        <span class="label-text">Sell-Out Alerts</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">03</span>
+                        <h2>Daily Countdown & Alerts</h2>
+                        <p>Bake the right amount and sell through it. Our daily countdown tracks how many of each item remain and alerts you and your staff before you run out.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Live counts on croissants, loaves, and daily specials</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Sell-out alerts so staff can upsell alternatives</li>
+                            <li><i class="fa-solid fa-circle-check"></i> End-of-day waste tracking to refine tomorrow's bake</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 4: Online & Loyalty -->
+                <div class="fd-panel" style="background-image: url('/bakeries/bakery_online_loyalty.png');" id="panel-online">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">04</span>
+                        <span class="label-text">Online & Loyalty</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">04</span>
+                        <h2>Online Ordering & Loyalty</h2>
+                        <p>Capture sales beyond your counter and reward your regulars. Customers order pickup online while your loyalty program keeps them coming back for their favorite treats.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Branded online ordering for pickup and custom cake requests</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Digital loyalty rewards tied to a phone number</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Real-time inventory keeps online menus accurate</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SOCIAL PROOF / TESTIMONIALS ===================== -->
+    <section class="truck-testimonials">
+        <div class="container">
+            <div class="section-header gsap-reveal-up" style="text-align: center; margin-bottom: 4rem;">
+                <span class="truck-section-tag">Testimonials</span>
+                <h2
+                    style="font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight:900; color:var(--accent); text-transform:uppercase;">
+                    Loved by Artisans &amp; Bakers</h2>
+            </div>
+            <div class="truck-testimonials__grid">
+                <div class="truck-testimonial-card gsap-reveal-left">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="quote-text">“Custom cake orders used to be a mess of sticky notes. Now every detail and
+                        deposit is in one place — we haven't missed an order in months.”</p>
+                    <div class="quote-author">
+                        <div class="author-info">
+                            <h4 class="author-name">Hannah Brecht</h4>
+                            <p class="author-role">Owner, Sugarsmith Bakery</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="truck-testimonial-card gsap-reveal-right">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="quote-text">“Ingredient tracking showed us we were over-ordering butter by 20%. VizionPOS
+                        basically paid for itself in waste savings.”</p>
+                    <div class="quote-author">
+                        <div class="author-info">
+                            <h4 class="author-name">Diego Fuentes</h4>
+                            <p class="author-role">Head Baker, Rise &amp; Crumb</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ ACCORDION SECTION ===================== -->
+    <section class="truck-faq" id="bakery-faq">
+        <div class="container">
+            <div class="truck-faq__layout">
+                <div class="truck-faq__sidebar gsap-reveal-left">
+                    <span class="truck-section-tag">Got Questions?</span>
+                    <h2 class="truck-faq__title">Frequently Asked Questions</h2>
+                    <p class="truck-faq__subtitle">Everything you need to know about our bakery POS system and
+                        ingredient tracking.</p>
+                </div>
+                <div class="truck-faq__accordion gsap-reveal-right">
+                    <div class="truck-faq__item gsap-faq-item">
+                        <button class="truck-faq__question" aria-expanded="false">
+                            <span>Can the bakery POS system manage custom cake pre-orders?</span>
+                            <span class="truck-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="truck-faq__answer">
+                            <p>Yes. Our pre-order POS captures every detail, deposit, and pickup date in a single
+                                record, with automated reminders for staff and customers. Your whole custom-order
+                                pipeline lives in one production calendar.</p>
+                        </div>
+                    </div>
+                    <div class="truck-faq__item gsap-faq-item">
+                        <button class="truck-faq__question" aria-expanded="false">
+                            <span>Does VizionPOS track ingredients, not just finished products?</span>
+                            <span class="truck-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="truck-faq__answer">
+                            <p>It does. With ingredient inventory tracking, the system deducts flour, butter, sugar, and
+                                specialty items automatically as products sell, giving you accurate food costs and
+                                low-stock alerts before you run out.</p>
+                        </div>
+                    </div>
+                    <div class="truck-faq__item gsap-faq-item">
+                        <button class="truck-faq__question" aria-expanded="false">
+                            <span>How does the daily item countdown work?</span>
+                            <span class="truck-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="truck-faq__answer">
+                            <p>VizionPOS shows live counts of each item as they sell and sends sell-out alerts to your
+                                staff. This helps you bake the right quantities, reduce waste, and upsell alternatives
+                                when a favorite runs low.</p>
+                        </div>
+                    </div>
+                    <div class="truck-faq__item gsap-faq-item">
+                        <button class="truck-faq__question" aria-expanded="false">
+                            <span>Can customers order online for pickup?</span>
+                            <span class="truck-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="truck-faq__answer">
+                            <p>Yes. Branded online ordering lets customers reserve daily items and request custom cakes,
+                                with real-time inventory keeping your menu accurate so you never oversell.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA SECTION ===================== -->
+    <section class="truck-cta">
+        <div class="truck-cta__bg" style="background-image: url('/bakeries/bakery_cta_bg.png');"></div>
+        <div class="truck-cta__overlay"></div>
+        <div class="container truck-cta__grid">
+            <div class="truck-cta__left gsap-reveal-up-cta">
+                <h2>Your bakery deserves a system as precise as your recipes.</h2>
+                <div class="truck-cta__trust">
+                    <span><i class="fa-solid fa-circle-check"></i> Track Pre-Orders</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Deduct Ingredients</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Digital Loyalty</span>
+                </div>
+            </div>
+            <div class="truck-cta__right gsap-reveal-up-cta">
+                <p>VizionPOS keeps every pre-order, ingredient, and daily count under control so you sell more and waste
+                    less. See how it organizes your busiest weekend when you book a free demo at vizionpos.com. Or start
+                    your free trial today and run your bakery on a bakery POS system built for how you actually work.
+                </p>
+                <div class="truck-cta__actions">
+                    <button class="cta-btn yellow" id="cta-trial-final">Start Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- GSAP Animations & Page Logic Script -->
+    <script src="/bakeries/animations.js"></script>
+    <!-- Shared Loader (includes header and footer render) -->
+    <script src="/js/loader.js"></script>
+</body>
+
+</html>

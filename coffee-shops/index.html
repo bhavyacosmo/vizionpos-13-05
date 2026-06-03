@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop POS System | Fast &amp; Loyal | VizionPOS</title>
+    <meta name="description"
+        content="A coffee shop POS system built for speed and loyalty. Crush the morning rush, manage modifiers, and reward regulars. Book a free demo.">
+    <link rel="canonical" href="https://vizionpos.com/coffee-shops">
+    <link rel="icon" type="image/png" href="/Primary Favicon.png">
+    <!-- Global base styles -->
+    <link rel="stylesheet" href="/style.css">
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="/coffee-shops/style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="coffee-shops-page">
+    <!-- Page Scroll Progress Bar -->
+    <div class="page-scroll-progress-line-wrapper">
+        <div class="page-scroll-progress-line"></div>
+    </div>
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="coffee-hero">
+        <div class="coffee-hero__bg" style="background-image: url('/coffee-shops/coffee_hero_bg.png');"></div>
+        <div class="coffee-hero__overlay"></div>
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <!-- Floating gradient orbs -->
+        <div class="coffee-hero__orb orb-1"></div>
+        <div class="coffee-hero__orb orb-2"></div>
+        <div class="coffee-hero__orb orb-3"></div>
+
+        <div class="container coffee-hero__container">
+            <div class="coffee-hero__content">
+                <div class="coffee-hero__badge">
+                    <i class="fa-solid fa-mug-hot"></i>
+                    <span>VizionPOS Café Solution</span>
+                </div>
+                <h1 class="coffee-hero__h1">
+                    The Coffee Shop POS <br>
+                    System Built to Beat <br>
+                    <span class="coffee-hero__accent-text">the Morning Rush</span>
+                </h1>
+                <p class="coffee-hero__desc">
+                    Ring up complex orders in seconds and turn first-timers into daily regulars.
+                </p>
+            </div>
+            <div class="coffee-hero__actions">
+                <button class="cta-btn yellow" id="hero-cta-demo">Book a Free Demo <i
+                        class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+
+    </header>
+
+    <!-- ===================== INTRO / PROBLEM SECTION ===================== -->
+    <section class="coffee-intro" id="coffee-intro">
+        <div class="coffee-intro__inner">
+            <!-- Left: Bold headline + text -->
+            <div class="coffee-intro__text gsap-reveal-left">
+                <span class="coffee-section-tag">The Challenge</span>
+                <h2 class="coffee-intro__heading">
+                    The morning rush <span class="coffee-heading-teal">makes or breaks your day.</span>
+                </h2>
+                <div class="coffee-intro__trust-ticker">
+                    <div class="coffee-trust-badge active">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>No setup fee</span>
+                    </div>
+                    <div class="coffee-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Free onboarding</span>
+                    </div>
+                    <div class="coffee-trust-badge">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Works offline</span>
+                    </div>
+                </div>
+                <p>A line out the door is great — until a slow register, a missed oat-milk-no-foam modifier, or a clunky
+                    loyalty lookup grinds everything to a halt. Every fumbled order is a customer who might not come
+                    back.</p>
+                <p>VizionPOS is the coffee shop POS system engineered for the speed your café demands. Built for
+                    espresso bars, drive-throughs, and neighborhood cafés, our café POS rings up the most complex drink
+                    in a few taps, runs a loyalty punch program that brings regulars back, and accepts mobile orders so
+                    the line never stalls. From your first pour to your last call, VizionPOS keeps your baristas moving
+                    and your customers smiling.</p>
+            </div>
+            <!-- Right: Interactive Cup Simulator -->
+            <div class="coffee-intro__visual gsap-reveal-right">
+                <div class="coffee-cup-widget">
+                    <div class="coffee-cup-widget__header">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                        <span>Interactive Modifier Cup</span>
+                    </div>
+                    <div class="coffee-cup-widget__body">
+                        <div class="cup-container">
+                            <div class="cup">
+                                <div class="cup-handle"></div>
+                                <div class="cup-fill">
+                                    <div class="foam-layer"></div>
+                                    <div class="coffee-layer"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modifier-tag-cloud">
+                            <span class="tag-badge active" data-type="milk" data-cost="0.75">Oat Milk (+$0.75)</span>
+                            <span class="tag-badge active" data-type="foam" data-cost="0.00">No Foam (+$0.00)</span>
+                            <span class="tag-badge" data-type="shot" data-cost="1.50">Extra Shot (+$1.50)</span>
+                            <span class="tag-badge" data-type="syrup" data-cost="0.50">Vanilla Syrup (+$0.50)</span>
+                        </div>
+
+                        <div class="widget-total-row">
+                            <div class="drink-name">Medium Latte</div>
+                            <div class="drink-price">$4.50</div>
+                        </div>
+                        <button class="widget-checkout-btn">Simulate Checkout &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURES — EXPANDING ACCORDION GRID ===================== -->
+    <section class="fd-features" id="coffee-features">
+        <div class="container">
+            <div class="fd-features__header gsap-reveal-up">
+                <span class="fd-section-tag">POS Features</span>
+                <h2 class="fd-features__title">Everything Your Café Needs, <span class="fd-features__title-accent">One
+                        Tap Away</span></h2>
+                <p class="fd-features__subtitle">From lightning-fast checkout to automated loyalty — explore the tools
+                    that keep your baristas moving and your regulars coming back.</p>
+            </div>
+
+            <div class="fd-accordion-grid gsap-reveal-up">
+                <!-- Panel 1: Lightning-Fast Checkout -->
+                <div class="fd-panel active" style="background-image: url('/coffee-shops/coffee_hero_bg.png');" id="panel-checkout">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">01</span>
+                        <span class="label-text">Fast Checkout</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">01</span>
+                        <h2>Speed at Peak Hours</h2>
+                        <p>Our coffee shop POS system puts your best-sellers, sizes, and modifiers one tap away, so
+                            baristas build any order without digging through menus.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> One-screen ordering for drinks, food, and
+                                retail bags of beans</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Tap-to-pay, Apple Pay, and Google Pay checkout
+                                in under 10 seconds</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Pre-set favorite combos to ring up regulars in
+                                a single tap</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Modifier Management -->
+                <div class="fd-panel"
+                    style="background-image: url('/coffee-shops/coffee_hero_bg.png'); background-position: 30% center;"
+                    id="panel-modifiers">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">02</span>
+                        <span class="label-text">Modifiers</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">02</span>
+                        <h2>Modifier Management</h2>
+                        <p>Milk types, syrups, shots, temperatures, sizes — every drink is custom. VizionPOS handles
+                            unlimited modifiers cleanly so nothing gets lost between the register and the bar.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Stack unlimited modifiers (oat milk, extra
+                                shot, half-caf, no foam)</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Price adjustments apply automatically to
+                                upcharged add-ons</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Modifiers print clearly to your bar ticket or
+                                display screen</li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Loyalty Program -->
+                <div class="fd-panel"
+                    style="background-image: url('/coffee-shops/coffee_hero_bg.png'); background-position: 60% center;"
+                    id="panel-loyalty">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">03</span>
+                        <span class="label-text">Loyalty Program</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">03</span>
+                        <h2>Loyalty That Drives Returns</h2>
+                        <p>Turn a one-time visitor into a daily habit. Our built-in coffee loyalty program rewards every
+                            purchase automatically — no punch cards to lose.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Digital punch and points programs tied to a
+                                phone number</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Automated "buy 9, get the 10th free" rewards
+                            </li>
+                            <li><i class="fa-solid fa-circle-check"></i> See which rewards drive the most repeat visits
+                            </li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+
+                <!-- Panel 4: Mobile Ordering -->
+                <div class="fd-panel" style="background-image: url('/coffee-shops/coffee_cta_bg.png');" id="panel-mobile">
+                    <div class="fd-panel__overlay"></div>
+                    <div class="fd-panel__collapsed-label">
+                        <span class="label-num">04</span>
+                        <span class="label-text">Mobile Ordering</span>
+                    </div>
+                    <div class="fd-panel__content">
+                        <span class="fd-panel__num">04</span>
+                        <h2>Mobile Ordering for Cafés</h2>
+                        <p>Let customers order ahead and skip the line. Mobile ordering for cafés keeps your throughput
+                            high during the rush and captures sales you'd otherwise lose to the wait.</p>
+                        <ul class="fd-panel__list">
+                            <li><i class="fa-solid fa-circle-check"></i> Branded order-ahead app and web ordering</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Orders route straight to your bar display</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Scheduled pickup times smooth out peak demand
+                            </li>
+                        </ul>
+                        <button class="cta-btn yellow small">Book a Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SOCIAL PROOF ===================== -->
+    <section class="coffee-testimonials" id="coffee-testimonials">
+        <div class="container">
+            <div class="section-header gsap-reveal-up">
+                <span class="coffee-section-tag">Social Proof</span>
+                <h2>Trusted by Busy Cafés &amp; Managers</h2>
+            </div>
+            <div class="coffee-testimonials__grid">
+                <div class="coffee-testi-card gsap-testi-card">
+                    <div class="coffee-testi-card__accent"></div>
+                    <div class="coffee-testi-card__stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote>"Our morning rush used to back up past the door. With order-ahead and faster checkout,
+                        we're serving 40 more customers a day before 10 a.m."</blockquote>
+                    <div class="coffee-testi-card__author">
+                        <div class="coffee-testi-card__avatar"><span>PN</span></div>
+                        <div>
+                            <strong>Priya Nathani</strong>
+                            <span>Owner, Cardinal Coffee Co.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="coffee-testi-card gsap-testi-card">
+                    <div class="coffee-testi-card__accent"></div>
+                    <div class="coffee-testi-card__stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote>"The loyalty program runs itself. Our regulars love it, and our repeat visits jumped
+                        almost 25% in three months."</blockquote>
+                    <div class="coffee-testi-card__author">
+                        <div class="coffee-testi-card__avatar"><span>TL</span></div>
+                        <div>
+                            <strong>Theo Lansing</strong>
+                            <span>Manager, Driftwood Espresso Bar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ SECTION ===================== -->
+    <section class="coffee-faq" id="coffee-faq">
+        <div class="container">
+            <div class="coffee-faq__layout">
+                <div class="coffee-faq__header gsap-reveal-up">
+                    <span class="coffee-section-tag">FAQ</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Have questions about how VizionPOS fits into your café workflow? We have answers.</p>
+                </div>
+                <div class="coffee-faq__wrapper">
+                    <div class="coffee-faq__item gsap-faq-item">
+                        <button class="coffee-faq__question" aria-expanded="false">
+                            <span>How fast can baristas ring up a custom drink on VizionPOS?</span>
+                            <span class="coffee-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="coffee-faq__answer">
+                            <p>Most custom drinks take just a few taps. Modifiers like milk type, shots, and syrups are
+                                organized for one-touch selection, so even a triple-modifier latte is rung up in seconds
+                                during your busiest rush.</p>
+                        </div>
+                    </div>
+                    <div class="coffee-faq__item gsap-faq-item">
+                        <button class="coffee-faq__question" aria-expanded="false">
+                            <span>Does the coffee shop POS system include a loyalty program?</span>
+                            <span class="coffee-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="coffee-faq__answer">
+                            <p>Yes. A digital coffee loyalty program is built in. Customers earn points or punches tied
+                                to their phone number, and rewards apply automatically — no separate app or physical
+                                cards required.</p>
+                        </div>
+                    </div>
+                    <div class="coffee-faq__item gsap-faq-item">
+                        <button class="coffee-faq__question" aria-expanded="false">
+                            <span>Can customers order ahead from their phones?</span>
+                            <span class="coffee-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="coffee-faq__answer">
+                            <p>They can. Mobile ordering for cafés lets customers order and pay in advance, then pick up
+                                without waiting. Orders route straight to your bar so your team starts on them right
+                                away.</p>
+                        </div>
+                    </div>
+                    <div class="coffee-faq__item gsap-faq-item">
+                        <button class="coffee-faq__question" aria-expanded="false">
+                            <span>Will it work for a café that also sells retail bags and pastries?</span>
+                            <span class="coffee-faq__icon"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                        <div class="coffee-faq__answer">
+                            <p>Definitely. VizionPOS handles drinks, food, and retail items together, tracking inventory
+                                on everything from espresso shots to whole-bean bags in one system.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CLOSING CTA ===================== -->
+    <section class="coffee-cta" id="coffee-cta">
+        <div class="coffee-cta__bg-img" style="background-image: url('/coffee-shops/coffee_cta_bg.png');"></div>
+        <div class="coffee-cta__overlay"></div>
+        <div class="container coffee-cta__content">
+            <span class="coffee-section-tag coffee-section-tag--light gsap-reveal-up-cta">Get Started</span>
+            <h2 class="gsap-reveal-up-cta">Your morning rush should grow your business, <span
+                    class="coffee-cta__highlight">not break it.</span></h2>
+            <p class="gsap-reveal-up-cta">VizionPOS gives your café the speed, loyalty tools, and mobile ordering to
+                serve more customers and keep them coming back. See it in action — book a free demo and discover how
+                much faster your line can move. Or start your free trial and run tomorrow's rush on a coffee shop POS
+                system built to keep up.</p>
+            <div class="coffee-cta__actions gsap-reveal-up-cta">
+                <button class="cta-btn yellow coffee-cta__primary" id="cta-trial-final">Start Free Trial</button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/js/loader.js"></script>
+
+    <!-- Cal.com Embed -->
+    <script type="text/javascript">
+        (function (C, A, L) {
+            let p = function (a, ar) { a.q.push(ar); };
+            let d = C.document;
+            C.Cal = C.Cal || function () {
+                let cal = C.Cal;
+                let ar = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    d.head.appendChild(d.createElement("script")).src = A;
+                    cal.loaded = true;
+                }
+                if (ar[0] === L) {
+                    const api = function () { p(api, arguments); };
+                    const namespace = ar[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = cal.ns[namespace] || api;
+                        p(cal.ns[namespace], ar);
+                        p(cal, ["initNamespace", namespace]);
+                    } else p(cal, ar);
+                    return;
+                }
+                p(cal, ar);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", { origin: "https://cal.com" });
+        Cal("ui", {
+            styles: { branding: { brandColor: "#308e98" } },
+            hideEventTypeDetails: false,
+            layout: "month_view"
+        });
+        function bindCalButtons() {
+            const ctas = document.querySelectorAll('.cta-btn');
+            ctas.forEach(cta => {
+                cta.addEventListener('click', (e) => e.preventDefault());
+                cta.setAttribute('data-cal-link', 'piyushchandak/30min');
+                cta.setAttribute('data-cal-config', '{"layout":"month_view"}');
+            });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bindCalButtons);
+        } else {
+            bindCalButtons();
+        }
+    </script>
+
+    <!-- Page Animations Script -->
+    <script src="/coffee-shops/animations.js"></script>
+
+</body>
+
+</html>
